@@ -47,7 +47,8 @@ test('panneau commune : « Recalculer » sans rien toucher ne change aucune vale
     await ouvrirCommune(page, meilleure);
     await cliquerBouton(page, 'Recalculer');
     assert.deepEqual(await photoPage(page), avant);
-    assert.equal(alertes.at(-1), 'Indice recalculé avec succès');
+    assert.deepEqual(alertes, [], 'plus d’alerte du navigateur');
+    assert.match(normaliser(await page.locator('#message-recalcul').innerText()), /Indice recalculé.*Score OppChoVec : 10,00 → 10,00 \(inchangé\)/s);
     // la meilleure commune vaut exactement 10 : le navigateur normalise les <input range> à 15 chiffres, ce qui ne doit pas la faire passer à
     // 10,000000000000002 ni afficher « au-delà de la meilleure commune corse » (défaut corrigé, voir sliders.test.js)
     assert.equal(await page.evaluate((c) => indiceFinale[c], meilleure), 10);
@@ -168,5 +169,43 @@ test('carte : le clic sur une commune la sélectionne dans la liste du haut et a
       await page.evaluate((c) => geojsonLayers[c].eachLayer((l) => { if (l.feature.properties.nom === 'Bastia') l.fire('click'); }), carte);
       assert.equal(await page.locator('#communeSelect').inputValue(), 'Bastia');
     }
+  });
+});
+
+test('noms avec apostrophe (12 communes) : Recalculer, Réinitialiser et Comparer fonctionnent sans erreur', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, alertes, nouvellesErreurs }) => {
+    const avecApostrophe = await page.evaluate(() => Object.keys(indiceFinale).filter((n) => n.includes("'")));
+    assert.equal(avecApostrophe.length, 12);
+    for (const nom of ["Poggio-d'Oletta", "Sant'Andréa-di-Cotone"]) {
+      await ouvrirCommune(page, nom);
+      const avant = await page.evaluate((c) => indiceFinale[c], nom);
+      await deplacer(page, 'Indicateur_Vec1', 100);
+      await cliquerBouton(page, 'Recalculer');
+      assert.ok(await page.evaluate((c) => indiceFinale[c], nom) > avant, `${nom} : le recalcul s'applique`);
+      assert.match(normaliser(await page.locator('#message-recalcul').innerText()), /Score OppChoVec : [\d,]+ → [\d,]+ \(\+[\d,]+\)/);
+      await cliquerBouton(page, 'Réinitialiser');
+      assert.equal(await page.evaluate((c) => indiceFinale[c], nom), avant, `${nom} : retour à l'origine`);
+      assert.match(normaliser(await page.locator('#message-recalcul').innerText()), /Valeurs d'origine rétablies/);
+      await cliquerBouton(page, 'Comparer');
+      assert.ok(await page.locator('#comparaisonCommune').isVisible(), `${nom} : le sélecteur de comparaison s'ouvre`);
+    }
+    assert.deepEqual(alertes, []);
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});
+
+test('carte : la fenêtre d\'une commune dit « Score OppChoVec » (et non OppChoLiv) ; la barre d\'échelle suit le zoom', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    const popup = await page.evaluate(() => { let h = ''; geojsonLayers.oppchovec.eachLayer((l) => { if (l.feature.properties.nom === 'Bastia') h = l.getPopup().getContent(); }); return h; });
+    assert.match(popup, /Score OppChoVec/);
+    assert.doesNotMatch(popup, /OppChoLiv/);
+    const echelle = () => page.locator('#map-oppchovec .leaflet-control-scale-line').innerText();
+    assert.equal(await echelle(), '50 km', 'vue d\'ensemble : 50 km comme avant');
+    await page.evaluate(() => cartes.oppchovec.setZoom(cartes.oppchovec.getZoom() + 3, { animate: false }));
+    await page.waitForFunction(() => document.querySelector('#map-oppchovec .leaflet-control-scale-line').textContent !== '50 km');
+    const apres = await echelle();
+    assert.match(apres, /^(1|2|5|10|20) km$/, `après zoom : ${apres}`);
+    const largeur = await page.locator('#map-oppchovec .leaflet-control-scale-line').evaluate((e) => e.offsetWidth);
+    assert.ok(largeur >= 20 && largeur <= 125, `largeur ${largeur} px`);
   });
 });

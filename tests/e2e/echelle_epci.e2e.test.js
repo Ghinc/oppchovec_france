@@ -1,7 +1,7 @@
 'use strict';
 // Case « EPCI » de la barre du haut dans un vrai navigateur : cartes et dominance (et Évolution si le site l'a) passent à l'échelle des EPCI (population / commune), puis reviennent aux communes.
 const assert = require('node:assert/strict');
-const { test, avecAppli, sauter, sansEvolution, lireJson, classeDe } = require('./helpers/contexte');
+const { test, avecAppli, sauter, sansEvolution, lireJson, classeDe, normaliser } = require('./helpers/contexte');
 
 const agreg = lireJson('epci_agregation.json');
 const noms = agreg.epci.map((e) => e.nom).sort();
@@ -204,7 +204,8 @@ test('Échelle EPCI : curseurs sur les valeurs agrégées d\'un EPCI (simulation
       const apres = await photo();
       assert.ok(apres[e.nom] > avant[e.nom], `${e.nom} doit monter (${prorata ? 'pro rata' : 'simple'})`);
       for (const nom of Object.keys(avant)) if (nom !== e.nom) assert.equal(apres[nom], avant[nom], `${nom} ne doit pas bouger`);
-      assert.equal(alertes.at(-1), 'Indice recalculé avec succès');
+      assert.deepEqual(alertes, [], 'plus d’alerte du navigateur');
+      assert.match(normaliser(await page.locator('#message-recalcul').innerText()), /recalculé.*Score OppChoVec : [\d,]+ → [\d,]+ \(\+[\d,]+\)/s, 'avant → après sous les boutons');
       assert.ok((await page.locator('#resultCommune').innerText()).includes('Simulation'), 'bandeau de simulation');
       assert.equal((await page.locator('#Indicateur_Opp1').inputValue()).slice(0, 3), '100', 'le curseur garde la valeur simulée');
       await page.locator('#resultCommune button', { hasText: 'Réinitialiser' }).click();
