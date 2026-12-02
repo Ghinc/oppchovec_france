@@ -24,7 +24,7 @@ for (const mode of MODES) {
     const avant = photo(app);
     app.ev("recalculerIndice('Afa')");
     assert.deepEqual(photo(app), avant);
-    assert.equal(app.appelsAlert.at(-1), 'Indice recalculé avec succès');
+    assert.deepEqual(app.appelsAlert, [], 'plus d’alerte : le message est dans la page');
   });
 
   test(`[${mode}] un curseur déplacé ne change que la commune concernée`, async () => {

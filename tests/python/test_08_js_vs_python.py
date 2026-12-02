@@ -189,7 +189,7 @@ class AppliContrePython(unittest.TestCase):
 
     def test_aucune_erreur_pendant_les_scenarios(self):
         self.assertEqual(self.js["erreurs"], [])
-        self.assertEqual(self.js["alertes"], 2 * NB_SCENARIOS, "une alerte au recalcul et une à la réinitialisation par scénario")
+        self.assertEqual(self.js["alertes"], 0, "plus aucune alerte du navigateur : recalcul et réinitialisation affichent un message dans la page")
 
 
 if __name__ == "__main__":

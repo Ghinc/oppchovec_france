@@ -306,7 +306,18 @@ function ajouterRoseDesVents(carte) {
     roseControl.addTo(carte);
 }
 
-// Barre d'échelle fixe à 50 km — style identique au contrôle Leaflet natif
+// Distance ronde (1, 2 ou 5 × 10^n km) dont la barre mesure au plus ~120 px au zoom courant
+function distanceRondeKm(kmParPx, pxMax = 120) {
+    const brut = kmParPx * pxMax;
+    const p = Math.pow(10, Math.floor(Math.log10(brut)));
+    const r = brut / p;
+    return (r >= 5 ? 5 : r >= 2 ? 2 : 1) * p;
+}
+function libelleDistance(km) {
+    return km >= 1 ? `${km} km` : `${Math.round(km * 1000)} m`;
+}
+
+// Barre d'échelle — style identique au contrôle Leaflet natif ; la distance affichée suit le zoom (50 km sur la vue d'ensemble)
 function ajouterEchelle50km(carte) {
     const ctrl = L.control({ position: 'bottomleft' });
     ctrl.onAdd = function(map) {
@@ -318,8 +329,10 @@ function ajouterEchelle50km(carte) {
             const p2 = map.latLngToContainerPoint(L.latLng(c.lat, c.lng + 0.5));
             const pxPerDeg = Math.abs(p2.x - p1.x);
             const kmPerDeg = 111.32 * Math.cos(c.lat * Math.PI / 180);
-            line.style.width = Math.max(20, Math.round(50 * pxPerDeg / kmPerDeg)) + 'px';
-            line.innerHTML = '50 km';
+            if (!pxPerDeg) return;
+            const km = distanceRondeKm(kmPerDeg / pxPerDeg);
+            line.style.width = Math.max(20, Math.round(km * pxPerDeg / kmPerDeg)) + 'px';
+            line.innerHTML = libelleDistance(km);
         }
         map.on('zoomend moveend', update);
         setTimeout(update, 50);
@@ -1360,7 +1373,7 @@ function afficherToutesLesCartes(geojsonData, indiceFinal, scores) {
     }
 
     // Afficher chaque carte (sauf LISA qui sera chargé au clic)
-    afficherCarteUnique('map-oppchovec', 'oppchovec', geojsonData, indiceFinal, 'OppChoLiv');
+    afficherCarteUnique('map-oppchovec', 'oppchovec', geojsonData, indiceFinal, 'Score OppChoVec');
     afficherCarteUnique('map-opp', 'opp', geojsonData, scoresOpp, 'Score Opp');
     afficherCarteUnique('map-cho', 'cho', geojsonData, scoresCho, 'Score Cho');
     afficherCarteUnique('map-vec', 'vec', geojsonData, scoresVec, 'Score Vec');
@@ -2650,6 +2663,13 @@ function titreIndicateurHtml(indicateur) {
   return t ? `<span class="indicateur-titre" title="${t[1].replace(/"/g, '&quot;')}">${t[0]}</span>` : '';
 }
 
+// Chaîne JavaScript entre apostrophes, sûre dans un attribut HTML entre guillemets (onclick="f('…')") :
+// les noms de communes contiennent des apostrophes (Poggio-d'Oletta, Sant'Antonino…).
+function argJs(s) {
+  return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function afficherCommune(communeNom) {
   if (typeof rafraichirComparer === 'function') rafraichirComparer(communeNom);      // onglet « Comparer ma commune » (si déjà ouvert)
   if (typeof echelleEstEPCI === 'function' && echelleEstEPCI()) {       // échelle EPCI : le panneau montre la fiche de l'EPCI choisi
@@ -2737,12 +2757,13 @@ function afficherCommune(communeNom) {
   </ul>
   ${htmlDetailIndice(communeNom)}
   <div style="display: flex; justify-content: space-between; margin-top: 10px;">
-    <button onclick="recalculerIndice('${communeNom}')">🔁 Recalculer Indice</button>
-    <button onclick="reinitialiserValeurs('${communeNom}')">🔄 Réinitialiser</button>
+    <button onclick="recalculerIndice('${argJs(communeNom)}')">🔁 Recalculer Indice</button>
+    <button onclick="reinitialiserValeurs('${argJs(communeNom)}')">🔄 Réinitialiser</button>
   </div>
+  <div id="message-recalcul" class="message-recalcul" role="status" aria-live="polite" hidden></div>
 
    <div style="text-align: center; margin-top: 1em;">
-    <button onclick="afficherComparaison('${communeNom}')">📊 Comparer</button>
+    <button onclick="afficherComparaison('${argJs(communeNom)}')">📊 Comparer</button>
   </div>
 
   <div id="comparaisonCommune" style="display: none; margin-top: 1em;">
@@ -2767,7 +2788,6 @@ function afficherCommune(communeNom) {
 
 // fonction pour selectionner une commune de comparaison
   function afficherComparaison(communeNom1) {
-  alert("Veuillez sélectionner une commune pour la comparaison.");
   const comparaisonDiv = document.getElementById("comparaisonCommune");
   comparaisonDiv.style.display = "block";
 
@@ -2776,7 +2796,6 @@ function afficherCommune(communeNom) {
 
   // Tri par ordre alphabetique
   const communesTriees = Object.keys(indicateursCommune).sort((a, b) => a.localeCompare(b, 'fr'))
-  console.log(communesTriees)
   for (const nom of communesTriees) {
     if (nom !== communeNom1) {
       const option = document.createElement("option");
@@ -2788,8 +2807,10 @@ function afficherCommune(communeNom) {
 
   document.getElementById("validerComparaison").onclick = () => {
     const communeNom2 = select.value;
-    if (!communeNom2) {
-      alert("Veuillez sélectionner une commune pour la comparaison.");
+    if (!communeNom2) {        // bulle du navigateur sur la liste elle-même, plutôt qu'une alerte
+      select.setCustomValidity('Choisissez une commune à comparer.');
+      select.reportValidity();
+      select.addEventListener('change', () => select.setCustomValidity(''), { once: true });
       return;
     }
     afficherResultatComparaison(communeNom1, communeNom2);
@@ -2888,9 +2909,25 @@ html += `
   function reinitialiserValeurs(commune) {
     indicateursCommune = structuredClone(indicateursOrigine);
     sousComposantesCommune = structuredClone(sousComposantesOrigine);
+    const avant = indiceFinale[commune];
     recalculerCarteOppChoVec();
     afficherCommune(commune);
-    alert("Valeurs réinitialisées avec succès");
+    afficherMessageRecalcul('Valeurs d\'origine rétablies pour toutes les communes.', avant, indiceFinale[commune]);
+}
+
+// Message sous les boutons Recalculer / Réinitialiser (à la place d'une alerte) : score avant → après
+function afficherMessageRecalcul(texte, avant, apres) {
+  const zone = document.getElementById('message-recalcul');
+  if (!zone) return;
+  const f = v => (typeof v === 'number' && isFinite(v)) ? v.toFixed(2).replace('.', ',') : '–';
+  let detail = '';
+  if (typeof avant === 'number' && typeof apres === 'number') {
+    const d = apres - avant;
+    const ecart = Math.abs(d) < 0.005 ? 'inchangé' : `${d > 0 ? '+' : '−'}${f(Math.abs(d))}`;
+    detail = `<br><strong>Score OppChoVec : ${f(avant)} → ${f(apres)}</strong> (${ecart})`;
+  }
+  zone.innerHTML = `✔ ${texte}${detail}`;
+  zone.hidden = false;
 }
 
 // fonction pour recalculer l'indice après modification des valeurs d'indicateur
@@ -2918,10 +2955,11 @@ html += `
   }
 
   // Étape 2 : recalcul complet avec les références figées (seule cette commune bouge)
+  const avant = indiceFinale[selectedCommune];
   recalculerCarteOppChoVec();
   afficherCommune(selectedCommune);
 
-  alert("Indice recalculé avec succès");
+  afficherMessageRecalcul('Indice recalculé avec vos valeurs. La carte en tient compte jusqu\'à « Réinitialiser ».', avant, indiceFinale[selectedCommune]);
 
   // Puis si une comparaison est en cours, on met à jour si nécessaire
   if (

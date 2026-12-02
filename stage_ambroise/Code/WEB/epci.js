@@ -454,7 +454,8 @@ function epciDetailCalculHtml(e) {
       <div style="display: flex; justify-content: space-between; margin: 10px 0;">
         <button onclick="epciRecalculer('${e.siren}')">🔁 Recalculer Indice</button>
         <button onclick="epciReinitialiser('${e.siren}')">🔄 Réinitialiser</button>
-      </div>${indice}`;
+      </div>
+      <div id="message-recalcul" class="message-recalcul" role="status" aria-live="polite" hidden></div>${indice}`;
 }
 
 // Simulation : les curseurs de l'EPCI deviennent ses valeurs agrégées ; seuls les scores de cet EPCI changent (bornes, p_k et classes restent ceux des communes)
@@ -467,13 +468,20 @@ function epciRecalculer(siren) {
         if (Math.abs(v - calculee) > 1e-6 * Math.max(1, Math.abs(calculee))) surcharge[ind] = v;
     }
     if (Object.keys(surcharge).length) epciSurcharges[siren] = surcharge; else delete epciSurcharges[siren];
-    recalculerCarteOppChoVec();
-    if (typeof alert === 'function') alert('Indice recalculé avec succès');
+    epciRecalculerAvecMessage(siren, "Indice de l'EPCI recalculé avec vos valeurs. La carte en tient compte jusqu'à « Réinitialiser ».");
 }
 
 function epciReinitialiser(siren) {
     delete epciSurcharges[siren];
+    epciRecalculerAvecMessage(siren, "Valeurs calculées de l'EPCI rétablies.");
+}
+
+// Recalcul puis message sous les boutons (score avant → après), à la place d'une alerte du navigateur
+function epciRecalculerAvecMessage(siren, texte) {
+    const e = epciDonnees && epciDonnees.epci.find(x => x.siren === siren);
+    const avant = e ? indiceFinale[e.nom] : undefined;
     recalculerCarteOppChoVec();
+    if (typeof afficherMessageRecalcul === 'function') afficherMessageRecalcul(texte, avant, e ? indiceFinale[e.nom] : undefined);
 }
 
 const EPCI_ONGLETS_NON_DISPONIBLES = {       // analyses qui reposent sur des données communales (l'Évolution a sa version EPCI : evolution.js)
