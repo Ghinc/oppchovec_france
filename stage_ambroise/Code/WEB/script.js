@@ -2391,7 +2391,8 @@ async function chargerSousComposantes() {
 
 function libelleSousComposante(indicateur, comp, valeur) {
   const def = SOUS_COMPOSANTES[indicateur].composantes[comp];
-  const pct = pctEntre(bornesSousComp[indicateur][comp], valeur);
+  const brut = pctEntre(bornesSousComp[indicateur][comp], valeur);
+  const pct = def.inverse ? 100 - brut : brut;      // « plus bas = mieux » : 100 % = le mieux placé, comme l'indicateur au-dessus
   return `${pct.toFixed(0)} ${SUFFIXE_ECHELLE} ${formaterValeur(def, valeur)}`;
 }
 
@@ -2569,18 +2570,20 @@ function htmlSousComposantes(indicateur, communeNom) {
     html += `
       <div class="sc-row">
         <div class="sc-header">
-          <span>${meta.label}${meta.inverse ? ' <em title="Une valeur plus basse est plus favorable">(↓ mieux)</em>' : ''}</span>
+          <span>${meta.label}${meta.inverse ? ' <em title="Une valeur plus basse est plus favorable : le curseur va du moins bien placé (à gauche) au mieux placé (à droite)">(moins = mieux)</em>' : ''}</span>
           <span id="${id}_val">${libelleSousComposante(indicateur, comp, valeurs[comp])}</span>
         </div>
         <div class="slider-wrap">
-          <span class="slider-origine" style="--p:${pctEntre(bornes, origine[comp])}" title="Valeur d'origine"></span>
-          <input type="range" id="${id}" min="0" max="100" step="any"
+          <span class="slider-origine" style="--p:${meta.inverse ? 100 - pctEntre(bornes, origine[comp]) : pctEntre(bornes, origine[comp])}" title="Valeur d'origine"></span>
+          <input type="range" id="${id}" min="0" max="100" step="any"${meta.inverse ? ' dir="rtl"' : ''}
                  value="${pctEntre(bornes, valeurs[comp])}" ${constante ? 'disabled' : ''}
                  oninput="majSousComposante('${indicateur}', '${comp}')" />
         </div>
         <div class="slider-echelle">${constante
           ? `Identique pour toutes les communes corses (${formaterValeur(meta, bornes.min)})`
-          : `Corse : ${formaterValeur(meta, bornes.min)} → ${formaterValeur(meta, bornes.max)}`}</div>
+          : meta.inverse
+            ? `Corse : ${formaterValeur(meta, bornes.max)} → ${formaterValeur(meta, bornes.min)}`
+            : `Corse : ${formaterValeur(meta, bornes.min)} → ${formaterValeur(meta, bornes.max)}`}</div>
       </div>`;
   }
   return html + '</div>';
@@ -2698,6 +2701,38 @@ function htmlPopulationCommune(nom) {
   return html;
 }
 
+// Résumé en tête de fiche : points forts et points faibles, en mots simples (demande des trois testeurs du test utilisateur).
+// Position de chaque indicateur sur l'échelle corse (0 % = la plus basse, 100 % = la plus haute ; tous les indicateurs vont dans le sens « plus haut = mieux »).
+const NOMS_SIMPLES = {
+  Indicateur_Opp1: 'diplômes', Indicateur_Opp2: 'mixité sociale', Indicateur_Opp3: 'mobilité (voiture, transports)',
+  Indicateur_Opp4: 'internet et téléphone mobile', Indicateur_Cho1: ['peu ou pas d’habitants en quartier prioritaire', 'habitants en quartier prioritaire'],
+  Indicateur_Cho2: 'droit de vote', Indicateur_Vec1: 'revenu des foyers', Indicateur_Vec2: 'logement',
+  Indicateur_Vec3: 'stabilité de l’emploi', Indicateur_Vec4: 'services à moins de 20 min'
+};
+const SEUIL_FORT = 66, SEUIL_FAIBLE = 33, NB_POINTS = 3;
+function pointsFortsFaibles(valeurs) {
+  const rangs = Object.entries(valeurs)
+    .filter(([ind]) => NOMS_SIMPLES[ind])
+    .map(([ind, v]) => ({ ind, pct: Math.min(100, Math.max(0, pctDepuisValeur(ind, v))) }))
+    .filter(x => Number.isFinite(x.pct));
+  const nom = (ind, fort) => { const n = NOMS_SIMPLES[ind]; return Array.isArray(n) ? n[fort ? 0 : 1] : n; };
+  return {
+    forts: rangs.filter(x => x.pct >= SEUIL_FORT).sort((a, b) => b.pct - a.pct).slice(0, NB_POINTS).map(x => ({ ...x, nom: nom(x.ind, true) })),
+    faibles: rangs.filter(x => x.pct <= SEUIL_FAIBLE).sort((a, b) => a.pct - b.pct).slice(0, NB_POINTS).map(x => ({ ...x, nom: nom(x.ind, false) }))
+  };
+}
+function htmlResumeCommune(valeurs) {
+  if (!valeurs || !bornesRef) return '';
+  const { forts, faibles } = pointsFortsFaibles(valeurs);
+  const liste = xs => xs.length ? xs.map(x => `${x.nom} <span class="resume-pct">(${x.pct.toFixed(0)} %)</span>`).join(', ') : '<em>aucun indicateur nettement ' + (xs === forts ? 'au-dessus' : 'en dessous') + ' des autres communes</em>';
+  return `<div class="resume-commune">
+      <div class="resume-titre">En bref, par rapport aux autres communes corses</div>
+      <p><strong>Points forts :</strong> ${liste(forts)}</p>
+      <p><strong>Points faibles :</strong> ${liste(faibles)}</p>
+      <p class="resume-note">% = position sur l'échelle corse (0 % : la commune la plus basse, 100 % : la plus haute). Le détail de chaque indicateur est plus bas.</p>
+    </div>`;
+}
+
 // Chaîne JavaScript entre apostrophes, sûre dans un attribut HTML entre guillemets (onclick="f('…')") :
 // les noms de communes contiennent des apostrophes (Poggio-d'Oletta, Sant'Antonino…).
 function argJs(s) {
@@ -2712,11 +2747,9 @@ function afficherCommune(communeNom) {
     return;
   }
 
-  for (const commune of Dejasurligner){
-       reinitialiserStyleCommune(commune, indicateursCommune);
-       Dejasurligner.pop(commune)
-       console.log(Dejasurligner)
-  }
+  // toutes les communes surlignées (y compris les deux d'une comparaison) reprennent leur style ; la liste est vidée d'un coup
+  // (l'ancienne boucle retirait des éléments pendant le parcours et en oubliait : un contour restait affiché)
+  for (const commune of Dejasurligner.splice(0)) reinitialiserStyleCommune(commune, indicateursCommune);
   surlignerCommune(communeNom, COULEUR_SELECTION);
 
   const resultDiv = document.getElementById("resultCommune");
@@ -2740,6 +2773,7 @@ function afficherCommune(communeNom) {
     <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
     ${typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(communeNom) : ''}
     ${htmlPopulationCommune(communeNom)}
+    ${htmlResumeCommune(commune)}
     <h4>Indicateurs :</h4>
     <p class="sliders-legende">0 % = valeur la plus basse observée en Corse, 100 % = la plus haute · ▾ = valeur d'origine</p>
     <ul>

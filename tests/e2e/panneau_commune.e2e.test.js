@@ -242,3 +242,32 @@ test('carte : nom au survol, centrage sur la commune choisie dans la liste, cont
     assert.match(etat.infobulle, /^Casamaccioli · \d+,\d\d$/);
   });
 });
+
+test('contours : après une comparaison puis un changement de commune, seule la nouvelle commune reste entourée', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    await ouvrirCommune(page, 'Casamaccioli');
+    await page.evaluate(() => afficherResultatComparaison('Casamaccioli', 'Albertacce'));
+    await ouvrirCommune(page, 'Aiti');
+    await ouvrirCommune(page, 'Ajaccio');
+    const entourees = await page.evaluate(() => Object.entries(communeLayers.oppchovec).filter(([, l]) => l.options.color === COULEUR_SELECTION).map(([n]) => n));
+    assert.deepEqual(entourees, ['Ajaccio']);
+  });
+});
+
+test('fiche : résumé « points forts / points faibles » en mots simples ; Cho1 et sa sous-composante disent la même chose (100 % = le mieux placé)', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    await ouvrirCommune(page, 'Casamaccioli');
+    const resume = normaliser(await page.locator('#resultCommune .resume-commune').innerText());
+    assert.match(resume, /Points forts : .*internet et téléphone mobile \(\d+ %\)/);
+    assert.match(resume, /Points faibles : .*services à moins de 20 min \(\d+ %\)/);
+    assert.doesNotMatch(resume, /Opp\d|Cho\d|Vec\d/, 'pas de codes dans le résumé');
+    // Casamaccioli n'a personne en quartier prioritaire : indicateur et sous-curseur à 100 %, curseur retourné (le mieux placé à droite)
+    assert.match(normaliser(await page.locator('#Indicateur_Cho1_val').innerText()), /^100 % de l'échelle corse/);
+    assert.match(normaliser(await page.locator('#Indicateur_Cho1__personnes_qpv_val').innerText()), /^100 % de l'échelle corse · valeur : 0 pers\./);
+    assert.equal(await page.locator('#Indicateur_Cho1__personnes_qpv').getAttribute('dir'), 'rtl');
+    // le résumé suit la simulation : revenu au maximum corse, Recalculer → le revenu devient un point fort
+    await deplacer(page, 'Indicateur_Vec1', 100);
+    await cliquerBouton(page, 'Recalculer');
+    assert.match(normaliser(await page.locator('#resultCommune .resume-commune').innerText()), /Points forts : .*revenu des foyers \(100 %\)/);
+  });
+});
