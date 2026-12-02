@@ -250,6 +250,12 @@ test('Mode EPCI : « Comparer » dans le panneau (comme pour deux communes) — 
     const ligne = async (mot) => (await tableau.locator('tr', { hasText: mot }).first().innerText()).replace(/\s+/g, ' ');
     const lIdx = await ligne('Indice OppChoVec');
     assert.ok(lIdx.includes(fmt(attendu.idxa, 2)) && lIdx.includes(fmt(attendu.idxb, 2)), lIdx);
+    // la meilleure des deux valeurs est en gras
+    const grasIdx = await tableau.locator('tr', { hasText: 'Indice OppChoVec' }).first().evaluate(tr => [!!tr.cells[1].querySelector('strong'), !!tr.cells[2].querySelector('strong')]);
+    assert.deepEqual(grasIdx, [attendu.idxa > attendu.idxb, attendu.idxb > attendu.idxa]);
+    const grasVec1 = await tableau.locator('tr', { hasText: 'Vec1' }).first().evaluate(tr => [!!tr.cells[1].querySelector('strong'), !!tr.cells[2].querySelector('strong')]);
+    assert.deepEqual(grasVec1, [attendu.vec1a > attendu.vec1b, attendu.vec1b > attendu.vec1a]);
+    assert.equal(await tableau.locator('tr', { hasText: 'Habitants' }).locator('strong').count(), 0, 'pas de gras sur les effectifs');
     const lVec1 = await ligne('Vec1');
     assert.ok(lVec1.includes(fmt(attendu.vec1a, 0)) && lVec1.includes(fmt(attendu.vec1b, 0)) && lVec1.includes('€'), lVec1);
     // les deux EPCI sont surlignés sur la carte principale

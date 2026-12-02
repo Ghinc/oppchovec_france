@@ -359,11 +359,12 @@ function epciEcartIndicateur(ind, x, y) {
 // Tableau de comparaison de deux EPCI. ra, rb : résultats de epciResultats[méthode][siren] (valeurs courantes, simulation comprise) ; libelleMethode : méthode d'agrégation
 function epciComparaisonHtml(a, b, ra, rb, libelleMethode, simules = []) {
     const titre = k => (typeof TITRES_INDICATEURS !== 'undefined' && TITRES_INDICATEURS['Indicateur_' + k]) || null;
-    const ligne = (lib, x, y) => `<tr><td>${lib}</td><td>${epciFmt(x, 2)}</td><td>${epciFmt(y, 2)}</td><td class="epci-ecart">${epciEcartTexte(x, y, 2)}</td></tr>`;
+    const gras = (texte, v, autre) => (Number.isFinite(v) && Number.isFinite(autre) && v > autre) ? `<strong>${texte}</strong>` : texte;   // meilleure des deux valeurs (plus haut = mieux partout)
+    const ligne = (lib, x, y) => `<tr><td>${lib}</td><td>${gras(epciFmt(x, 2), x, y)}</td><td>${gras(epciFmt(y, 2), y, x)}</td><td class="epci-ecart">${epciEcartTexte(x, y, 2)}</td></tr>`;
     const scores = Object.entries(EPCI_VARIABLES).map(([k, lib]) => ligne(lib, ra[k], rb[k])).join('');
     const indicateurs = EPCI_INDICATEURS.map(k => {
         const ind = 'Indicateur_' + k, t = titre(k), x = ra.agregats[ind], y = rb.agregats[ind];
-        return `<tr><td${t ? ` title="${epciEch(t[1])}"` : ''}>${k}${t ? ' — ' + epciEch(t[0]) : ''}</td><td>${epciValeurTexte(ind, x)}</td><td>${epciValeurTexte(ind, y)}</td><td class="epci-ecart">${epciEcartIndicateur(ind, x, y)}</td></tr>`;
+        return `<tr><td${t ? ` title="${epciEch(t[1])}"` : ''}>${k}${t ? ' — ' + epciEch(t[0]) : ''}</td><td>${gras(epciValeurTexte(ind, x), x, y)}</td><td>${gras(epciValeurTexte(ind, y), y, x)}</td><td class="epci-ecart">${epciEcartIndicateur(ind, x, y)}</td></tr>`;
     }).join('');
     const simulation = simules.length ? `<div class="epci-simulation">Simulation : des indicateurs de ${simules.map(epciEch).join(' et de ')} ont été modifiés à la main ; le tableau en tient compte.</div>` : '';
     return `<div class="epci-comparaison"><h4>Comparaison entre <strong>${epciEch(a.nom)}</strong> et <strong>${epciEch(b.nom)}</strong></h4>${simulation}` +
@@ -371,7 +372,7 @@ function epciComparaisonHtml(a, b, ra, rb, libelleMethode, simules = []) {
         `<tr><td>Communes</td><td>${a.nb_communes}</td><td>${b.nb_communes}</td><td class="epci-ecart">${epciEcartTexte(a.nb_communes, b.nb_communes, 0)}</td></tr>` +
         `<tr><td>Habitants${epciDonnees && epciDonnees.millesimes ? ' (' + epciDonnees.millesimes.Cho2 + ')' : ''}</td><td>${epciFmt(a.population_2023, 0)}</td><td>${epciFmt(b.population_2023, 0)}</td><td class="epci-ecart">${epciEcartTexte(a.population_2023, b.population_2023, 0)}</td></tr>` +
         `<tr><th colspan="4">Scores (0-10)</th></tr>${scores}<tr><th colspan="4">Indicateurs</th></tr>${indicateurs}</table>` +
-        `<div class="epci-petit">Agrégation : ${libelleMethode}. Écart = premier EPCI moins second. Mêmes bornes, mêmes p<sub>k</sub> et même échelle 0-10 que les communes.</div></div>`;
+        `<div class="epci-petit">Agrégation : ${libelleMethode}. Écart = premier EPCI moins second. En gras : le mieux placé des deux. Mêmes bornes, mêmes p<sub>k</sub> et même échelle 0-10 que les communes.</div></div>`;
 }
 
 // Bouton « Comparer », sélecteur du second EPCI et tableau, en bas de la fiche d'un EPCI
