@@ -337,3 +337,26 @@ test('Évolution : fenêtre « Toute la Corse » (tableau des variables, courbes
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
+
+test('Évolution : reprend la commune choisie dans le panneau (fiche + centrage) ; liste « Commune » de l\'onglet, synchronisée avec le panneau ; avertissement visible', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, nouvellesErreurs }) => {
+    await page.selectOption('#communeSelect', 'Casamaccioli');
+    await page.click('#validerCommune');
+    await page.click('.tab-button[data-tab="evolutiontab"]');
+    await page.waitForFunction(() => typeof evolutionSelection !== 'undefined' && evolutionSelection === 'Casamaccioli', null, { timeout: 10000 });
+    assert.ok((await page.locator('#evolution-fiche').innerText()).includes('Casamaccioli'));
+    assert.equal(await page.locator('#evolution-commune').inputValue(), 'Casamaccioli');
+    const centree = await page.evaluate(() => { let c = null; evolutionCouches.a0.eachLayer((l) => { if (l._evolutionNom === 'Casamaccioli') c = l.getBounds().getCenter(); }); return evolutionCartes.a0.getZoom() >= 9 && evolutionCartes.a0.getBounds().contains(c); });
+    assert.ok(centree, 'carte centrée sur la commune');
+    assert.equal(await page.locator('#evolution-commune option').count(), 1 + Object.keys(d.communes).length);
+    // choix dans la liste de l'onglet : fiche, et même commune dans le panneau de gauche
+    await page.selectOption('#evolution-commune', 'Aiti');
+    assert.ok((await page.locator('#evolution-fiche').innerText()).includes('Aiti'));
+    assert.equal(await page.locator('#communeSelect').inputValue(), 'Aiti');
+    // un clic sur la carte met la liste à jour
+    await page.evaluate(() => evolutionFiche('Bastia'));
+    assert.equal(await page.locator('#evolution-commune').inputValue(), 'Bastia');
+    assert.match(await page.locator('.evolution-avertissement').innerText(), /pas celles des autres onglets \(2024\)/);
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});

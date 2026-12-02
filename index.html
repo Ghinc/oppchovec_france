@@ -6,7 +6,7 @@
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
-  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261202c">
+  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261202f">
 </head>
 <body>
   <div id="app">
@@ -179,7 +179,10 @@
                 Les petites communes ont des valeurs instables d'une année à l'autre : lire leurs évolutions avec prudence. Avec les cases « EPCI pro rata habitants » ou « EPCI pro rata communes » (en haut), la série est agrégée par EPCI (moyenne pondérée par la population de chaque année, ou moyenne simple) avec les mêmes bornes que les communes.
               </span>
             </span>
-            <label class="evolution-choix">Variable affichée :
+            <label class="evolution-choix">Commune :
+              <select id="evolution-commune"><option value="">— choisir —</option></select>
+            </label>
+            <label class="evolution-choix">Variable :
               <select id="evolution-variable">
                 <option value="OppChoVec">Indice OppChoVec</option>
                 <option value="Opp">Opportunités (Opp)</option>
@@ -187,7 +190,7 @@
                 <option value="Vec">Vécu (Vec)</option>
               </select>
             </label>
-            <label class="evolution-option" title="Les évolutions des communes de moins de 100 habitants dépendent de quelques personnes (écart-type de la variation de l'indice : 1,4 à 1,8 point, contre 0,6 au-delà de 1 000 habitants)"><input type="checkbox" id="evolution-griser"> Griser les communes de moins de 100 habitants</label>
+            <label class="evolution-option" title="Les évolutions des communes de moins de 100 habitants dépendent de quelques personnes (écart-type de la variation de l'indice : 1,4 à 1,8 point, contre 0,6 au-delà de 1 000 habitants)"><input type="checkbox" id="evolution-griser"> Griser les moins de 100 hab.</label>
             <label class="evolution-option" title="Le drapeau « transports en commun » d'Opp3 (+100 points) repose sur un effectif de l'ordre d'une personne dans la plupart des petites communes : il change de statut pour 78 communes sur 360. Variante : drapeau levé à partir de 5 personnes (27 communes changent)."><input type="checkbox" id="evolution-robuste"> Opp3 robuste (≥ 5 actifs en transports en commun)</label>
             <span class="evolution-resume-zone">
               <button type="button" id="evolution-bouton-resume" class="evolution-bouton" aria-expanded="false" aria-controls="evolution-resume">Résumé chiffré ▾</button>
@@ -204,7 +207,7 @@
             <div class="evolution-carte" data-carte="variation"><h4><span>Évolution</span><button type="button" class="evolution-loupe" data-carte="variation" title="Agrandir cette carte" aria-label="Agrandir la carte d'évolution">🔍</button><button type="button" class="evolution-bouton-source" data-carte="variation" title="D'où viennent les données de cette carte ?" aria-label="Provenance des données de cette carte" aria-expanded="false">ⓘ</button><div class="evolution-popover evolution-source-popover" id="evolution-source-variation" hidden></div></h4><div id="map-evolution-variation" class="map"></div><div class="evolution-legende-carte"><div id="evolution-legende-variation" class="evolution-legende"></div></div></div>
           </div>
           <div class="evolution-bas">
-            <div id="evolution-fiche" class="evolution-fiche"><span class="evolution-petit">Cliquez sur une commune pour voir ses valeurs en 2016 et 2021.</span></div>
+            <div id="evolution-fiche" class="evolution-fiche"><p class="evolution-avertissement">Indice recalculé avec des sources disponibles en 2016 et en 2021 pour être comparable dans le temps : ses valeurs ne sont pas celles des autres onglets (2024).</p><span class="evolution-petit">Choisissez une commune dans la liste ou cliquez sur la carte pour voir ses valeurs en 2016 et 2021.</span></div>
           </div>
         </div>
 
@@ -218,7 +221,7 @@
   <script src="stage_ambroise/Code/WEB/lisa_data_betti.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data_betti_1pct.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/cah_data.js?v=20261020b"></script>
-  <script src="stage_ambroise/Code/WEB/evolution.js?v=20261202a"></script>
+  <script src="stage_ambroise/Code/WEB/evolution.js?v=20261202f"></script>
   <script src="stage_ambroise/Code/WEB/epci.js?v=20261202c"></script>
   <script src="stage_ambroise/Code/WEB/site.js?v=20261102b"></script>
   <script src="stage_ambroise/Code/WEB/dominance.js?v=20261020b"></script>

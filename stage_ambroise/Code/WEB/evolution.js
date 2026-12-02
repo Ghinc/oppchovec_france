@@ -380,7 +380,7 @@ function evolutionStyle(type, nom) {
         ? evolutionCouleurVariation(evolutionVariation(d, nom, evolutionVariable))
         : evolutionCouleurAnnee(evolutionValeur(d, nom, type === 'a0' ? a0 : a1, evolutionVariable));
     const grise = evolutionGriser && evolutionHabitants(d, nom) < EVOLUTION_SEUIL_FIABLE;       // commune trop petite : évolution peu fiable
-    return { fillColor: grise ? '#d9d9d9' : fill, color: nom === evolutionSelection ? '#d00000' : '#333', weight: nom === evolutionSelection ? 2.5 : 0.7, fillOpacity: grise ? 0.55 : 0.85 };
+    return { fillColor: grise ? '#d9d9d9' : fill, color: nom === evolutionSelection ? (typeof COULEUR_SELECTION !== 'undefined' ? COULEUR_SELECTION : '#ffcc00') : '#333', weight: nom === evolutionSelection ? 3.5 : 0.7, fillOpacity: grise ? 0.55 : 0.85 };
 }
 
 function evolutionInfobulle(type, nom) {
@@ -780,13 +780,18 @@ function evolutionFicheContenu(nom) {
         (estime.length ? `<div class="evolution-petit">Revenu fiscal non communiqué par la DGFiP (secret statistique) pour ${estime.join(' et ')} : valeur du département.</div>` : '');
 }
 
+// Rappel en tête de la fiche : les testeurs comparaient ces valeurs à celles des autres onglets (millésime 2024)
+const EVOLUTION_AVERTISSEMENT = '<p class="evolution-avertissement">Indice recalculé avec des sources disponibles en 2016 et en 2021 pour être comparable dans le temps : ses valeurs ne sont pas celles des autres onglets (2024).</p>';
+
 function evolutionAfficherFiche() {
-    document.getElementById('evolution-fiche').innerHTML = evolutionFicheContenu(evolutionSelection);
+    document.getElementById('evolution-fiche').innerHTML = EVOLUTION_AVERTISSEMENT + evolutionFicheContenu(evolutionSelection);
     document.querySelector('.evolution-bas').classList.toggle('avec-detail', evolutionDetailsOuverts.size > 0);      // le panneau du bas grandit quand un détail est déplié
 }
 
 function evolutionFiche(nom) {
     evolutionSelection = nom;
+    const liste = document.getElementById('evolution-commune');
+    if (liste && liste.value !== nom) liste.value = nom;
     for (const type of ['a0', 'a1', 'variation']) {
         evolutionCouches[type].eachLayer(l => { l.setStyle(evolutionStyle(type, l._evolutionNom)); if (l._evolutionNom === nom) l.bringToFront(); });
     }
@@ -825,6 +830,51 @@ async function evolutionBasculerVariante(robuste) {
 }
 
 // Couches des trois cartes : communes ou EPCI selon l'échelle (geoUnites, epci.js)
+// Liste « Commune » de l'en-tête : les communes (ou les EPCI) de la série, par ordre alphabétique
+function evolutionRemplirListe() {
+    const liste = document.getElementById('evolution-commune');
+    if (!liste || !evolutionDonnees) return;
+    const epci = evolutionEstEpci();
+    const noms = Object.keys(evolutionDonnees.communes).sort((a, b) => a.localeCompare(b, 'fr'));
+    liste.innerHTML = `<option value="">— choisir ${epci ? 'un EPCI' : 'une commune'} —</option>` +
+        noms.map(n => `<option value="${evolutionEchapper(n)}">${evolutionEchapper(n)}</option>`).join('');
+    liste.value = evolutionSelection && evolutionDonnees.communes[evolutionSelection] ? evolutionSelection : '';
+    liste.previousSibling && (liste.parentElement.firstChild.textContent = epci ? 'EPCI : ' : 'Commune : ');
+}
+
+// Les trois cartes se centrent sur la commune (elles bougent ensemble ; si une carte est agrandie, chacune est recentrée)
+const EVOLUTION_ZOOM_COMMUNE = 9;
+function evolutionCentrer(nom) {
+    for (const [type, carte] of Object.entries(evolutionCartes)) {
+        if (!evolutionCouches[type]) continue;
+        let couche = null;
+        evolutionCouches[type].eachLayer(l => { if (l._evolutionNom === nom) couche = l; });
+        if (couche) carte.setView(couche.getBounds().getCenter(), Math.max(EVOLUTION_ZOOM_COMMUNE, carte.getZoom()), { animate: false });
+        if (!evolutionAgrandie) break;           // vues liées : les autres suivent la première
+    }
+}
+
+// Choix d'une commune dans la liste de l'onglet : fiche, centrage, et même commune dans le reste de l'appli
+function evolutionChoisir(nom) {
+    if (!nom || !evolutionDonnees.communes[nom]) return;
+    evolutionFiche(nom);
+    evolutionCentrer(nom);
+    const principale = document.getElementById('communeSelect');
+    if (principale && principale.value !== nom && [...principale.options].some(o => o.value === nom)) {
+        principale.value = nom;
+        if (typeof afficherCommune === 'function') afficherCommune(nom);
+    }
+}
+
+// À l'ouverture de l'onglet : la commune choisie dans le panneau de gauche est reprise (fiche + centrage)
+function evolutionSuivreSelection() {
+    const principale = document.getElementById('communeSelect');
+    const nom = principale && principale.value;
+    if (!nom || !evolutionDonnees || !evolutionDonnees.communes[nom] || nom === evolutionSelection) return;
+    evolutionFiche(nom);
+    evolutionCentrer(nom);
+}
+
 function evolutionConstruireCouches() {
     const geo = typeof geoUnites === 'function' ? geoUnites() : communeJson;
     for (const [type, carte] of Object.entries(evolutionCartes)) {
@@ -848,11 +898,12 @@ function evolutionAppliquerEchelle() {
     evolutionSelection = null;
     evolutionMajDonnees();
     evolutionConstruireCouches();
+    evolutionRemplirListe();
     const [a0, a1] = evolutionDonnees.annees;
     document.querySelector('.evolution-titre-onglet').textContent = `Évolution ${a0} → ${a1}` + (epci ? ` · EPCI (${echelleEpci === 'epci-pop' ? 'population' : 'commune'})` : '');
     document.getElementById('evolution-griser').disabled = epci;           // les EPCI sont tous grands : pas de commune à griser
     evolutionRedessiner();
-    document.getElementById('evolution-fiche').innerHTML = `<span class="evolution-petit">Cliquez sur ${epci ? 'un EPCI' : 'une commune'} pour voir ses valeurs en ${a0} et ${a1}.</span>`;
+    document.getElementById('evolution-fiche').innerHTML = EVOLUTION_AVERTISSEMENT + `<span class="evolution-petit">Choisissez ${epci ? 'un EPCI' : 'une commune'} dans la liste ou cliquez sur la carte pour voir ses valeurs en ${a0} et ${a1}.</span>`;
     evolutionRecadrage = true;
     evolutionRecadrer();
     setTimeout(() => { evolutionRecadrer(); evolutionRecadrage = false; }, 600);
@@ -915,7 +966,7 @@ function evolutionBasculerResume(ouvrir) {
 async function initialiserOngletEvolution() {
     if (evolutionEnCours) return;
     if (evolutionInitialise) {
-        setTimeout(() => Object.values(evolutionCartes).forEach(c => c.invalidateSize()), 100);
+        setTimeout(() => { Object.values(evolutionCartes).forEach(c => c.invalidateSize()); evolutionSuivreSelection(); }, 100);
         return;
     }
     if (typeof communeJson === 'undefined' || !communeJson || !communeJson.features) {          // géométries pas encore chargées : on réessaie
@@ -966,6 +1017,8 @@ async function initialiserOngletEvolution() {
             enCours = false;
         });
     }
+    evolutionRemplirListe();
+    document.getElementById('evolution-commune').addEventListener('change', function () { evolutionChoisir(this.value); });
     document.getElementById('evolution-griser').addEventListener('change', function () { evolutionGriser = this.checked; evolutionRedessiner(); });
     document.getElementById('evolution-robuste').addEventListener('change', function () { evolutionBasculerVariante(this.checked); });
     document.getElementById('evolution-variable').addEventListener('change', function () {
@@ -977,6 +1030,7 @@ async function initialiserOngletEvolution() {
     setTimeout(() => {
         Object.values(evolutionCartes).forEach(c => c.invalidateSize());
         if (!evolutionAgrandie) evolutionCartes.a0.fitBounds(evolutionCouches.a0.getBounds(), { padding: [8, 8], animate: false });   // les autres cartes suivent (vues liées)
+        evolutionSuivreSelection();
     }, 150);
 }
 
