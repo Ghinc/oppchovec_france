@@ -2702,34 +2702,53 @@ function htmlPopulationCommune(nom) {
 }
 
 // Résumé en tête de fiche : points forts et points faibles, en mots simples (demande des trois testeurs du test utilisateur).
-// Position de chaque indicateur sur l'échelle corse (0 % = la plus basse, 100 % = la plus haute ; tous les indicateurs vont dans le sens « plus haut = mieux »).
+// Classement de la commune parmi les communes corses pour chaque indicateur (tous vont dans le sens « plus haut = mieux »).
+// Pas de pourcentage de l'échelle min-max ici : « droit de vote (0 %) » se lisait « personne ne vote » (retour de la doctorante, 2 déc.).
+// On affiche la vraie valeur quand elle parle d'elle-même, et le rang (« 352e sur 360 »).
 const NOMS_SIMPLES = {
-  Indicateur_Opp1: 'diplômes', Indicateur_Opp2: 'mixité sociale', Indicateur_Opp3: 'mobilité (voiture, transports)',
-  Indicateur_Opp4: 'internet et téléphone mobile', Indicateur_Cho1: ['peu ou pas d’habitants en quartier prioritaire', 'habitants en quartier prioritaire'],
-  Indicateur_Cho2: 'droit de vote', Indicateur_Vec1: 'revenu des foyers', Indicateur_Vec2: 'logement',
+  Indicateur_Opp1: 'niveau de diplôme', Indicateur_Opp2: 'mixité sociale', Indicateur_Opp3: 'mobilité (voiture, transports)',
+  Indicateur_Opp4: 'internet et téléphone mobile', Indicateur_Cho1: ['pas d’habitants en quartier prioritaire', 'habitants en quartier prioritaire'],
+  Indicateur_Cho2: 'part des adultes ayant le droit de vote', Indicateur_Vec1: 'revenu des foyers', Indicateur_Vec2: 'conditions de logement',
   Indicateur_Vec3: 'stabilité de l’emploi', Indicateur_Vec4: 'services à moins de 20 min'
 };
-const SEUIL_FORT = 66, SEUIL_FAIBLE = 33, NB_POINTS = 3;
-function pointsFortsFaibles(valeurs) {
-  const rangs = Object.entries(valeurs)
-    .filter(([ind]) => NOMS_SIMPLES[ind])
-    .map(([ind, v]) => ({ ind, pct: Math.min(100, Math.max(0, pctDepuisValeur(ind, v))) }))
-    .filter(x => Number.isFinite(x.pct));
+// Indicateurs dont la valeur brute parle d'elle-même (les autres sont des indices sans unité : on ne donne que le rang)
+const VALEUR_PARLANTE = new Set(['Indicateur_Opp1', 'Indicateur_Opp4', 'Indicateur_Cho1', 'Indicateur_Cho2', 'Indicateur_Vec1', 'Indicateur_Vec4']);
+const PART_FORTE = 0.25, NB_POINTS = 3;   // point fort : dans le quart des communes les mieux placées ; point faible : dans le quart le moins bien placé
+
+// Position de `valeur` parmi les communes d'origine (hors la commune elle-même) : rang de compétition et part des communes
+// moins bien placées (les ex æquo comptent pour moitié : les ~340 communes sans quartier prioritaire ne ressortent pas toutes en point fort).
+function positionCommune(ind, valeur, nomCommune) {
+  let dessus = 0, dessous = 0, egales = 0;
+  for (const [nom, vals] of Object.entries(indicateursOrigine)) {
+    if (nom === nomCommune) continue;
+    const v = vals && vals[ind];
+    if (typeof v !== 'number' || !Number.isFinite(v)) continue;
+    if (v > valeur) dessus++; else if (v < valeur) dessous++; else egales++;
+  }
+  const autres = dessus + dessous + egales;
+  return { rang: dessus + 1, n: autres + 1, part: autres ? (dessous + egales / 2) / autres : 0.5 };
+}
+function pointsFortsFaibles(valeurs, nomCommune) {
+  const positions = Object.entries(valeurs)
+    .filter(([ind, v]) => NOMS_SIMPLES[ind] && typeof v === 'number' && Number.isFinite(v))
+    .map(([ind, v]) => ({ ind, valeur: v, ...positionCommune(ind, v, nomCommune) }));
   const nom = (ind, fort) => { const n = NOMS_SIMPLES[ind]; return Array.isArray(n) ? n[fort ? 0 : 1] : n; };
   return {
-    forts: rangs.filter(x => x.pct >= SEUIL_FORT).sort((a, b) => b.pct - a.pct).slice(0, NB_POINTS).map(x => ({ ...x, nom: nom(x.ind, true) })),
-    faibles: rangs.filter(x => x.pct <= SEUIL_FAIBLE).sort((a, b) => a.pct - b.pct).slice(0, NB_POINTS).map(x => ({ ...x, nom: nom(x.ind, false) }))
+    forts: positions.filter(x => x.part >= 1 - PART_FORTE).sort((a, b) => b.part - a.part).slice(0, NB_POINTS).map(x => ({ ...x, nom: nom(x.ind, true) })),
+    faibles: positions.filter(x => x.part <= PART_FORTE).sort((a, b) => a.part - b.part).slice(0, NB_POINTS).map(x => ({ ...x, nom: nom(x.ind, false) }))
   };
 }
-function htmlResumeCommune(valeurs) {
-  if (!valeurs || !bornesRef) return '';
-  const { forts, faibles } = pointsFortsFaibles(valeurs);
-  const liste = xs => xs.length ? xs.map(x => `${x.nom} <span class="resume-pct">(${x.pct.toFixed(0)} %)</span>`).join(', ') : '<em>aucun indicateur nettement ' + (xs === forts ? 'au-dessus' : 'en dessous') + ' des autres communes</em>';
+function htmlResumeCommune(valeurs, nomCommune) {
+  if (!valeurs || !indicateursOrigine || !Object.keys(indicateursOrigine).length) return '';
+  const { forts, faibles } = pointsFortsFaibles(valeurs, nomCommune);
+  const detail = x => (VALEUR_PARLANTE.has(x.ind) ? formaterValeur(META_INDICATEURS[x.ind], x.valeur) + ' · ' : '') + `${ordinalFr(x.rang)} sur ${x.n}`;
+  const liste = (xs, fort) => xs.length ? xs.map(x => `${x.nom} <span class="resume-pct">(${detail(x)})</span>`).join(', ')
+    : `<em>aucun indicateur dans le quart des communes ${fort ? 'les mieux' : 'les moins bien'} placées</em>`;
   return `<div class="resume-commune">
       <div class="resume-titre">En bref, par rapport aux autres communes corses</div>
-      <p><strong>Points forts :</strong> ${liste(forts)}</p>
-      <p><strong>Points faibles :</strong> ${liste(faibles)}</p>
-      <p class="resume-note">% = position sur l'échelle corse (0 % : la commune la plus basse, 100 % : la plus haute). Le détail de chaque indicateur est plus bas.</p>
+      <p><strong>Points forts :</strong> ${liste(forts, true)}</p>
+      <p><strong>Points faibles :</strong> ${liste(faibles, false)}</p>
+      <p class="resume-note">Point fort : la commune est dans le quart des communes corses les mieux placées ; point faible : dans le quart le moins bien placé. Le rang compare aux autres communes, pas à un objectif. Le détail de chaque indicateur est plus bas.</p>
     </div>`;
 }
 
@@ -2773,7 +2792,7 @@ function afficherCommune(communeNom) {
     <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
     ${typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(communeNom) : ''}
     ${htmlPopulationCommune(communeNom)}
-    ${htmlResumeCommune(commune)}
+    ${htmlResumeCommune(commune, communeNom)}
     <h4>Indicateurs :</h4>
     <p class="sliders-legende">0 % = valeur la plus basse observée en Corse, 100 % = la plus haute · ▾ = valeur d'origine</p>
     <ul>

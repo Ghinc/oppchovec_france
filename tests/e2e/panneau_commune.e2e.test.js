@@ -258,8 +258,11 @@ test('fiche : résumé « points forts / points faibles » en mots simples ; Cho
   await avecAppli(async ({ page }) => {
     await ouvrirCommune(page, 'Casamaccioli');
     const resume = normaliser(await page.locator('#resultCommune .resume-commune').innerText());
-    assert.match(resume, /Points forts : .*internet et téléphone mobile \(\d+ %\)/);
-    assert.match(resume, /Points faibles : .*services à moins de 20 min \(\d+ %\)/);
+    // vraie valeur + rang quand la valeur parle d'elle-même, rang seul pour les indices sans unité
+    assert.match(resume, /Points forts : .*conditions de logement \(\d+e sur 360\)/);
+    assert.match(resume, /Points forts : .*part des adultes ayant le droit de vote \([\d,]+ % · \d+e sur 360\)/);
+    assert.match(resume, /Points faibles : .*niveau de diplôme \([\d,]+ \/ 7 · \d+e sur 360\)/);
+    assert.doesNotMatch(resume, /\(0 %|\(100 %/, 'pas de position min-max (« 0 % » se lisait comme une vraie part)');
     assert.doesNotMatch(resume, /Opp\d|Cho\d|Vec\d/, 'pas de codes dans le résumé');
     // Casamaccioli n'a personne en quartier prioritaire : indicateur et sous-curseur à 100 %, curseur retourné (le mieux placé à droite)
     assert.match(normaliser(await page.locator('#Indicateur_Cho1_val').innerText()), /^100 % de l'échelle corse/);
@@ -268,6 +271,6 @@ test('fiche : résumé « points forts / points faibles » en mots simples ; Cho
     // le résumé suit la simulation : revenu au maximum corse, Recalculer → le revenu devient un point fort
     await deplacer(page, 'Indicateur_Vec1', 100);
     await cliquerBouton(page, 'Recalculer');
-    assert.match(normaliser(await page.locator('#resultCommune .resume-commune').innerText()), /Points forts : .*revenu des foyers \(100 %\)/);
+    assert.match(normaliser(await page.locator('#resultCommune .resume-commune').innerText()), /Points forts : .*revenu des foyers \([\d\s ]+ € · (1re|2e) sur 360\)/);
   });
 });
