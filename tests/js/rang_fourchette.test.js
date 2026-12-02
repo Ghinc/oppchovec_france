@@ -42,10 +42,11 @@ test('rangs de compétition : ex æquo au même rang, le suivant saute ; valeurs
   assert.deepEqual(rangs, { b: 1, a: 2, c: 2, d: 4 });
 });
 
-test('texte : « 47e avec la pondération retenue ; quelle que soit la pondération, entre la 30e et la 110e place »', () => {
-  assert.equal(R.texteFourchette(47, { meilleur: 30, pire: 110 }), '47e avec la pondération retenue ; quelle que soit la pondération, entre la 30e et la 110e place');
-  assert.equal(R.texteFourchette(1, { meilleur: 1, pire: 12 }), '1re avec la pondération retenue ; quelle que soit la pondération, entre la 1re et la 12e place');
-  assert.match(R.texteFourchette(5, { meilleur: 5, pire: 5 }), /exactement la 5e place$/);
+test('texte : « 47e sur 360 ; sensibilité aux pondérations : entre la 30e et la 110e place »', () => {
+  assert.equal(R.texteFourchette(47, { meilleur: 30, pire: 110 }, 360), '47e sur 360 ; sensibilité aux pondérations : entre la 30e et la 110e place');
+  assert.equal(R.texteFourchette(1, { meilleur: 1, pire: 12 }, 360), '1re sur 360 ; sensibilité aux pondérations : entre la 1re et la 12e place');
+  assert.equal(R.texteBornes({ meilleur: 3, pire: 3 }), 'toujours la 3e place');
+  assert.equal(R.texteFourchette(5, { meilleur: 5, pire: 5 }), "5e ; sensibilité aux pondérations : toujours la 5e place");
 });
 
 for (const [nom, scores] of [['scores bruts 0-1', scores01], ['scores 0-10', scores10]]) {
@@ -122,9 +123,10 @@ for (const mode of ['betti', 'egal']) {
     app.ev('afficherCommune("Ajaccio")');
     const html = String(app.elements.get('resultCommune').innerHTML);
     const indice = json(app, 'indiceFinale'), r = R.comparerUnites(scores10), rangs = R.rangsIndice(indice, r.noms);
-    const attendu = R.texteFourchette(rangs.Ajaccio, R.fourchetteRang(r, 'Ajaccio'));
+    assert.ok(html.includes(`<strong>Rang :</strong> ${R.ordinalFr(rangs.Ajaccio)} sur 360</p>`), 'rang sur le nombre de communes');
+    const attendu = `<strong>Sensibilité aux pondérations :</strong> ${R.texteBornes(R.fourchetteRang(r, 'Ajaccio'))}`;
     assert.ok(html.includes(attendu), `texte attendu : ${attendu}`);
-    assert.ok(html.includes('Ce sont des limites extrêmes : la commune ne peut pas sortir de cette fourchette, quelle que soit la pondération, mais aucune pondération ne la place forcément à ses extrémités.'));
+    assert.ok(html.includes('<strong>Elle ne dit rien de la fiabilité des données</strong>'), 'l’infobulle distingue sensibilité et fiabilité');
   });
 }
 
@@ -141,7 +143,8 @@ test('simulation : la fourchette suivie dans le panneau est celle de la commune 
   assert.ok(fApres.meilleur <= fAvant.meilleur && fApres.pire <= fAvant.pire, 'améliorer tous les indicateurs ne peut aggraver aucune borne');
   assert.ok(fApres.meilleur < fAvant.meilleur || fApres.pire < fAvant.pire, 'au moins une borne a bougé');
   const html = String(app.elements.get('resultCommune').innerHTML);
-  assert.ok(html.includes(R.texteFourchette(R.rangsIndice(json(app, 'indiceFinale'), apres.noms).Bastia, fApres)), 'le panneau affiche la nouvelle fourchette');
+  assert.ok(html.includes(`${R.ordinalFr(R.rangsIndice(json(app, 'indiceFinale'), apres.noms).Bastia)} sur 360`), 'le panneau affiche le nouveau rang');
+  assert.ok(html.includes(R.texteBornes(fApres)), 'le panneau affiche la nouvelle fourchette');
 });
 
 test('échelle EPCI : 19 EPCI, bornes 1 et 19, rang actuel dans la fourchette, effectifs = 18', async () => {
@@ -157,6 +160,6 @@ test('échelle EPCI : 19 EPCI, bornes 1 et 19, rang actuel dans la fourchette, e
       assert.equal(e.mieux + e.moins + e.depend + e.identiques, 18, nom);
     }
     app.ev(`afficherCommune(${JSON.stringify(r.noms[0])})`);
-    assert.ok(String(app.elements.get('resultCommune').innerHTML).includes('quelle que soit la pondération'), `${mode} : ligne de rang dans la fiche EPCI`);
+    assert.ok(String(app.elements.get('resultCommune').innerHTML).includes('Sensibilité aux pondérations'), `${mode} : ligne de rang dans la fiche EPCI`);
   }
 });

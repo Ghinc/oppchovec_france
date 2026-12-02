@@ -330,10 +330,10 @@ let epciPanneauNom = null;                       // EPCI affiché dans le pannea
 function epciAfficherDansPanneau(nom) {         // panneau « sélection » de la barre latérale : fiche de l'EPCI choisi
     epciPanneauNom = nom;
     for (const c of Dejasurligner.splice(0)) reinitialiserStyleCommune(c, indicateursCommune);
-    surlignerCommune(nom, 'red');
+    surlignerCommune(nom, COULEUR_SELECTION);
     const e = epciDonnees.epci.find(x => x.nom === nom);
     const autre = e && epciComparaisons[e.siren] ? epciDonnees.epci.find(x => x.siren === epciComparaisons[e.siren]) : null;
-    if (autre) surlignerCommune(autre.nom, 'red');                    // comme pour deux communes comparées : les deux sont surlignés sur les cartes
+    if (autre) surlignerCommune(autre.nom, COULEUR_SELECTION);                    // comme pour deux communes comparées : les deux sont surlignés sur les cartes
     document.getElementById('resultCommune').innerHTML = e ? (typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(nom) : '') + epciFicheHtml(e, null) + epciDetailCalculHtml(e) + epciComparerHtml(e) : '<p style="color:red;">❌ Données introuvables pour cet EPCI.</p>';
 }
 
