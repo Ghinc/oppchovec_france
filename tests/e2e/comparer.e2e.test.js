@@ -30,7 +30,7 @@ test('Comparer ma commune : trois teintes, effectifs, phrase d\'explication, lig
     assert.equal(ef.mieux + ef.moins + ef.depend + ef.identiques, 359);
     assert.ok(resume.includes('Une commune qui fait mieux sur les trois dimensions passera devant quelle que soit la façon de pondérer. Pour les communes en gris, l\'ordre dépend de l\'importance donnée à chaque dimension.'));
     const rang = R.rangsIndice(await page.evaluate(() => indiceFinale), r.noms).Corte;
-    assert.ok(resume.includes(R.texteFourchette(rang, R.fourchetteRang(r, 'Corte'))), resume);
+    assert.ok(resume.includes(R.texteFourchette(rang, R.fourchetteRang(r, 'Corte'), r.n)), resume);
 
     const legende = (await page.$eval('#comparer-legende', (e) => e.innerText)).replace(/\s+/g, ' ');
     for (const t of ['Fait mieux sur les trois dimensions', 'Fait moins bien sur les trois dimensions', 'Ça dépend de ce qu\'on privilégie']) assert.ok(legende.includes(t), t);
@@ -132,7 +132,7 @@ test('Comparer ma commune : une commune modifiée avec les curseurs change de ca
     // la ligne du panneau latéral dit la même chose
     const panneau = (await page.$eval('#resultCommune', (e) => e.innerText)).replace(/\s+/g, ' ');
     const rang = R.rangsIndice(await page.evaluate(() => indiceFinale), r.noms).Bastia;
-    assert.ok(panneau.includes(R.texteFourchette(rang, R.fourchetteRang(r, 'Bastia'))), panneau);
+    assert.ok(panneau.includes(`${R.ordinalFr(rang)} sur ${r.n}`) && panneau.includes(R.texteBornes(R.fourchetteRang(r, 'Bastia'))), panneau);
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
@@ -231,7 +231,7 @@ test('Avec SITE_COMPARER = false : onglet retiré, la fourchette reste dans le p
     assert.equal(await page.$('.tab-button[data-tab="comparertab"]'), null);
     await choisir(page, 'Corte');
     await page.waitForSelector('.rang-info');
-    assert.match(await page.$eval('#resultCommune', (e) => e.innerText), /quelle que soit la pondération, entre la/);
+    assert.match(await page.$eval('#resultCommune', (e) => e.innerText), /Sensibilité aux pondérations : entre la/);
     assert.deepEqual(nouvellesErreurs(), []);
   }, { sansComparer: true });
 });

@@ -1288,6 +1288,7 @@ function afficherCarteUnique(mapId, type, geojsonData, indicateursDict, titre) {
             }
             communeLayers[type][name] = layer;
             layer.bindPopup(`<strong>${name}</strong><br>${titre}: ${val !== undefined ? val.toFixed(2) : 'N/A'}/10`);
+            layer.bindTooltip(`${name} · ${val !== undefined ? val.toFixed(2).replace('.', ',') : '–'}`, { sticky: true, direction: 'top', className: 'infobulle-commune' });   // nom au survol, comme dans Comparer et Évolution
             layer.on('click', () => selectionnerCommuneDepuisCarte(name));       // le clic sélectionne aussi la commune dans la liste et affiche sa fiche
         }
     }).addTo(cartes[type]);
@@ -1643,6 +1644,8 @@ function ajouterLegendeLISA(carte, seuil) {
 }
 
 // fonction pour surligner les contours d'une commune sur toutes les cartes
+// Contour de la commune sélectionnée : jaune épais (le rouge se confondait avec les routes principales)
+const COULEUR_SELECTION = "#ffcc00";
 function surlignerCommune(nomCommune, couleur = "orange") {
     // Parcourir tous les types de cartes
     for (const mapType in communeLayers) {
@@ -1650,7 +1653,7 @@ function surlignerCommune(nomCommune, couleur = "orange") {
             const layer = communeLayers[mapType][nomCommune];
             layer.setStyle({
                 color: couleur,
-                weight: 3,
+                weight: 4,
                 fillOpacity: 0.7
             });
             layer.bringToFront();
@@ -2216,7 +2219,19 @@ if (validateBtn) {
     return;
   }
   afficherCommune(selectedCommune);
+  centrerSurCommune(selectedCommune);
 });
+
+// Choix dans la liste + « Valider » : les cartes principales se centrent sur la commune (ou l'EPCI), à un zoom qui montre aussi ses voisines.
+// Pas au clic sur la carte : l'utilisateur y a déjà choisi son cadrage.
+const ZOOM_COMMUNE = 10;
+function centrerSurCommune(nom) {
+  for (const type of ['oppchovec', 'opp', 'cho', 'vec']) {
+    const layer = communeLayers[type] && communeLayers[type][nom], carte = cartes[type];
+    if (!layer || !carte || !layer.getBounds) continue;
+    carte.setView(layer.getBounds().getCenter(), Math.max(ZOOM_COMMUNE, carte.getZoom()), { animate: false });
+  }
+}
 
 // === Sliders homogènes : position 0-100 % = valeur normalisée min-max sur la Corse (bornes figées) ===
 // La position est exactement le v_norm de la formule ; la valeur brute est toujours affichée à côté.
@@ -2225,12 +2240,13 @@ const META_INDICATEURS = {
   Indicateur_Opp2: { unite: '', decimales: 3 },
   Indicateur_Opp3: { unite: 'pts', decimales: 1 },
   Indicateur_Opp4: { unite: '%', decimales: 1 },
-  Indicateur_Cho1: { unite: '', decimales: 2 },
+  // Cho1 = −log(personnes en quartier prioritaire) : affiché en nombre de personnes, plus parlant que le logarithme
+  Indicateur_Cho1: { unite: '', decimales: 2, texte: v => { const p = v < 0 ? Math.round(Math.exp(-v)) : 0; return `${p.toLocaleString('fr-FR')} pers. en quartier prioritaire`; } },
   Indicateur_Cho2: { unite: '%', decimales: 1 },
   Indicateur_Vec1: { unite: '€', decimales: 0 },
   Indicateur_Vec2: { unite: '', decimales: 3 },
   Indicateur_Vec3: { unite: '', decimales: 3 },
-  Indicateur_Vec4: { unite: 'services', decimales: 0 }
+  Indicateur_Vec4: { unite: 'services à 20 min', decimales: 0 }
 };
 
 // Indicateurs décomposés : un slider par sous-composante, l'indicateur est recalculé par sa formule d'origine
@@ -2309,6 +2325,7 @@ function valeurDepuisPct(indicateur, pct) {
 
 function formaterValeur(meta, valeur) {
   meta = meta || { unite: '', decimales: 2 };
+  if (meta.texte) return meta.texte(valeur);
   const txt = (valeur * (meta.facteur || 1)).toLocaleString('fr-FR', { minimumFractionDigits: meta.decimales, maximumFractionDigits: meta.decimales });
   return meta.unite ? `${txt} ${meta.unite}` : txt;
 }
@@ -2655,12 +2672,30 @@ const TITRES_INDICATEURS = {
   Indicateur_Vec1: ['Revenu', 'Avoir un revenu décent'],
   Indicateur_Vec2: ['Logement', 'Avoir un logement décent'],
   Indicateur_Vec3: ['Emploi stable', "Stabilité de l'emploi"],
-  Indicateur_Vec4: ['Services', 'Être proche des services']
+  Indicateur_Vec4: ['Services à 20 min', 'Être proche des services : nombre de services accessibles en moins de 20 minutes en voiture']
 };
 
 function titreIndicateurHtml(indicateur) {
   const t = TITRES_INDICATEURS[indicateur];
   return t ? `<span class="indicateur-titre" title="${t[1].replace(/"/g, '&quot;')}">${t[0]}</span>` : '';
+}
+
+// Population (recensement 2023) et foyers fiscaux de la commune, d'après details_calcul.json ; avertissement sous 100 habitants
+// (même seuil que l'onglet Évolution) et quand le revenu est la moyenne départementale (secret statistique).
+const SEUIL_PETITE_COMMUNE = 100;
+function htmlPopulationCommune(nom) {
+  const d = detailsCalcul && detailsCalcul[nom];
+  if (!d) return '';
+  const pop = d.Cho2 && d.Cho2.population, foyers = d.Vec1 && d.Vec1.foyers;
+  const n = v => Math.round(v).toLocaleString('fr-FR');
+  let html = '';
+  if (typeof pop === 'number') {
+    html += `<p class="fiche-population"><strong>Population :</strong> ${n(pop)} habitant${pop >= 2 ? 's' : ''} (recensement 2023)` +
+      (typeof foyers === 'number' && foyers > 0 ? ` · ${n(foyers)} foyer${foyers >= 2 ? 's' : ''} fiscaux` : '') + `</p>`;
+    if (pop < SEUIL_PETITE_COMMUNE) html += `<p class="fiche-fragile">⚠ Petite commune (moins de ${SEUIL_PETITE_COMMUNE} habitants) : les indicateurs reposent sur très peu de personnes et peuvent changer beaucoup pour un seul ménage. À lire avec prudence.</p>`;
+  }
+  if (d.Vec1 && d.Vec1.departemental) html += `<p class="fiche-fragile">⚠ Revenu sous secret statistique : c'est la moyenne du département qui est utilisée.</p>`;
+  return html;
 }
 
 // Chaîne JavaScript entre apostrophes, sûre dans un attribut HTML entre guillemets (onclick="f('…')") :
@@ -2682,7 +2717,7 @@ function afficherCommune(communeNom) {
        Dejasurligner.pop(commune)
        console.log(Dejasurligner)
   }
-  surlignerCommune(communeNom, "red");
+  surlignerCommune(communeNom, COULEUR_SELECTION);
 
   const resultDiv = document.getElementById("resultCommune");
 
@@ -2704,6 +2739,7 @@ function afficherCommune(communeNom) {
     <p><strong>Commune :</strong> ${communeNom}</p>
     <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
     ${typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(communeNom) : ''}
+    ${htmlPopulationCommune(communeNom)}
     <h4>Indicateurs :</h4>
     <p class="sliders-legende">0 % = valeur la plus basse observée en Corse, 100 % = la plus haute · ▾ = valeur d'origine</p>
     <ul>
@@ -2834,8 +2870,8 @@ function afficherCommune(communeNom) {
        console.log(Dejasurligner)
   }
   console.log(Dejasurligner)
-  surlignerCommune(commune1, "red");
-  surlignerCommune(commune2, "red");
+  surlignerCommune(commune1, COULEUR_SELECTION);
+  surlignerCommune(commune2, COULEUR_SELECTION);
 
   comparaisonEnCours = { commune1, commune2 }; // 👈 Sauvegarde
   const data1 = indicateursCommune[commune1];

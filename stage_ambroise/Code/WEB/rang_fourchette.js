@@ -85,13 +85,16 @@ function rangsIndice(indice, noms) {
 // 1 -> « 1re », 47 -> « 47e »
 function ordinalFr(k) { return k === 1 ? '1re' : k + 'e'; }
 
-// « 47e avec la pondération retenue ; quelle que soit la pondération, entre la 30e et la 110e place »
-function texteFourchette(rang, f) {
-    const fixe = f.meilleur === f.pire;
-    const bornes = fixe ? `exactement la ${ordinalFr(f.meilleur)} place` : `entre la ${ordinalFr(f.meilleur)} et la ${ordinalFr(f.pire)} place`;
-    return `${ordinalFr(rang)} avec la pondération retenue ; quelle que soit la pondération, ${bornes}`;
+// « entre la 30e et la 110e place » (ou « toujours la 1re place » si la fourchette est réduite à un rang)
+function texteBornes(f) {
+    return f.meilleur === f.pire ? `toujours la ${ordinalFr(f.meilleur)} place` : `entre la ${ordinalFr(f.meilleur)} et la ${ordinalFr(f.pire)} place`;
+}
+
+// « 47e sur 360 ; sensibilité aux pondérations : entre la 30e et la 110e place »
+function texteFourchette(rang, f, n) {
+    return `${ordinalFr(rang)}${n ? ' sur ' + n : ''} ; sensibilité aux pondérations : ${texteBornes(f)}`;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { comparerUnites, effectifsUnite, categoriesUnite, fourchetteRang, rangsIndice, ordinalFr, texteFourchette, RANG_DIMENSIONS };
+    module.exports = { comparerUnites, effectifsUnite, categoriesUnite, fourchetteRang, rangsIndice, ordinalFr, texteBornes, texteFourchette, RANG_DIMENSIONS };
 }

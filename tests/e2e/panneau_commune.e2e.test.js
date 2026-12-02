@@ -61,7 +61,7 @@ test('panneau commune : déplacer un curseur puis recalculer ne change que cette
     const depart = await photoPage(page);
     await ouvrirCommune(page, 'Bastia');
     await deplacer(page, 'Indicateur_Vec4', 100);
-    assert.match(normaliser(await page.locator('#Indicateur_Vec4_val').innerText()), /^100 % de l'échelle corse · valeur : 5 278 services$/);
+    assert.match(normaliser(await page.locator('#Indicateur_Vec4_val').innerText()), /^100 % de l'échelle corse · valeur : 5 278 services à 20 min$/);
     await cliquerBouton(page, 'Recalculer');
     const apres = await photoPage(page);
     assert.ok(apres.indice.Bastia > depart.indice.Bastia);
@@ -207,5 +207,38 @@ test('carte : la fenêtre d\'une commune dit « Score OppChoVec » (et non OppCh
     assert.match(apres, /^(1|2|5|10|20) km$/, `après zoom : ${apres}`);
     const largeur = await page.locator('#map-oppchovec .leaflet-control-scale-line').evaluate((e) => e.offsetWidth);
     assert.ok(largeur >= 20 && largeur <= 125, `largeur ${largeur} px`);
+  });
+});
+
+test('fiche : population et foyers fiscaux ; avertissement sous 100 habitants (Aiti) mais pas pour Ajaccio ; Cho1 en nombre de personnes', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    await ouvrirCommune(page, 'Aiti');
+    let fiche = normaliser(await page.locator('#resultCommune').innerText());
+    assert.match(fiche, /Population : 27 habitants \(recensement 2023\) · 13 foyers fiscaux/);
+    assert.match(fiche, /Petite commune \(moins de 100 habitants\)/);
+    assert.match(fiche, /Sensibilité aux pondérations : entre la \d+e et la \d+e place/);
+    assert.match(fiche, /Rang : \d+e sur 360/);
+    await ouvrirCommune(page, 'Ajaccio');
+    fiche = normaliser(await page.locator('#resultCommune').innerText());
+    assert.match(fiche, /Population : [\d ]+ habitants/);
+    assert.doesNotMatch(fiche, /Petite commune/);
+    const cho1 = normaliser(await page.locator('#resultCommune .indicateur-row', { has: page.locator('#Indicateur_Cho1_jauge') }).locator('.slider-echelle').first().innerText());
+    assert.match(cho1, /^Corse : [\d ]+ pers\. en quartier prioritaire → 0 pers\. en quartier prioritaire$/, cho1);
+  });
+});
+
+test('carte : nom au survol, centrage sur la commune choisie dans la liste, contour jaune (distinct des routes)', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    const zoomAvant = await page.evaluate(() => cartes.oppchovec.getZoom());
+    await ouvrirCommune(page, 'Casamaccioli');
+    const etat = await page.evaluate(() => {
+      const l = communeLayers.oppchovec.Casamaccioli, c = cartes.oppchovec;
+      return { zoom: c.getZoom(), dedans: c.getBounds().contains(l.getBounds().getCenter()), couleur: l.options.color,
+               infobulle: l.getTooltip() && l.getTooltip().getContent() };
+    });
+    assert.ok(etat.zoom >= 10 && etat.zoom > zoomAvant, `zoom ${zoomAvant} → ${etat.zoom}`);
+    assert.ok(etat.dedans, 'la commune est dans la vue');
+    assert.equal(etat.couleur, '#ffcc00');
+    assert.match(etat.infobulle, /^Casamaccioli · \d+,\d\d$/);
   });
 });

@@ -19,7 +19,7 @@ const comparerEstEPCI = () => typeof echelleEstEPCI === 'function' && echelleEst
 const comparerPluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
 const comparerUnite = (n = 1) => comparerEstEPCI() ? 'EPCI' : (n > 1 ? 'communes' : 'commune');
 
-const COMPARER_INFOBULLE = 'Ce sont des limites extrêmes : la commune ne peut pas sortir de cette fourchette, quelle que soit la pondération, mais aucune pondération ne la place forcément à ses extrémités.';
+const COMPARER_INFOBULLE = 'Selon l\'importance donnée aux trois dimensions (opportunités, choix, vécu), le rang peut varier entre ces deux places, mais pas au-delà. Une fourchette large veut dire que le classement dépend surtout de ce choix. <strong>Elle ne dit rien de la fiabilité des données</strong> : une petite commune peut avoir une fourchette étroite et des chiffres fragiles.';
 const COMPARER_PHRASE = 'Une commune qui fait mieux sur les trois dimensions passera devant quelle que soit la façon de pondérer. Pour les communes en gris, l\'ordre dépend de l\'importance donnée à chaque dimension.';
 
 // Comparaison de toutes les unités entre elles + rangs de l'indice courant (mode de pondération retenu)
@@ -29,21 +29,23 @@ function comparerCalcul() {
 }
 
 function comparerInfoHtml() {
-    return `<span class="rang-info" tabindex="0" role="button" aria-label="Que signifie cette fourchette ?">ⓘ<span class="rang-info-bulle" role="tooltip">${COMPARER_INFOBULLE}</span></span>`;
+    return `<span class="rang-info" tabindex="0" role="button" aria-label="Que signifie la sensibilité aux pondérations ?">ⓘ<span class="rang-info-bulle" role="tooltip">${COMPARER_INFOBULLE}</span></span>`;
 }
 
-// « 47e avec la pondération retenue ; quelle que soit la pondération, entre la 30e et la 110e place » (+ infobulle)
+// « 47e sur 360 ; sensibilité aux pondérations : entre la 30e et la 110e place » (+ infobulle)
 function comparerLigneRang(calcul, nom) {
     const rang = calcul.rangs[nom];
     if (!calcul.cmp.dominants[nom] || rang === undefined) return '';
-    return `${texteFourchette(rang, fourchetteRang(calcul.cmp, nom))} ${comparerInfoHtml()}`;
+    return `${texteFourchette(rang, fourchetteRang(calcul.cmp, nom), calcul.cmp.n)} ${comparerInfoHtml()}`;
 }
 
-// Ligne du panneau latéral (fiche d'une commune ou d'un EPCI)
+// Lignes du panneau latéral (fiche d'une commune ou d'un EPCI) : le rang, puis sa sensibilité aux pondérations
 function htmlFourchetteRang(nom) {
     if (typeof scoresParCommune === 'undefined' || !scoresParCommune || !scoresParCommune[nom]) return '';
-    const ligne = comparerLigneRang(comparerCalcul(), nom);
-    return ligne ? `<p class="rang-fourchette"><strong>Rang :</strong> ${ligne}</p>` : '';
+    const calcul = comparerCalcul(), rang = calcul.rangs[nom];
+    if (!calcul.cmp.dominants[nom] || rang === undefined) return '';
+    return `<p class="rang-fourchette"><strong>Rang :</strong> ${ordinalFr(rang)} sur ${calcul.cmp.n}</p>` +
+        `<p class="rang-fourchette"><strong>Sensibilité aux pondérations :</strong> ${texteBornes(fourchetteRang(calcul.cmp, nom))} ${comparerInfoHtml()}</p>`;
 }
 
 // Valeurs affichées avec assez de décimales pour que deux scores différents ne paraissent pas égaux
@@ -197,8 +199,8 @@ function comparerRemplir() {
         const effectifs = COMPARER_RAMPE_LARGEUR.map(() => 0);
         cmp.noms.forEach(nom => { effectifs[comparerClasseLargeur(largeurs[nom], seuils)]++; });
         const noms = [`moins de ${seuils[0]} places`, `de ${seuils[0]} à ${seuils[1] - 1} places`, `de ${seuils[1]} à ${seuils[2] - 1} places`, `de ${seuils[2]} à ${seuils[3] - 1} places`, `${seuils[3]} places ou plus`];
-        html = `<p class="comparer-ligne-rang">Largeur de la fourchette = pire rang possible − meilleur rang possible. Plus elle est étroite, plus le rang de ${comparerEstEPCI() ? 'l\'EPCI' : 'la commune'} est solide ; plus elle est large, plus il dépend de la façon de pondérer.</p>` +
-            `<p class="comparer-effectifs">Largeur minimale ${tri[0]} · médiane ${mediane} · maximale ${tri[tri.length - 1]} (sur ${cmp.n - 1} possibles)</p>` +
+        html = `<p class="comparer-ligne-rang">Largeur de la fourchette = pire rang possible − meilleur rang possible. Plus elle est étroite, moins le rang de ${comparerEstEPCI() ? 'l\'EPCI' : 'la commune'} dépend de la façon de pondérer les trois dimensions. Elle ne mesure pas la fiabilité des données.</p>` +
+            `<p class="comparer-effectifs">Largeur minimale ${tri[0]} · médiane ${mediane} · maximale ${tri[tri.length - 1]} (écart le plus grand possible : ${cmp.n - 1} places)</p>` +
             (ref ? `<p class="comparer-ligne-rang"><strong>${comparerEch(ref)}</strong> : ${comparerLigneRang(calcul, ref)}</p>` : '');
         leg = `<div class="comparer-legende-titre">Largeur de la fourchette</div>` +
             effectifs.map((n, i) => `<div class="comparer-legende-ligne"><span class="comparer-pastille" style="background:${COMPARER_RAMPE_LARGEUR[i]}"></span>${noms[i]} — ${n}</div>`).join('');
