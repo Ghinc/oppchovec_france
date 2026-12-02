@@ -2876,6 +2876,11 @@ function afficherCommune(communeNom) {
 
 
 // fonction pour selectionner une commune de comparaison
+// Comparaison de deux unités : la meilleure valeur en gras (tous les indicateurs et scores vont dans le sens « plus haut = mieux » ; égalité : aucune des deux)
+function enGrasSiMeilleur(texte, v, autre) {
+  return (Number.isFinite(v) && Number.isFinite(autre) && v > autre) ? `<strong>${texte}</strong>` : texte;
+}
+
   function afficherComparaison(communeNom1) {
   const comparaisonDiv = document.getElementById("comparaisonCommune");
   comparaisonDiv.style.display = "block";
@@ -2965,8 +2970,8 @@ for (const indicateur in data1) {
             🛈
           </button>
         </td>
-        <td>${data1[indicateur].toFixed(2)}</td>
-        <td>${data2[indicateur].toFixed(2)}</td>
+        <td>${enGrasSiMeilleur(data1[indicateur].toFixed(2), data1[indicateur], data2[indicateur])}</td>
+        <td>${enGrasSiMeilleur(data2[indicateur].toFixed(2), data2[indicateur], data1[indicateur])}</td>
       </tr>
       <tr id="info-row-${indicateur}_comp" style="display: none;">
         <td colspan="3" style="background: #f0f8ff; padding: 10px; border-left: 3px solid #4a90e2;">
@@ -2979,9 +2984,11 @@ for (const indicateur in data1) {
 }
 
 html += `
+      <tr>
         <td>${"OppChoVec"}</td>
-        <td>${valeurIndice1.toFixed(2)}/10</td>
-        <td>${valeurIndice2.toFixed(2)}/10</td>
+        <td>${enGrasSiMeilleur(valeurIndice1.toFixed(2) + '/10', valeurIndice1, valeurIndice2)}</td>
+        <td>${enGrasSiMeilleur(valeurIndice2.toFixed(2) + '/10', valeurIndice2, valeurIndice1)}</td>
+      </tr>
     </tbody>
   </table>
 `;

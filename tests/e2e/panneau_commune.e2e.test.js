@@ -274,3 +274,26 @@ test('fiche : résumé « points forts / points faibles » en mots simples ; Cho
     assert.match(normaliser(await page.locator('#resultCommune .resume-commune').innerText()), /Points forts : .*revenu des foyers \([\d\s ]+ € · (1re|2e) sur 360\)/);
   });
 });
+
+test('comparaison de deux communes : pour chaque indicateur et pour l’indice, la meilleure des deux valeurs est en gras (aucune en cas d’égalité)', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    await ouvrirCommune(page, 'Casamaccioli');
+    await page.evaluate(() => afficherResultatComparaison('Casamaccioli', 'Ajaccio'));
+    const lignes = await page.evaluate(() => {
+      const d1 = indicateursCommune.Casamaccioli, d2 = indicateursCommune.Ajaccio;
+      const tbody = document.querySelector('#comparaisonCommune table tbody');
+      return [...tbody.querySelectorAll('tr')].filter(tr => tr.cells.length === 3).map(tr => {
+        const bouton = tr.cells[0].querySelector('[data-indicator]');
+        const ind = bouton ? bouton.dataset.indicator : null, lib = ind || tr.cells[0].textContent.trim();
+        const [a, b] = ind ? [d1[ind], d2[ind]] : [indiceFinale.Casamaccioli, indiceFinale.Ajaccio];
+        return { lib, a, b, g1: !!tr.cells[1].querySelector('strong'), g2: !!tr.cells[2].querySelector('strong') };
+      });
+    });
+    assert.equal(lignes.length, 11, JSON.stringify(lignes));
+    for (const l of lignes) {
+      assert.equal(l.g1, l.a > l.b, `${l.lib} : gras côté Casamaccioli`);
+      assert.equal(l.g2, l.b > l.a, `${l.lib} : gras côté Ajaccio`);
+    }
+    assert.ok(lignes.some(l => l.g1) && lignes.some(l => l.g2), 'chacune gagne au moins une ligne');
+  });
+});
