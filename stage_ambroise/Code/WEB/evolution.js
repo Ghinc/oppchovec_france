@@ -10,7 +10,7 @@ const EVOLUTION_VARIABLES = {
 };
 const EVOLUTION_NOMS_INDICATEURS = {
     Opp1: 'Opp1 · niveau de diplôme (1-4)', Opp2: 'Opp2 · diversité sociale', Opp3: 'Opp3 · mobilité', Opp4: 'Opp4 · connectivité (4G, débit, fibre)',
-    Cho1: 'Cho1 · quartiers prioritaires (−log du nombre de personnes)', Cho2: 'Cho2 · droit de vote (proxy : Français de 18 ans et plus parmi les 16 ans et plus, %)', Vec1: 'Vec1 · revenu fiscal moyen par foyer (€)', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l\'emploi', Vec4: 'Vec4 · services à 20 minutes (nombre)',
+    Cho1: 'Cho1 · quartiers prioritaires', Cho2: 'Cho2 · droit de vote (proxy : Français de 18 ans et plus parmi les 16 ans et plus, %)', Vec1: 'Vec1 · revenu fiscal moyen par foyer (€)', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l\'emploi', Vec4: 'Vec4 · services à 20 minutes (nombre)',
 };
 // Carte d'évolution (points sur 10) : classes de Jenks (5) calculées sur les 360 variations de la variable affichée (seuils_jenks_variation dans serie_temporelle.json).
 // Couleurs : la classe qui contient 0 est neutre (blanc), les classes en dessous sont rouges (recul), celles au-dessus bleues (progression) : le signe reste lisible même si les classes ne sont pas centrées sur 0.
@@ -363,6 +363,7 @@ function evolutionComposantes(donnees, commune, cle) {
 function evolutionEchapper(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+const evolutionPersonnesQpv = v => v < 0 ? Math.round(Math.exp(-v)) : 0;   // Cho1 = −log(personnes), 0 si aucune
 const evolutionFmt = (x, d = 2) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 function evolutionCouleurAnnee(valeur) {
@@ -756,10 +757,14 @@ function evolutionFicheContenu(nom) {
     const c = d.communes[nom];
     const epci = evolutionEstEpci();
     const lignes = Object.keys(EVOLUTION_NOMS_INDICATEURS).map(k => {
-        const x0 = c[String(a0)].indicateurs[k], x1 = c[String(a1)].indicateurs[k];
-        const dec = EVOLUTION_DECIMALES[k] ?? 2;
+        let x0 = c[String(a0)].indicateurs[k], x1 = c[String(a1)].indicateurs[k];
+        let dec = EVOLUTION_DECIMALES[k] ?? 2, precision = '';
+        if (k === 'Cho1') {        // commune : en personnes (Cho1 = −log du nombre, exactement réversible), comme dans la fiche principale ; EPCI : moyenne des indices, non réversible
+            if (epci) precision = ' (indice −log)';
+            else { x0 = evolutionPersonnesQpv(x0); x1 = evolutionPersonnesQpv(x1); dec = 0; precision = ' (personnes)'; }
+        }
         const ouvert = evolutionDetailsOuverts.has(k);
-        return `<tr class="evolution-ligne-score" data-variable="${k}" tabindex="0" role="button" aria-expanded="${ouvert}" title="Cliquer pour ${ouvert ? 'replier' : 'voir'} le détail du calcul"><td>${ouvert ? '▾' : '▸'} ${EVOLUTION_NOMS_INDICATEURS[k]} ${evolutionBadgeIndicateur(k)}</td><td>${evolutionFmt(x0, dec)}</td><td>${evolutionFmt(x1, dec)}</td><td><strong>${evolutionSigne(x1 - x0, dec)}</strong></td></tr>` +
+        return `<tr class="evolution-ligne-score" data-variable="${k}" tabindex="0" role="button" aria-expanded="${ouvert}" title="Cliquer pour ${ouvert ? 'replier' : 'voir'} le détail du calcul"><td>${ouvert ? '▾' : '▸'} ${EVOLUTION_NOMS_INDICATEURS[k]}${precision} ${evolutionBadgeIndicateur(k)}</td><td>${evolutionFmt(x0, dec)}</td><td>${evolutionFmt(x1, dec)}</td><td><strong>${evolutionSigne(x1 - x0, dec)}</strong></td></tr>` +
             (ouvert ? `<tr class="evolution-detail"><td colspan="4">${epci ? evolutionIndicateurEpciHtml(k, nom) : evolutionIndicateurHtml(k, nom)}</td></tr>` : '');
     }).join('');
     const scores = Object.keys(EVOLUTION_VARIABLES).map(v => {
