@@ -360,3 +360,16 @@ test('Évolution : reprend la commune choisie dans le panneau (fiche + centrage)
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
+
+test('Évolution : Cho1 en personnes en quartier prioritaire dans la fiche d\'une commune (et non en −log)', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    await page.click('.tab-button[data-tab="evolutiontab"]');
+    await page.waitForFunction(() => typeof evolutionCouches !== 'undefined' && evolutionCouches.variation);
+    await page.evaluate(() => evolutionFiche('Bastia'));
+    const ligne = (await page.locator('#evolution-fiche tr', { hasText: 'Cho1' }).first().innerText()).replace(/\s+/g, ' ');
+    const [, a0, a1] = ['2016', '2021'].reduce((acc, a) => acc.concat(Math.round(Math.exp(-d.communes.Bastia[a].indicateurs.Cho1)).toLocaleString('fr-FR').replace(/\s/g, ' ')), [null]);
+    assert.match(ligne, /Cho1 · quartiers prioritaires \(personnes\)/);
+    assert.ok(ligne.includes(a0) && ligne.includes(a1), `${ligne} : ${a0} et ${a1} attendus`);
+    assert.doesNotMatch(ligne, /−log/);
+  });
+});
