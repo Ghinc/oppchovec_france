@@ -99,7 +99,7 @@ test('panneau commune : décocher le réseau de bus et pousser « emploi stable 
   await avecAppli(async ({ page }) => {
     await ouvrirCommune(page, 'Bastia');
     await page.uncheck('#Indicateur_Opp3__bus');
-    assert.match(normaliser(await page.locator('#Indicateur_Opp3_val').innerText()), /180,3 pts/);
+    assert.match(normaliser(await page.locator('#Indicateur_Opp3_val').innerText()), /0,601/);
     await deplacer(page, 'Indicateur_Vec3__stable', 100);
     const parts = await page.evaluate(() => JSON.parse(JSON.stringify(brouillonSousComp.valeurs.Indicateur_Vec3)));
     assert.ok(proche(Object.values(parts).reduce((a, b) => a + b, 0), 100, 1e-6));
@@ -132,10 +132,10 @@ test('panneau commune : pas de ⓘ de provenance en double ; la description (bul
     // la bulle verte de chaque indicateur : « Source : … » avec une année
     const descriptions = await page.$$eval('#resultCommune .indicator-info-box p', (els) => els.map((e) => e.textContent));
     assert.equal(descriptions.length, 10);
-    for (const d of descriptions) assert.match(d, /Source : .*(20\d\d|T4 2024)/, d);
+    for (const d of descriptions) assert.match(d, /Sources? : .*(20\d\d|T4 2024)/, d);
     // précisions de provenance qui n'étaient que dans les anciennes infobulles
     const toutes = descriptions.join(' ');
-    for (const mot of ['transport.data.gouv.fr', 'Filosofi', 'OSRM', 'Ma connexion internet', 'référence 1er janvier 2020', 'revenus 2024']) assert.ok(toutes.includes(mot), mot);
+    for (const mot of ['transport.data.gouv.fr', 'Filosofi', 'OSRM', 'Ma connexion internet', '1er janvier 2020', 'revenus 2024']) assert.ok(toutes.includes(mot), mot);
   });
 });
 

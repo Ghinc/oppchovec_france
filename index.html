@@ -142,7 +142,8 @@
                 Chaque indicateur est agrégé par EPCI, puis passe par la même chaîne de calcul que les communes (mêmes bornes, mêmes pondérations p<sub>k</sub>, même échelle 0-10, mêmes classes de Jenks) : un EPCI est directement comparable à une commune.
                 <strong>Pro rata du nombre d'habitants</strong> : moyenne des communes pondérée par leur population <em>au millésime de chaque indicateur</em> (2023 pour tous les indicateurs issus du recensement, pour Opp4, Vec1 et Vec4 — dernière population publiée —, et 2020 pour Cho1).
                 <strong>Moyenne simple</strong> : chaque commune compte pour 1, quelle que soit sa taille.
-                Précaution : une moyenne de valeurs communales n'est exacte que pour les indicateurs additifs ; pour Opp2 (indice de Theil), Vec1 (revenu fiscal moyen par foyer), Opp3 (somme de composantes et d'indicatrices) et Cho1 (logarithme du nombre de personnes en quartier prioritaire) c'est une approximation ; l'écart entre les deux méthodes est surtout visible sur Cho1 dans les agglomérations.
+                Cho1 au pro rata est exact : exp(− habitants de l'EPCI en quartier prioritaire ÷ population de l'EPCI en 2020), ce qui revient à moyenner les parts des communes pondérées par leur population 2020.
+                Précaution : une moyenne de valeurs communales n'est exacte que pour les indicateurs additifs ; pour Opp2 (indice de Theil), Vec1 (revenu fiscal moyen par foyer), Opp3 (moyenne d'une part et de deux indicatrices 0/1 : en moyenne pondérée, g et h deviennent la part de la population qui vit dans une commune desservie), et pour Cho1 en moyenne simple, c'est une approximation.
               </span>
             </span>
             <label class="epci-choix"><input type="checkbox" id="epci-prorata" checked> Pro rata du nombre d'habitants <span class="epci-petit">(décoché : moyenne simple)</span></label>
@@ -175,7 +176,7 @@
             <span class="evolution-info" tabindex="0" role="button" aria-label="À savoir avant de lire ces cartes">ⓘ
               <span class="evolution-info-texte" role="tooltip">
                 Indice OppChoVec <em>comparable dans le temps</em> : mêmes sources, mêmes définitions et même échelle pour les deux années, mais
-                <strong>10 indicateurs sur 10</strong>, recalculés avec des sources disponibles aux deux dates : ce n'est donc pas exactement l'indice des autres onglets. Opp4 (connectivité) est la moyenne de la 4G (population couverte par au moins un opérateur, cartes ARCEP de mars 2017 et de décembre 2021), du débit de 30 Mbit/s et de la fibre (locaux éligibles). Opp1 est ici un niveau de diplôme sur 4 niveaux. Cho1 utilise la géographie des quartiers prioritaires de 2015 aux deux dates (population de 2013 et de 2018). Vec1 est le revenu fiscal moyen par foyer fiscal (DGFiP) en euros courants (non corrigés de l'inflation, d'où une hausse de Vec en grande partie nominale) ; pour 14 communes sous secret statistique il prend la valeur de leur département.
+                <strong>10 indicateurs sur 10</strong>, recalculés avec des sources disponibles aux deux dates : ce n'est donc pas exactement l'indice des autres onglets. Opp4 (connectivité) est la moyenne de la 4G (population couverte par au moins un opérateur, cartes ARCEP de mars 2017 et de décembre 2021), du débit de 30 Mbit/s et de la fibre (locaux éligibles). Opp1 est ici un niveau de diplôme sur 4 niveaux. Cho1 utilise la géographie des quartiers prioritaires de 2015 aux deux dates (population de 2013 et de 2018). Opp3 suit la formule de l'article ((v + g + h) ÷ 3), mais aucune donnée d'arrêts n'est datée de 2016 ni de 2021 : g reprend les arrêts de car et les gares de 2026 et h les trois réseaux de bus qui existaient aux deux dates (Ajaccio, Bastia, Porto-Vecchio), si bien qu'Opp3 n'évolue que par la part des ménages motorisés. Vec1 est le revenu fiscal moyen par foyer fiscal (DGFiP) en euros courants (non corrigés de l'inflation, d'où une hausse de Vec en grande partie nominale) ; pour 14 communes sous secret statistique il prend la valeur de leur département.
                 Les petites communes ont des valeurs instables d'une année à l'autre : lire leurs évolutions avec prudence. Avec les cases « EPCI pro rata habitants » ou « EPCI pro rata communes » (en haut), la série est agrégée par EPCI (moyenne pondérée par la population de chaque année, ou moyenne simple) avec les mêmes bornes que les communes.
               </span>
             </span>
@@ -187,8 +188,7 @@
                 <option value="Vec">Vécu (Vec)</option>
               </select>
             </label>
-            <label class="evolution-option" title="Les évolutions des communes de moins de 100 habitants dépendent de quelques personnes (écart-type de la variation de l'indice : 1,4 à 1,8 point, contre 0,6 au-delà de 1 000 habitants)"><input type="checkbox" id="evolution-griser"> Griser les communes de moins de 100 habitants</label>
-            <label class="evolution-option" title="Le drapeau « transports en commun » d'Opp3 (+100 points) repose sur un effectif de l'ordre d'une personne dans la plupart des petites communes : il change de statut pour 78 communes sur 360. Variante : drapeau levé à partir de 5 personnes (27 communes changent)."><input type="checkbox" id="evolution-robuste"> Opp3 robuste (≥ 5 actifs en transports en commun)</label>
+            <label class="evolution-option" title="Les évolutions des communes de moins de 100 habitants dépendent de quelques personnes (écart-type de la variation de l'indice : 1,01 point sous 100 habitants, contre 0,86 à partir de 1 000 ; corrélation de l'indice entre les deux dates : 0,58 contre 0,93)"><input type="checkbox" id="evolution-griser"> Griser les communes de moins de 100 habitants</label>
             <span class="evolution-resume-zone">
               <button type="button" id="evolution-bouton-resume" class="evolution-bouton" aria-expanded="false" aria-controls="evolution-resume">Résumé chiffré ▾</button>
               <div id="evolution-resume" class="evolution-resume evolution-popover" hidden>Chargement…</div>
@@ -218,12 +218,12 @@
   <script src="stage_ambroise/Code/WEB/lisa_data_betti.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data_betti_1pct.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/cah_data.js?v=20261020b"></script>
-  <script src="stage_ambroise/Code/WEB/evolution.js?v=20261202a"></script>
-  <script src="stage_ambroise/Code/WEB/epci.js?v=20261101a"></script>
+  <script src="stage_ambroise/Code/WEB/evolution.js?v=20261203a"></script>
+  <script src="stage_ambroise/Code/WEB/epci.js?v=20261203a"></script>
   <script src="stage_ambroise/Code/WEB/site.js?v=20261102b"></script>
   <script src="stage_ambroise/Code/WEB/dominance.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/rang_fourchette.js?v=20261101a"></script>
-  <script src="stage_ambroise/Code/WEB/comparer.js?v=20261102b"></script>
-  <script src="stage_ambroise/Code/WEB/script.js?v=20261202a"></script>
+  <script src="stage_ambroise/Code/WEB/comparer.js?v=20261203a"></script>
+  <script src="stage_ambroise/Code/WEB/script.js?v=20261203a"></script>
 </body>
 </html>
