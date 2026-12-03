@@ -27,7 +27,7 @@ let evolutionCouches = {};         // couches GeoJSON
 let evolutionVariable = 'OppChoVec';
 let evolutionSelection = null;
 // Fiabilité : l'évolution d'une très petite commune est surtout du hasard du recensement (quelques personnes de plus ou de moins). Mesuré sur la série : écart-type de la variation de l'indice
-// de 1,8 point sous 50 habitants, 1,4 entre 50 et 99, 1,0 à 1,2 entre 100 et 999, 0,6 à partir de 1 000 (voir RAPPORT_AUDIT_EVOLUTION).
+// de 1,01 point sous 100 habitants, 0,88 entre 100 et 999, 0,86 à partir de 1 000 ; corrélation de l'indice entre les deux dates : 0,58, 0,74, 0,93 (série de novembre 2026).
 const EVOLUTION_SEUIL_FIABLE = 100;      // habitants
 let evolutionGriser = false;             // griser les communes sous le seuil sur les trois cartes
 const evolutionDonneesParVariante = {};  // { standard } : fichier chargé (la variante « Opp3 robuste » a été retirée en novembre 2026 avec le drapeau d'usage des transports en commun)
@@ -370,7 +370,7 @@ function evolutionSourcesHtml(type) {
 
 // ---------- Infobulles ⓘ à chaque ligne des tableaux : d'où vient la donnée de la ligne ----------
 const EVOLUTION_SOURCES_COURT = {
-    Opp1: 'INSEE, recensement (2016 → 2021)', Opp2: 'INSEE, recensement (2016 → 2021)', Opp3: 'INSEE, recensement (2016 → 2021) ; bus : liste fixe de 3 communes',
+    Opp1: 'INSEE, recensement (2016 → 2021)', Opp2: 'INSEE, recensement (2016 → 2021)', Opp3: 'INSEE, recensement (2016 → 2021) ; arrêts de car et gares de 2026 et 3 réseaux de bus, les mêmes aux deux dates',
     Opp4: 'ARCEP et Observatoire THD (2016-2017) → ARCEP (2021)', Cho1: 'INSEE, quartiers prioritaires (2013 → 2018)', Cho2: 'INSEE, recensement (2016 → 2021)',
     Vec1: 'DGFiP, IRCOM (revenus 2016 → 2021)', Vec2: 'INSEE, recensement (2016 → 2021)', Vec3: 'INSEE, recensement (2016 → 2021)', Vec4: 'INSEE, BPE (2016 → 2021) et OSRM',
 };
@@ -476,7 +476,7 @@ function evolutionResumeHtml() {
 
 const evolutionDetailsOuverts = new Set();     // scores dont le détail est déplié (conservé quand on change de commune)
 
-const EVOLUTION_DECIMALES = { Opp3: 0, Vec1: 0 };
+const EVOLUTION_DECIMALES = { Opp3: 3, Vec1: 0 };            // Opp3 = (v + g + h) / 3, entre 0 et 1 depuis novembre 2026
 const evolutionSigne = (x, dec) => { const r = Number(x.toFixed(dec)); return (r > 0 ? '+' : '') + evolutionFmt(r === 0 ? 0 : x, dec); };   // jamais de « −0,00 »       // « + » seulement si l'écart arrondi est positif
 function evolutionFleche(x, dec) {
     const r = Number(x.toFixed(dec));
@@ -734,7 +734,7 @@ async function initialiserOngletEvolution() {
     }
     evolutionEnCours = true;
     try {
-        const reponse = await fetch(BASE_PATH + 'serie_temporelle.json?v=20261017b');
+        const reponse = await fetch(BASE_PATH + 'serie_temporelle.json?v=20261203a');
         if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
         evolutionDonneesParVariante.standard = await reponse.json();
         evolutionMajDonnees();
