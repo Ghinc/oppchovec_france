@@ -104,7 +104,7 @@ MUTATIONS = [
              remplacer("    sousComposantesCommune = structuredClone(sousComposantesOrigine);\r\n    recalculerCarteOppChoVec();", "    recalculerCarteOppChoVec();")),
     Mutation("parts_vec3_non_couplees", "les parts d'emploi ne sont plus couplées", f"{WEB}/script.js", remplacer("if (def.parts) redistribuerParts", "if (false) redistribuerParts")),
     Mutation("mode_par_defaut_egal", "mode p_k par défaut = égal au lieu de Betti", f"{WEB}/script.js", remplacer("let modeCalculPk = 'betti';", "let modeCalculPk = 'egal';")),
-    Mutation("description_cho1_exp", "description de Cho1 redevenue exp(-...)", f"{WEB}/script.js", remplacer("−log(nombre de personnes vivant", "exp(−nombre de personnes vivant")),
+    Mutation("description_cho1_log", "description de Cho1 redevenue −log(...)", f"{WEB}/script.js", remplacer("exp(− part de la population vivant", "−log(part de la population vivant")),
     Mutation("seuil_de_repli_perime", "seuil de repli codé en dur périmé", f"{WEB}/script.js", remplacer("oppchovec: [0, 2.28,", "oppchovec: [0, 2.30,")),
     Mutation("identifiant_dom_inexistant", "script.js lit un id absent de index.html", f"{WEB}/script.js", lambda t: t + "\r\ndocument.getElementById('id-qui-nexiste-pas');\r\n"),
     Mutation("syntaxe_cassee", "erreur de syntaxe JavaScript", f"{WEB}/script.js", lambda t: t + "\r\n}}}\r\n", suites=("python", "js", "e2e"), attendu=("python", "js", "e2e")),

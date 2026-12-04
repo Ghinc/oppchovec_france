@@ -100,7 +100,7 @@ test('panneau commune : décocher le réseau de bus et pousser « emploi stable 
   await avecAppli(async ({ page }) => {
     await ouvrirCommune(page, 'Bastia');
     await page.uncheck('#Indicateur_Opp3__bus');
-    assert.match(normaliser(await page.locator('#Indicateur_Opp3_val').innerText()), /180,3 pts/);
+    assert.match(normaliser(await page.locator('#Indicateur_Opp3_val').innerText()), /0,601/);
     await deplacer(page, 'Indicateur_Vec3__stable', 100);
     const parts = await page.evaluate(() => JSON.parse(JSON.stringify(brouillonSousComp.valeurs.Indicateur_Vec3)));
     assert.ok(proche(Object.values(parts).reduce((a, b) => a + b, 0), 100, 1e-6));
@@ -133,10 +133,10 @@ test('panneau commune : pas de ⓘ de provenance en double ; la description (bul
     // la bulle verte de chaque indicateur : « Source : … » avec une année
     const descriptions = await page.$$eval('#resultCommune .indicator-info-box p', (els) => els.map((e) => e.textContent));
     assert.equal(descriptions.length, 10);
-    for (const d of descriptions) assert.match(d, /Source : .*(20\d\d|T4 2024)/, d);
+    for (const d of descriptions) assert.match(d, /Sources? : .*(20\d\d|T4 2024)/, d);
     // précisions de provenance qui n'étaient que dans les anciennes infobulles
     const toutes = descriptions.join(' ');
-    for (const mot of ['transport.data.gouv.fr', 'Filosofi', 'OSRM', 'Ma connexion internet', 'référence 1er janvier 2020', 'revenus 2024']) assert.ok(toutes.includes(mot), mot);
+    for (const mot of ['transport.data.gouv.fr', 'Filosofi', 'OSRM', 'Ma connexion internet', '1er janvier 2020', 'revenus 2024']) assert.ok(toutes.includes(mot), mot);
   });
 });
 
@@ -210,7 +210,7 @@ test('carte : la fenêtre d\'une commune dit « Score OppChoVec » (et non OppCh
   });
 });
 
-test('fiche : population et foyers fiscaux ; avertissement sous 100 habitants (Aiti) mais pas pour Ajaccio ; Cho1 en nombre de personnes', { skip: sauter }, async () => {
+test('fiche : population et foyers fiscaux ; avertissement sous 100 habitants (Aiti) mais pas pour Ajaccio ; Cho1 en part des habitants en quartier prioritaire', { skip: sauter }, async () => {
   await avecAppli(async ({ page }) => {
     await ouvrirCommune(page, 'Aiti');
     let fiche = normaliser(await page.locator('#resultCommune').innerText());
@@ -223,7 +223,7 @@ test('fiche : population et foyers fiscaux ; avertissement sous 100 habitants (A
     assert.match(fiche, /Population : [\d ]+ habitants/);
     assert.doesNotMatch(fiche, /Petite commune/);
     const cho1 = normaliser(await page.locator('#resultCommune .indicateur-row', { has: page.locator('#Indicateur_Cho1_jauge') }).locator('.slider-echelle').first().innerText());
-    assert.match(cho1, /^Corse : [\d ]+ pers\. en quartier prioritaire → 0 pers\. en quartier prioritaire$/, cho1);
+    assert.match(cho1, /^Corse : [\d,]+ % des habitants en quartier prioritaire → 0,0 % des habitants en quartier prioritaire$/, cho1);
   });
 });
 
@@ -266,8 +266,8 @@ test('fiche : résumé « points forts / points faibles » en mots simples ; Cho
     assert.doesNotMatch(resume, /Opp\d|Cho\d|Vec\d/, 'pas de codes dans le résumé');
     // Casamaccioli n'a personne en quartier prioritaire : indicateur et sous-curseur à 100 %, curseur retourné (le mieux placé à droite)
     assert.match(normaliser(await page.locator('#Indicateur_Cho1_val').innerText()), /^100 % de l'échelle corse/);
-    assert.match(normaliser(await page.locator('#Indicateur_Cho1__personnes_qpv_val').innerText()), /^100 % de l'échelle corse · valeur : 0 pers\./);
-    assert.equal(await page.locator('#Indicateur_Cho1__personnes_qpv').getAttribute('dir'), 'rtl');
+    assert.match(normaliser(await page.locator('#Indicateur_Cho1__part_qpv_val').innerText()), /^100 % de l'échelle corse · valeur : 0,0 %/);
+    assert.equal(await page.locator('#Indicateur_Cho1__part_qpv').getAttribute('dir'), 'rtl');
     // le résumé suit la simulation : revenu au maximum corse, Recalculer → le revenu devient un point fort
     await deplacer(page, 'Indicateur_Vec1', 100);
     await cliquerBouton(page, 'Recalculer');

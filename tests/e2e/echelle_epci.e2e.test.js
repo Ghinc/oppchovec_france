@@ -255,7 +255,7 @@ test('Mode EPCI : « Comparer » dans le panneau (comme pour deux communes) — 
     assert.deepEqual(grasIdx, [attendu.idxa > attendu.idxb, attendu.idxb > attendu.idxa]);
     const grasVec1 = await tableau.locator('tr', { hasText: 'Vec1' }).first().evaluate(tr => [!!tr.cells[1].querySelector('strong'), !!tr.cells[2].querySelector('strong')]);
     assert.deepEqual(grasVec1, [attendu.vec1a > attendu.vec1b, attendu.vec1b > attendu.vec1a]);
-    assert.equal(await tableau.locator('tr', { hasText: 'Habitants' }).locator('strong').count(), 0, 'pas de gras sur les effectifs');
+    assert.equal(await tableau.locator('tr', { hasText: /^\s*Habitants/ }).locator('strong').count(), 0, 'pas de gras sur les effectifs (ligne « Habitants » seule : la ligne de Cho1 contient « habitants en quartier prioritaire »)');
     const lVec1 = await ligne('Vec1');
     assert.ok(lVec1.includes(fmt(attendu.vec1a, 0)) && lVec1.includes(fmt(attendu.vec1b, 0)) && lVec1.includes('€'), lVec1);
     // les deux EPCI sont surlignés sur la carte principale
