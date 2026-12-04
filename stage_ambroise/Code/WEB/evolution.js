@@ -94,7 +94,7 @@ function evolutionResume(donnees, variable, minHab = 0) {
 // Pour chaque indicateur : moyenne sur la Corse aux deux dates (pondérée par la population de chaque année, ou chaque commune pour 1), variation, nombre de communes en hausse / en baisse,
 // contribution à la variation du score de sa dimension, dispersion entre communes (pouvoir discriminant) et corrélation avec la variation de l'indice (variable explicative de l'évolution).
 const EVOLUTION_SEUIL_STABLE = 0.5;          // en points de l'échelle de l'indicateur (0-100) : en dessous, une commune compte comme « stable »
-const EVOLUTION_FORMAT_INDICATEURS = { Opp1: [2, ''], Opp2: [3, ''], Opp3: [0, ''], Opp4: [1, ' %'], Cho1: [2, ''], Cho2: [1, ' %'], Vec1: [0, ' €'], Vec2: [3, ''], Vec3: [3, ''], Vec4: [0, ''] };
+const EVOLUTION_FORMAT_INDICATEURS = { Opp1: [2, ''], Opp2: [3, ''], Opp3: [3, ''], Opp4: [1, ' %'], Cho1: [3, ''], Cho2: [1, ' %'], Vec1: [0, ' €'], Vec2: [3, ''], Vec3: [3, ''], Vec4: [0, ''] };
 const EVOLUTION_NOMS_COURTS = { Opp1: 'Opp1 · diplôme', Opp2: 'Opp2 · diversité sociale', Opp3: 'Opp3 · mobilité', Opp4: 'Opp4 · connectivité', Cho1: 'Cho1 · quartiers prioritaires', Cho2: 'Cho2 · droit de vote', Vec1: 'Vec1 · revenu fiscal moyen', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l’emploi', Vec4: 'Vec4 · services à 20 min' };
 const EVOLUTION_COURBES = [['OppChoVec', 'Indice', '#222222'], ['Opp', 'Opp', '#0072b2'], ['Cho', 'Cho', '#d55e00'], ['Vec', 'Vec', '#009e73']];
 
@@ -361,7 +361,7 @@ function evolutionComposantes(donnees, commune, cle) {
 function evolutionEchapper(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-const evolutionPersonnesQpv = v => v < 0 ? Math.round(Math.exp(-v)) : 0;   // Cho1 = −log(personnes), 0 si aucune
+const evolutionPartQpv = v => v > 0 && v < 1 ? -100 * Math.log(v) : 0;   // Cho1 = exp(− part) : part de la population en quartier prioritaire, en %
 const evolutionFmt = (x, d = 2) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 function evolutionCouleurAnnee(valeur) {
@@ -757,9 +757,8 @@ function evolutionFicheContenu(nom) {
     const lignes = Object.keys(EVOLUTION_NOMS_INDICATEURS).map(k => {
         let x0 = c[String(a0)].indicateurs[k], x1 = c[String(a1)].indicateurs[k];
         let dec = EVOLUTION_DECIMALES[k] ?? 2, precision = '';
-        if (k === 'Cho1') {        // commune : en personnes (Cho1 = −log du nombre, exactement réversible), comme dans la fiche principale ; EPCI : moyenne des indices, non réversible
-            if (epci) precision = ' (indice −log)';
-            else { x0 = evolutionPersonnesQpv(x0); x1 = evolutionPersonnesQpv(x1); dec = 0; precision = ' (personnes)'; }
+        if (k === 'Cho1') {        // en part des habitants en quartier prioritaire (Cho1 = exp(− part), exactement réversible), comme dans la fiche principale ; EPCI au pro rata : part de l'EPCI
+            x0 = evolutionPartQpv(x0); x1 = evolutionPartQpv(x1); dec = 1; precision = ' (% des habitants en quartier prioritaire)';
         }
         const ouvert = evolutionDetailsOuverts.has(k);
         return `<tr class="evolution-ligne-score" data-variable="${k}" tabindex="0" role="button" aria-expanded="${ouvert}" title="Cliquer pour ${ouvert ? 'replier' : 'voir'} le détail du calcul"><td>${ouvert ? '▾' : '▸'} ${EVOLUTION_NOMS_INDICATEURS[k]}${precision} ${evolutionBadgeIndicateur(k)}</td><td>${evolutionFmt(x0, dec)}</td><td>${evolutionFmt(x1, dec)}</td><td><strong>${evolutionSigne(x1 - x0, dec)}</strong></td></tr>` +

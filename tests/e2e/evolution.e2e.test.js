@@ -356,9 +356,9 @@ test('Évolution : Cho1 en personnes en quartier prioritaire dans la fiche d\'un
     await page.waitForFunction(() => typeof evolutionCouches !== 'undefined' && evolutionCouches.variation);
     await page.evaluate(() => evolutionFiche('Bastia'));
     const ligne = (await page.locator('#evolution-fiche tr', { hasText: 'Cho1' }).first().innerText()).replace(/\s+/g, ' ');
-    const [, a0, a1] = ['2016', '2021'].reduce((acc, a) => acc.concat(Math.round(Math.exp(-d.communes.Bastia[a].indicateurs.Cho1)).toLocaleString('fr-FR').replace(/\s/g, ' ')), [null]);
-    assert.match(ligne, /Cho1 · quartiers prioritaires \(personnes\)/);
+    const [, a0, a1] = ['2016', '2021'].reduce((acc, a) => acc.concat((-100 * Math.log(d.communes.Bastia[a].indicateurs.Cho1)).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })), [null]);
+    assert.match(ligne, /Cho1 · quartiers prioritaires \(% des habitants en quartier prioritaire\)/);
     assert.ok(ligne.includes(a0) && ligne.includes(a1), `${ligne} : ${a0} et ${a1} attendus`);
-    assert.doesNotMatch(ligne, /−log/);
+    assert.doesNotMatch(ligne, /−log|exp\(/);
   });
 });
