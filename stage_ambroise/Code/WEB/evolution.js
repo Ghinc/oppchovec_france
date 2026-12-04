@@ -10,7 +10,7 @@ const EVOLUTION_VARIABLES = {
 };
 const EVOLUTION_NOMS_INDICATEURS = {
     Opp1: 'Opp1 · niveau de diplôme (1-4)', Opp2: 'Opp2 · diversité sociale', Opp3: 'Opp3 · mobilité', Opp4: 'Opp4 · connectivité (4G, débit, fibre)',
-    Cho1: 'Cho1 · quartiers prioritaires (−log du nombre de personnes)', Cho2: 'Cho2 · droit de vote (proxy : Français de 18 ans et plus parmi les 16 ans et plus, %)', Vec1: 'Vec1 · revenu fiscal moyen par foyer (€)', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l\'emploi', Vec4: 'Vec4 · services à 20 minutes (nombre)',
+    Cho1: 'Cho1 · quartiers prioritaires (exp(− part de la population))', Cho2: 'Cho2 · droit de vote (proxy : Français de 18 ans et plus parmi les 16 ans et plus, %)', Vec1: 'Vec1 · revenu fiscal moyen par foyer (€)', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l\'emploi', Vec4: 'Vec4 · services à 20 minutes (nombre)',
 };
 // Carte d'évolution (points sur 10) : classes de Jenks (5) calculées sur les 360 variations de la variable affichée (seuils_jenks_variation dans serie_temporelle.json).
 // Couleurs : la classe qui contient 0 est neutre (blanc), les classes en dessous sont rouges (recul), celles au-dessus bleues (progression) : le signe reste lisible même si les classes ne sont pas centrées sur 0.
@@ -27,14 +27,13 @@ let evolutionCouches = {};         // couches GeoJSON
 let evolutionVariable = 'OppChoVec';
 let evolutionSelection = null;
 // Fiabilité : l'évolution d'une très petite commune est surtout du hasard du recensement (quelques personnes de plus ou de moins). Mesuré sur la série : écart-type de la variation de l'indice
-// de 1,8 point sous 50 habitants, 1,4 entre 50 et 99, 1,0 à 1,2 entre 100 et 999, 0,6 à partir de 1 000 (voir RAPPORT_AUDIT_EVOLUTION).
+// de 1,01 point sous 100 habitants, 0,88 entre 100 et 999, 0,86 à partir de 1 000 ; corrélation de l'indice entre les deux dates : 0,58, 0,74, 0,93 (série de novembre 2026).
 const EVOLUTION_SEUIL_FIABLE = 100;      // habitants
 let evolutionGriser = false;             // griser les communes sous le seuil sur les trois cartes
-let evolutionRobuste = false;            // variante « Opp3 robuste » (drapeau transports en commun levé à partir de 5 personnes)
-const evolutionDonneesParVariante = {};  // { standard, robuste } : fichiers chargés
+const evolutionDonneesParVariante = {};  // { standard } : fichier chargé (la variante « Opp3 robuste » a été retirée en novembre 2026 avec le drapeau d'usage des transports en commun)
 
 // Série communale de la variante courante ; série affichée (evolutionDonnees) = série communale, ou série EPCI quand la case « EPCI » est cochée (epci.js)
-function evolutionDonneesCommunes() { return evolutionDonneesParVariante[evolutionRobuste ? 'robuste' : 'standard']; }
+function evolutionDonneesCommunes() { return evolutionDonneesParVariante.standard; }
 const evolutionEstEpci = () => typeof echelleEstEPCI === 'function' && echelleEstEPCI();
 function evolutionMajDonnees() {
     const base = evolutionDonneesCommunes();
@@ -231,22 +230,21 @@ function evolutionComposantes(donnees, commune, cle) {
         ligne('Locaux raccordables à la fibre (FttH)', k[0].fibre, k[1].fibre, 1, (k[1].fibre - k[0].fibre) / 3, 2, '%');
         note = '4G : cartes de couverture théorique de l\'ARCEP (mars 2017 pour ' + a0 + ', décembre 2021 pour ' + a1 + ') croisées avec la population ; débit et fibre : locaux éligibles (Observatoire France Très Haut Débit en ' + a0 + ', ARCEP « Ma connexion internet » en ' + a1 + ').';
     } else if (cle === 'Opp3') {
-        const seuilTc = donnees.opp3_seuil_transports || 0;
-        const critereTc = seuilTc > 0 ? `au moins ${seuilTc} personnes` : 'au moins une personne';
-        intro = `Opp3 = part des ménages ayant au moins une voiture (%) + 100 si des actifs occupés vont travailler en transports en commun (${critereTc}) + 100 pour les trois villes qui ont un réseau de bus (Ajaccio, Bastia, Porto-Vecchio).`;
-        ligne('Ménages ayant au moins une voiture (%)', k[0].part_voiture, k[1].part_voiture, 1, k[1].part_voiture - k[0].part_voiture, 1, '%');
-        ligne(`Drapeau « transports en commun » (+100 si ${critereTc})`, k[0].transport_commun, k[1].transport_commun, 0, k[1].transport_commun - k[0].transport_commun, 0);
-        if (k[0].actifs_transports !== undefined) ligne('   dont effectif estimé d\'actifs occupés en transports en commun', k[0].actifs_transports, k[1].actifs_transports, 1, null);
-        ligne('Ville dotée d\'un réseau de bus (+100 si oui, inchangé)', k[0].reseau_bus, k[1].reseau_bus, 0, k[1].reseau_bus - k[0].reseau_bus, 0);
-        const faible = [k[0].actifs_transports, k[1].actifs_transports].some(x => x !== undefined && x > 0 && x < 5);
-        note = 'Le drapeau « transports en commun » vaut ±100 points d\'Opp3 (0,41 sur l\'échelle 0-1) : c\'est lui qui fait l\'essentiel des évolutions d\'Opp (99 % de la variance). ' +
-            'L\'effectif est une estimation du recensement, de l\'ordre d\'une personne dans la plupart des petites communes' + (faible && seuilTc === 0 ? ' : ici il est inférieur à 5 personnes, donc le drapeau est très fragile. La variante « Opp3 robuste » le lève à partir de 5 personnes.' : '.');
+        intro = 'Opp3 = (v + g + h) ÷ 3, entre 0 et 1 (définition de l\'appli, article European Planning Studies) : v = part des ménages ayant au moins une voiture ; g = 1 si la commune a un arrêt de car interurbain ou une gare ; h = 1 pour les villes qui ont un réseau de bus urbain régulier. Contribution d\'une composante = son écart ÷ 3.';
+        ligne('Ménages ayant au moins une voiture (%)', k[0].part_voiture, k[1].part_voiture, 1, (k[1].part_voiture - k[0].part_voiture) / 300, 3, '%');
+        ligne('Accès au train ou au car (g)', k[0].acces_train_car, k[1].acces_train_car, 0, (k[1].acces_train_car - k[0].acces_train_car) / 3, 3);
+        ligne('Réseau de bus urbain régulier (h)', k[0].reseau_bus, k[1].reseau_bus, 0, (k[1].reseau_bus - k[0].reseau_bus) / 3, 3);
+        note = 'Aucune donnée d\'arrêts datée n\'existe pour ' + a0 + ' ni ' + a1 + ' : g reprend les arrêts de 2026 aux deux dates, et h les trois villes qui avaient un réseau de bus aux deux dates (Ajaccio, Bastia, Porto-Vecchio ; A Balanina, à L\'Île-Rousse, roule depuis mai 2022). Opp3 n\'évolue donc que par la part des ménages motorisés.';
     } else if (cle === 'Cho1') {
-        intro = 'Cho1 = −log(nombre de personnes vivant en quartier prioritaire de la politique de la ville), 0 pour une commune sans quartier (définition de l\'appli). Plus il y a de personnes en quartier prioritaire, plus Cho1 est bas. Indicateur direct, sans sous-composantes.';
-        if (k[0].personnes_qpv > 0 || k[1].personnes_qpv > 0) ligne('Personnes en quartier prioritaire', k[0].personnes_qpv, k[1].personnes_qpv, 0, null);
+        intro = 'Cho1 = exp(− s), où s est la part de la population municipale qui vit en quartier prioritaire de la politique de la ville (entre 0 et 1) ; 1 pour une commune sans quartier (définition de l\'appli). Plus la part est grande, plus Cho1 est bas.';
+        if (k[0].personnes_qpv > 0 || k[1].personnes_qpv > 0) {
+            ligne('Personnes en quartier prioritaire', k[0].personnes_qpv, k[1].personnes_qpv, 0, null);
+            ligne('Population municipale (même année)', k[0].population, k[1].population, 0, null);
+            ligne('Part de la population en quartier prioritaire (%)', 100 * k[0].part_qpv, 100 * k[1].part_qpv, 1, null);
+        }
         note = k[0].personnes_qpv > 0 || k[1].personnes_qpv > 0
-            ? 'Géographie des quartiers de 2015 aux deux dates (population de 2013 pour ' + a0 + ', de 2018 pour ' + a1 + ') : seule la population change, pas le périmètre. Ce n\'est pas la géographie 2024 de l\'appli.'
-            : 'Aucun quartier prioritaire dans cette commune (Cho1 = 0 aux deux dates).';
+            ? 'Géographie des quartiers de 2015 aux deux dates (population en quartier et population municipale de 2013 pour ' + a0 + ', de 2018 pour ' + a1 + ') : seules les populations changent, pas le périmètre. Ce n\'est pas la géographie 2024 de l\'appli.'
+            : 'Aucun quartier prioritaire dans cette commune (Cho1 = 1 aux deux dates).';
     } else if (cle === 'Cho2') {
         intro = 'Cho2 = part des Français de 18 ans et plus (proxy des personnes ayant le droit de vote) parmi la population de 16 ans et plus (personnes en âge de travailler), définition du guide BRRISE (Bourdeau-Lepage, 2020). Il ne tient compte ni de l\'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales.';
         ligne('Personnes de 16 ans et plus', k[0].pop_16_plus, k[1].pop_16_plus, 0, null);
@@ -342,9 +340,9 @@ function evolutionLegendes() {
 const EVOLUTION_SOURCES = {
     Opp1: ['Éducation', 'INSEE, recensement 2016, diplômes (4 niveaux)', 'INSEE, recensement 2021, diplômes (4 niveaux)'],
     Opp2: ['Diversité CSP', 'INSEE, recensement 2016, catégories socioprofessionnelles', 'INSEE, recensement 2021, catégories socioprofessionnelles'],
-    Opp3: ['Mobilité', 'INSEE, recensement 2016 (ménages avec voiture, actifs en transports en commun) ; réseau de bus : liste fixe de 3 communes, non datée', 'INSEE, recensement 2021 (ménages avec voiture, actifs en transports en commun) ; réseau de bus : liste fixe de 3 communes, non datée'],
+    Opp3: ['Mobilité', 'INSEE, recensement 2016 (ménages avec voiture) ; accès au train ou au car : arrêts de 2026 (aucune donnée datée de 2016) ; réseau de bus : 3 communes', 'INSEE, recensement 2021 (ménages avec voiture) ; accès au train ou au car : arrêts de 2026 (aucune donnée datée de 2021) ; réseau de bus : 3 communes'],
     Opp4: ['Accès aux TIC', 'ARCEP, couvertures 4G théoriques de mars 2017 × grille de population Filosofi 2019 ; Observatoire France Très Haut Débit, T4 2016 (débit ≥ 30 Mbit/s, fibre)', 'ARCEP, couvertures 4G théoriques de décembre 2021 × grille Filosofi 2021 ; ARCEP « Ma connexion internet », T4 2021 (débit, fibre)'],
-    Cho1: ['Non-discrimination', 'INSEE, population des quartiers prioritaires (géographie 2015), recensement 2013', 'INSEE, population municipale au 1er janvier 2018 des quartiers prioritaires (géographie 2015)'],
+    Cho1: ['Non-discrimination', 'INSEE, population des quartiers prioritaires (géographie 2015), recensement 2013, rapportée à la population municipale 2013 (séries historiques de population)', 'INSEE, population municipale au 1er janvier 2018 des quartiers prioritaires (géographie 2015), rapportée à la population municipale 2018 (séries historiques de population)'],
     Cho2: ['Influence politique', 'INSEE, recensement 2016, population par âge et nationalité', 'INSEE, recensement 2021, population par âge et nationalité'],
     Vec1: ['Revenu', 'DGFiP, IRCOM, revenus 2016 (revenu fiscal moyen par foyer)', 'DGFiP, IRCOM, revenus 2021 (revenu fiscal moyen par foyer)'],
     Vec2: ['Logement', 'INSEE, recensement 2016, logement (personnes par pièce, maisons)', 'INSEE, recensement 2021, logement (personnes par pièce, maisons)'],
@@ -372,7 +370,7 @@ function evolutionSourcesHtml(type) {
 
 // ---------- Infobulles ⓘ à chaque ligne des tableaux : d'où vient la donnée de la ligne ----------
 const EVOLUTION_SOURCES_COURT = {
-    Opp1: 'INSEE, recensement (2016 → 2021)', Opp2: 'INSEE, recensement (2016 → 2021)', Opp3: 'INSEE, recensement (2016 → 2021) ; bus : liste fixe de 3 communes',
+    Opp1: 'INSEE, recensement (2016 → 2021)', Opp2: 'INSEE, recensement (2016 → 2021)', Opp3: 'INSEE, recensement (2016 → 2021) ; arrêts de car et gares de 2026 et 3 réseaux de bus, les mêmes aux deux dates',
     Opp4: 'ARCEP et Observatoire THD (2016-2017) → ARCEP (2021)', Cho1: 'INSEE, quartiers prioritaires (2013 → 2018)', Cho2: 'INSEE, recensement (2016 → 2021)',
     Vec1: 'DGFiP, IRCOM (revenus 2016 → 2021)', Vec2: 'INSEE, recensement (2016 → 2021)', Vec3: 'INSEE, recensement (2016 → 2021)', Vec4: 'INSEE, BPE (2016 → 2021) et OSRM',
 };
@@ -408,16 +406,16 @@ function evolutionBadgeLigne(cle, libelle) {
     if (cle === 'Opp1') return deux(rp(a0, 'base communale Diplômes-formation'), rp(a1, 'base communale Diplômes-formation'));
     if (cle === 'Opp2') return deux(rp(a0, 'base communale Évolution et structure de la population (catégories socioprofessionnelles)'), rp(a1, 'base communale Évolution et structure de la population (catégories socioprofessionnelles)'));
     if (cle === 'Opp3') {
-        if (/bus/i.test(l)) return evolutionBadge(`${l.trim()}\nListe fixe de 3 communes (Ajaccio, Bastia, Porto-Vecchio), la même aux deux dates, sans source datée`);
+        if (/bus/i.test(l)) return evolutionBadge(`${l}\nRéseaux urbains d'Ajaccio, de Bastia et de Porto-Vecchio, la même liste aux deux dates (A Balanina, à L'Île-Rousse, roule depuis mai 2022)`);
         if (/voiture/i.test(l)) return deux(rp(a0, 'base communale Logement'), rp(a1, 'base communale Logement'));
-        return deux(rp(a0, 'base communale Caractéristiques de l\'emploi (actifs allant travailler en transports en commun)'), rp(a1, 'base communale Caractéristiques de l\'emploi (actifs allant travailler en transports en commun)'));
+        return evolutionBadge(`${l}\nArrêts des cars interurbains (export « Arrêts de transport en France » du 13 janvier 2026) et gares des chemins de fer de la Corse (fichier du 3 mars 2026), les mêmes aux deux dates : aucune donnée d'arrêts datée de ${a0} ou ${a1}`);
     }
     if (cle === 'Opp4') {
         if (/4G/.test(l)) return deux('ARCEP, couvertures 4G théoriques de mars 2017 (4 opérateurs) × grille de population Filosofi 2019', 'ARCEP, couvertures 4G théoriques de décembre 2021 (4 opérateurs) × grille de population Filosofi 2021');
         if (/fibre/i.test(l)) return deux('Observatoire France Très Haut Débit, T4 2016 (locaux éligibles FttH)', 'ARCEP, « Ma connexion internet », T4 2021 (locaux éligibles FttH)');
         return deux('Observatoire France Très Haut Débit, T4 2016 (locaux éligibles à 30 Mbit/s ou plus)', 'ARCEP, « Ma connexion internet », T4 2021 (offres filaires, 30 Mbit/s ou plus)');
     }
-    if (cle === 'Cho1') return deux('INSEE, population des quartiers prioritaires (géographie 2015), recensement 2013', 'INSEE, population municipale au 1er janvier 2018 des quartiers prioritaires (géographie 2015)');
+    if (cle === 'Cho1') return deux('INSEE, population des quartiers prioritaires (géographie 2015), recensement 2013, rapportée à la population municipale 2013 (séries historiques de population)', 'INSEE, population municipale au 1er janvier 2018 des quartiers prioritaires (géographie 2015), rapportée à la population municipale 2018 (séries historiques de population)');
     if (cle === 'Cho2') {
         if (/^Population/.test(l.trim())) return deux(rp(a0, 'table POP1B (population par âge)'), rp(a1, 'table POP1B (population par âge)'));
         return deux(rp(a0, 'tables POP1B (population par âge) et NAT1 (nationalité)'), rp(a1, 'tables POP1B (population par âge) et NAT1 (nationalité)'));
@@ -478,7 +476,7 @@ function evolutionResumeHtml() {
 
 const evolutionDetailsOuverts = new Set();     // scores dont le détail est déplié (conservé quand on change de commune)
 
-const EVOLUTION_DECIMALES = { Opp3: 0, Vec1: 0 };
+const EVOLUTION_DECIMALES = { Opp3: 3, Vec1: 0 };            // Opp3 = (v + g + h) / 3, entre 0 et 1 depuis novembre 2026
 const evolutionSigne = (x, dec) => { const r = Number(x.toFixed(dec)); return (r > 0 ? '+' : '') + evolutionFmt(r === 0 ? 0 : x, dec); };   // jamais de « −0,00 »       // « + » seulement si l'écart arrondi est positif
 function evolutionFleche(x, dec) {
     const r = Number(x.toFixed(dec));
@@ -638,27 +636,6 @@ function evolutionBasculerDetail(variable) {
     if (ligne) ligne.focus();
 }
 
-// Variante « Opp3 robuste » : autre fichier (mêmes indicateurs, drapeau transports en commun levé à partir de 5 personnes) ; les scores, p_k et classes de Jenks sont ceux de ce fichier
-async function evolutionBasculerVariante(robuste) {
-    const cle = robuste ? 'robuste' : 'standard';
-    if (!evolutionDonneesParVariante[cle]) {
-        try {
-            const r = await fetch(BASE_PATH + (robuste ? 'serie_temporelle_robuste.json' : 'serie_temporelle.json') + '?v=20261017b');
-            if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            evolutionDonneesParVariante[cle] = await r.json();
-        } catch (e) {
-            console.warn('Évolution : variante non chargée', e);
-            document.getElementById('evolution-robuste').checked = evolutionRobuste;
-            return false;
-        }
-    }
-    evolutionRobuste = robuste;
-    evolutionMajDonnees();
-    evolutionRedessiner();
-    if (evolutionSelection) evolutionFiche(evolutionSelection);
-    return true;
-}
-
 // Couches des trois cartes : communes ou EPCI selon l'échelle (geoUnites, epci.js)
 function evolutionConstruireCouches() {
     const geo = typeof geoUnites === 'function' ? geoUnites() : communeJson;
@@ -757,7 +734,7 @@ async function initialiserOngletEvolution() {
     }
     evolutionEnCours = true;
     try {
-        const reponse = await fetch(BASE_PATH + 'serie_temporelle.json?v=20261017b');
+        const reponse = await fetch(BASE_PATH + 'serie_temporelle.json?v=20261203a');
         if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
         evolutionDonneesParVariante.standard = await reponse.json();
         evolutionMajDonnees();
@@ -800,7 +777,6 @@ async function initialiserOngletEvolution() {
         });
     }
     document.getElementById('evolution-griser').addEventListener('change', function () { evolutionGriser = this.checked; evolutionRedessiner(); });
-    document.getElementById('evolution-robuste').addEventListener('change', function () { evolutionBasculerVariante(this.checked); });
     document.getElementById('evolution-variable').addEventListener('change', function () {
         evolutionVariable = this.value;
         evolutionRedessiner();

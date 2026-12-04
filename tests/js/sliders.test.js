@@ -68,12 +68,11 @@ test('formats d\'affichage : valeur brute avec son unité', async () => {
   const f = (k, v) => normaliser(app.ev(`formaterBrut('Indicateur_${k}', ${v})`));
   assert.equal(f('Vec1', 20530), '20 530 €');
   assert.equal(f('Vec4', 4498), '4 498 services à 20 min');
-  assert.equal(f('Cho1', 0), '0 pers. en quartier prioritaire');
-  assert.equal(f('Cho1', -Math.log(1500)), '1 500 pers. en quartier prioritaire');
   assert.equal(f('Opp1', 5.21), '5,21 / 7');
   assert.equal(f('Opp4', 91), '91,0 %');
-  assert.equal(f('Cho1', -8.8242), '6 797 pers. en quartier prioritaire');
-  assert.equal(f('Opp3', 281.4), '281,4 pts');
+  assert.equal(f('Cho1', 0.79587), '22,8 % des habitants en quartier prioritaire');
+  assert.equal(f('Cho1', 1), '0,0 % des habitants en quartier prioritaire');
+  assert.equal(f('Opp3', 0.9560499), '0,956');
   assert.match(normaliser(app.ev("libelleSlider('Indicateur_Vec1', 20530)")), /^18 % de l'échelle corse · valeur : 20 530 €$/);
   assert.match(normaliser(app.ev("libelleEchelle('Indicateur_Vec1')")), /^Corse : 12 746 € → 56 621 €$/);
 });
