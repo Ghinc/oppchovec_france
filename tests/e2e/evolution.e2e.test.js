@@ -350,7 +350,7 @@ test('Évolution : reprend la commune choisie dans le panneau (fiche + centrage)
   });
 });
 
-test('Évolution : Cho1 en personnes en quartier prioritaire dans la fiche d\'une commune (et non en −log)', { skip: sauter }, async () => {
+test('Évolution : Cho1 en part des habitants en quartier prioritaire dans la fiche d\'une commune (et non en −log)', { skip: sauter }, async () => {
   await avecAppli(async ({ page }) => {
     await page.click('.tab-button[data-tab="evolutiontab"]');
     await page.waitForFunction(() => typeof evolutionCouches !== 'undefined' && evolutionCouches.variation);
