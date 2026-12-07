@@ -13,6 +13,15 @@ if (window.location.hostname.includes('github.io')) {
 }
 console.log('🔍 BASE_PATH détecté:', BASE_PATH, '| URL:', window.location.href);
 
+// Région affichée (region.js, menu « Région ») ; sans region.js : la Corse, comme avant
+if (typeof window.fichierRegion !== 'function') {
+  window.REGION_CORSE = true;
+  window.REGION_OPPCHOVEC = { code: '94', nom: 'Corse' };
+  window.fichierRegion = () => null;
+  window.TERRITOIRE = { la: 'la Corse', de_la: 'de la Corse', en: 'en Corse', communes: 'communes corses', adj: 'corse' };
+}
+var TERRITOIRE = window.TERRITOIRE, REGION_OPPCHOVEC = window.REGION_OPPCHOVEC, fichierRegion = window.fichierRegion;
+
 let data_indicateursOriginaux = {}
     let indiceFinale = {}
     let scoresParCommune = {}
@@ -61,7 +70,7 @@ const traductions = {
             vec: "Score Vec"
         },
         ui: {
-            "commune-title": "1. Sélection commune",
+            "commune-title": "2. Sélection commune",
             "commune-select": "-- Sélectionner une commune --",
             "commune-validate": "Valider",
             "commune-info": "Informations de la commune sélectionnée :",
@@ -993,6 +1002,8 @@ async function chargerReseauRoutier() {
         return routesGeojson;
     }
 
+    if (!window.REGION_CORSE) return routesGeojson;          // réseau routier de la Corse seulement
+
     console.log('📡 Chargement des réseaux routiers...');
 
     const fichiers = {
@@ -1140,7 +1151,7 @@ function genererLabelsJenks(seuils) {
 // Fonction pour charger les seuils Jenks depuis le fichier JSON
 async function chargerSeuilsJenks() {
     try {
-        const response = await fetch(BASE_PATH + 'seuils_jenks_optimal_gvf.json');
+        const response = await fetch(fichierRegion(BASE_PATH, 'seuils_jenks_optimal_gvf.json') || BASE_PATH + 'seuils_jenks_optimal_gvf.json');
         if (!response.ok) {
             throw new Error(`Erreur HTTP: ${response.status}`);
         }
@@ -2098,8 +2109,8 @@ async function chargerFichiersAutomatiquement() {
     // 2. Chargement en parallèle des fichiers JSON et GeoJSON
     const geojsonPath = BASE_PATH.replace('Code/WEB/', 'Données/');
     const [responseJson, responseGeo] = await Promise.all([
-      fetch(BASE_PATH + 'data_scores_0_10.json'),
-      fetch(geojsonPath + 'Commune_Corse.geojson')
+      fetch(fichierRegion(BASE_PATH, 'data_scores_0_10.json') || BASE_PATH + 'data_scores_0_10.json'),
+      fetch(fichierRegion(BASE_PATH, 'communes.geojson') || geojsonPath + 'Commune_Corse.geojson')
     ]);
 
     if (!responseJson.ok) {
@@ -2336,14 +2347,14 @@ function formaterBrut(indicateur, valeur) {
 
 // « 87 % de l'échelle corse · valeur : 96,4 % » : le 1er pourcentage est la position sur l'échelle min-max observée en Corse,
 // la valeur qui suit est la valeur réelle de l'indicateur (dans son unité)
-const SUFFIXE_ECHELLE = "% de l'échelle corse · valeur :";
+const SUFFIXE_ECHELLE = `% de l'échelle ${TERRITOIRE.adj} · valeur :`;
 
 function libelleSlider(indicateur, valeur) {
   return `${pctDepuisValeur(indicateur, valeur).toFixed(0)} ${SUFFIXE_ECHELLE} ${formaterBrut(indicateur, valeur)}`;
 }
 
 function libelleEchelle(indicateur) {
-  return `Corse : ${formaterBrut(indicateur, bornesRef.min[indicateur])} → ${formaterBrut(indicateur, bornesRef.max[indicateur])}`;
+  return `${REGION_OPPCHOVEC.nom} : ${formaterBrut(indicateur, bornesRef.min[indicateur])} → ${formaterBrut(indicateur, bornesRef.max[indicateur])}`;
 }
 
 // Valeur brute lue sur le slider ; tant qu'il n'a pas bougé, on garde la valeur exacte (pas d'arrondi).
@@ -2362,6 +2373,7 @@ function majLibelleSlider(indicateur) {
 
 async function chargerSousComposantes() {
   try {
+    if (!window.REGION_CORSE) throw new Error('sous-composantes de la Corse seulement');
     const response = await fetch(BASE_PATH + 'sous_composantes.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
@@ -2399,7 +2411,7 @@ function libelleSousComposante(indicateur, comp, valeur) {
 // Libellé de l'indicateur recalculé depuis ses sous-composantes (peut sortir de l'échelle corse)
 function libelleIndicateurDecompose(indicateur, valeur) {
   const pct = pctDepuisValeur(indicateur, valeur);
-  const hors = pct > 100.0001 ? ' ↑ au-delà du max corse' : pct < -0.0001 ? ' ↓ en deçà du min corse' : '';
+  const hors = pct > 100.0001 ? ` ↑ au-delà du max ${TERRITOIRE.adj}` : pct < -0.0001 ? ` ↓ en deçà du min ${TERRITOIRE.adj}` : '';
   return `${pct.toFixed(0)} ${SUFFIXE_ECHELLE} ${formaterBrut(indicateur, valeur)}${hors}`;
 }
 
@@ -2408,6 +2420,7 @@ let detailsCalcul = null;       // details_calcul.json : éléments bruts de cha
 
 async function chargerDetailsCalcul() {
   try {
+    if (!window.REGION_CORSE) throw new Error('détail du calcul de la Corse seulement');
     const response = await fetch(BASE_PATH + 'details_calcul.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     detailsCalcul = await response.json();
@@ -2512,7 +2525,7 @@ function htmlDetailCalcul(indicateur, communeNom) {
       ${tableauDetail(cle, ex.lignes)}
       ${ex.note ? `<p class="calcul-note">${ex.note}</p>` : ''}
       <p><strong>Valeur de l'indicateur : ${formaterValeur(meta, valeur)}</strong></p>
-      <p>Normalisation sur l'échelle corse : (valeur − minimum) ÷ (maximum − minimum) = (${formaterValeur(meta, valeur)} − ${formaterValeur(meta, b.min)}) ÷ (${formaterValeur(meta, b.max)} − ${formaterValeur(meta, b.min)}) = <strong>${fmtDetail(norm, 3)}</strong>.</p>
+      <p>Normalisation sur l'échelle ${TERRITOIRE.adj} : (valeur − minimum) ÷ (maximum − minimum) = (${formaterValeur(meta, valeur)} − ${formaterValeur(meta, b.min)}) ÷ (${formaterValeur(meta, b.max)} − ${formaterValeur(meta, b.min)}) = <strong>${fmtDetail(norm, 3)}</strong>.</p>
     </details>`;
 }
 
@@ -2544,12 +2557,12 @@ function htmlDetailIndiceDepuis(origine, noteFin) {
   return `
     <details class="calcul-detail calcul-detail-indice">
       <summary>Voir le calcul de l'indice OppChoVec</summary>
-      <p>Chaque indicateur est d'abord normalisé entre 0 et 1 (échelle corse). Chaque dimension est la moyenne des indicateurs normalisés qui la composent.</p>
+      <p>Chaque indicateur est d'abord normalisé entre 0 et 1 (échelle ${TERRITOIRE.adj}). Chaque dimension est la moyenne des indicateurs normalisés qui la composent.</p>
       <table class="calcul-table"><thead><tr><th>Dimension</th><th>Indicateurs normalisés</th><th>Valeur</th><th>Poids p<sub>k</sub></th></tr></thead><tbody>${lignes}</tbody></table>
       <p>S = somme des p<sub>k</sub> × dimension<sub>k</sub><sup>1,5</sup> = ${fmtDetail(somme, 4)}.<br>
       Indice brut = (1/3) × S<sup>2,5/1,5</sup> = ${fmtDetail(brut, 4)}.<br>
-      Passage sur 0-10 (minimum et maximum de la Corse : ${fmtDetail(ref.min, 4)} et ${fmtDetail(ref.max, 4)}) : <strong>${fmtDetail(sur10, 2)} / 10</strong>.</p>
-      <p class="calcul-note">Les poids p<sub>k</sub> sont ${modeCalculPk === 'betti' ? 'ceux de Betti et al. (2008), calculés sur toute la Corse' : 'égaux (1 pour chaque dimension)'}. ${noteFin}</p>
+      Passage sur 0-10 (minimum et maximum ${TERRITOIRE.de_la} : ${fmtDetail(ref.min, 4)} et ${fmtDetail(ref.max, 4)}) : <strong>${fmtDetail(sur10, 2)} / 10</strong>.</p>
+      <p class="calcul-note">Les poids p<sub>k</sub> sont ${modeCalculPk === 'betti' ? `ceux de Betti et al. (2008), calculés sur toute ${TERRITOIRE.la}` : 'égaux (1 pour chaque dimension)'}. ${noteFin}</p>
     </details>`;
 }
 
@@ -2583,10 +2596,10 @@ function htmlSousComposantes(indicateur, communeNom) {
                  oninput="majSousComposante('${indicateur}', '${comp}')" />
         </div>
         <div class="slider-echelle">${constante
-          ? `Identique pour toutes les communes corses (${formaterValeur(meta, bornes.min)})`
+          ? `Identique pour toutes les ${TERRITOIRE.communes} (${formaterValeur(meta, bornes.min)})`
           : meta.inverse
-            ? `Corse : ${formaterValeur(meta, bornes.max)} → ${formaterValeur(meta, bornes.min)}`
-            : `Corse : ${formaterValeur(meta, bornes.min)} → ${formaterValeur(meta, bornes.max)}`}</div>
+            ? `${REGION_OPPCHOVEC.nom} : ${formaterValeur(meta, bornes.max)} → ${formaterValeur(meta, bornes.min)}`
+            : `${REGION_OPPCHOVEC.nom} : ${formaterValeur(meta, bornes.min)} → ${formaterValeur(meta, bornes.max)}`}</div>
       </div>`;
   }
   return html + '</div>';
@@ -2652,7 +2665,7 @@ function majLibellesEchelle() {
   const lang = langueFrancais ? 'fr' : 'en';
   const epci = enModeEpci() && lang === 'fr';
   const titre = document.querySelector('[data-translate="commune-title"]');
-  if (titre) titre.textContent = epci ? '1. Sélection EPCI' : traductions[lang].ui['commune-title'];
+  if (titre) titre.textContent = epci ? '2. Sélection EPCI' : traductions[lang].ui['commune-title'];
   const info = document.querySelector('[data-translate="commune-info"]');
   if (info) info.textContent = epci ? "Informations de l'EPCI sélectionné :" : traductions[lang].ui['commune-info'];
   const premiere = document.querySelector('#communeSelect option[value=""]');
@@ -2748,10 +2761,10 @@ function htmlResumeCommune(valeurs, nomCommune) {
   const liste = (xs, fort) => xs.length ? xs.map(x => `${x.nom} <span class="resume-pct">(${detail(x)})</span>`).join(', ')
     : `<em>aucun indicateur dans le quart des communes ${fort ? 'les mieux' : 'les moins bien'} placées</em>`;
   return `<div class="resume-commune">
-      <div class="resume-titre">En bref, par rapport aux autres communes corses</div>
+      <div class="resume-titre">En bref, par rapport aux autres ${TERRITOIRE.communes}</div>
       <p><strong>Points forts :</strong> ${liste(forts, true)}</p>
       <p><strong>Points faibles :</strong> ${liste(faibles, false)}</p>
-      <p class="resume-note">Point fort : la commune est dans le quart des communes corses les mieux placées ; point faible : dans le quart le moins bien placé. Le rang compare aux autres communes, pas à un objectif. Le détail de chaque indicateur est plus bas.</p>
+      <p class="resume-note">Point fort : la commune est dans le quart des ${TERRITOIRE.communes} les mieux placées ; point faible : dans le quart le moins bien placé. Le rang compare aux autres communes, pas à un objectif. Le détail de chaque indicateur est plus bas.</p>
     </div>`;
 }
 
@@ -2788,8 +2801,8 @@ function afficherCommune(communeNom) {
     ? { commune: communeNom, valeurs: structuredClone(sousComposantesCommune[communeNom]) }
     : null;
 
-  const horsEchelle = valeurIndice > 10 ? ' <em>(au-delà de la meilleure commune corse)</em>'
-                    : valeurIndice < 0 ? ' <em>(en deçà de la plus faible commune corse)</em>' : '';
+  const horsEchelle = valeurIndice > 10 ? ` <em>(au-delà de la meilleure commune ${TERRITOIRE.adj})</em>`
+                    : valeurIndice < 0 ? ` <em>(en deçà de la plus faible commune ${TERRITOIRE.adj})</em>` : '';
   let indicateursHTML = `
     <p><strong>Commune :</strong> ${communeNom}</p>
     <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
@@ -2797,7 +2810,7 @@ function afficherCommune(communeNom) {
     ${htmlPopulationCommune(communeNom)}
     ${htmlResumeCommune(commune, communeNom)}
     <h4>Indicateurs :</h4>
-    <p class="sliders-legende">0 % = valeur la plus basse observée en Corse, 100 % = la plus haute · ▾ = valeur d'origine</p>
+    <p class="sliders-legende">0 % = valeur la plus basse observée ${TERRITOIRE.en}, 100 % = la plus haute · ▾ = valeur d'origine</p>
     <ul>
   `;
 

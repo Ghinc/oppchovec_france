@@ -145,7 +145,7 @@ test('Échelle EPCI : « commune » devient « EPCI » dans les titres et légen
     assert.ok((await titre()).includes('commune'));
     await page.check('#echelle-epci-pop');
     await page.waitForFunction(() => document.getElementById('echelle-epci-etat').textContent.includes('pondérées') && typeof epciResultats !== 'undefined' && epciResultats.prorata && Object.keys(epciResultats.prorata).length === 19);
-    assert.equal(await titre(), '1. Sélection EPCI');
+    assert.equal(await titre(), '2. Sélection EPCI');
     assert.match(await page.locator('[data-translate="commune-info"]').innerText(), /EPCI/);
     assert.match(await page.locator('#communeSelect option[value=""]').innerText(), /EPCI/);
     assert.match(await page.locator('.legende-limites').first().innerText(), /EPCI/);

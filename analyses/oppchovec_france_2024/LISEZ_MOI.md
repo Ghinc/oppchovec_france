@@ -45,6 +45,8 @@ Au total, OppChoVec 0-10 corse : corrélation 0,98 avec l'appli, écart max 0,89
 4. `vec4_arm.py` : demande Docker et les réseaux OSRM de `medianes_france/vec4/osm/blocs`.
 5. `oppchovec_france_2024.py` : calcul complet.
 
+6. `exporter_regions_web.py` : fichiers de l'appli pour les 12 autres régions (`stage_ambroise/Code/WEB/regions/<code>/` : scores, contours, seuils de Jenks ; `regions/regions.js`), lus par le menu « Région » de l'appli (`region.js`, `?region=<code>` dans l'adresse). Hors de Corse : pas d'échelle EPCI, pas d'Évolution, un seul curseur par indicateur, pas de « Voir le calcul » détaillé (ces données n'existent que pour la Corse).
+
 `geo.py` (unités, régions, table de passage) et `opp3_gh.py` (g et h) sont des modules utilisés par les autres. Les fonctions de l'appli sont lues dans `stage_ambroise/Code/Python` de ce dépôt.
 
 ## Sources téléchargées le 7/12/2026 (`sources/`)

@@ -20,6 +20,12 @@
             <input type="file" id="file_geojson" multiple accept=".geojson" /><br>
             <button id="validateBtn">Valider les fichiers</button>
         </div>
+      <!-- 0. Choix de la région (OppChoVec 2024, min-max dans chaque région) -->
+      <div class="section">
+        <h2>1. Région</h2>
+        <select id="regionSelect" style="width:100%; padding:0.5em;" aria-label="Région"></select>
+      </div>
+
       <!-- 1. Sélection de la commune -->
       <div class="section">
         <h2 data-translate="commune-title">2. Municipality selection</h2>
@@ -35,8 +41,8 @@
       </div>
 
       <!-- Téléchargements -->
-      <div class="section">
-        <h2>2. Téléchargement</h2>
+      <div class="section reserve-corse">
+        <h2>3. Téléchargement</h2>
         <a href="downloads/oppchovec_betti_0_10_trie.xlsx" download>
           <button style="width:100%;">📥 Classement OppChoVec (0-10)</button>
         </a>
@@ -215,6 +221,8 @@
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="stage_ambroise/Code/WEB/regions/regions.js?v=20261207a"></script>
+  <script src="stage_ambroise/Code/WEB/region.js?v=20261207a"></script>
   <script src="stage_ambroise/Code/WEB/config_site.js?v=20261102b"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data_1pct.js?v=20261020b"></script>
@@ -227,6 +235,6 @@
   <script src="stage_ambroise/Code/WEB/dominance.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/rang_fourchette.js?v=20261202c"></script>
   <script src="stage_ambroise/Code/WEB/comparer.js?v=20261204a"></script>
-  <script src="stage_ambroise/Code/WEB/script.js?v=20261207a"></script>
+  <script src="stage_ambroise/Code/WEB/script.js?v=20261207b"></script>
 </body>
 </html>

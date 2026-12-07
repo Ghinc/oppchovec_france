@@ -122,6 +122,10 @@ Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `st
 
 ---
 
+## 🗺️ Autres régions (menu « Région »)
+
+`region.js` ajoute le menu « Région » au-dessus du choix de la commune. La Corse (par défaut) utilise les fichiers ci-dessus. Une autre région recharge la page avec `?region=<code>` et lit `regions/<code>/data_scores_0_10.json`, `communes.geojson` et `seuils_jenks_optimal_gvf.json`. Ces fichiers sont produits par `analyses/oppchovec_france_2024/scripts/exporter_regions_web.py` (OppChoVec 2024, min-max dans chaque région, poids égaux dans le fichier, Betti recalculé par l'appli). Hors de Corse, l'échelle EPCI, l'Évolution, les sous-composantes et le détail du calcul ne sont pas proposés.
+
 ## 🔁 Procédure de régénération
 
 À lancer depuis `stage_ambroise/Code/Python/` (sauf les étapes 4 et 7, qui se lancent depuis la racine du dépôt). Les **sources brutes** de l'indice courant v2 (extraits des bases INSEE, fichiers ARCEP, IRCOM, QPV…) sont volumineux et
