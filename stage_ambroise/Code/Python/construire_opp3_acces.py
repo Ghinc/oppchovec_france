@@ -1,4 +1,5 @@
-"""Opp3, terme g de l'article (European Planning Studies, tableau 1) : « gi = 1 si la commune possède au moins un accès à un réseau de transport en commun (train, car), 0 sinon ».
+"""Opp3, termes g et h de l'article (European Planning Studies, tableau 1) : « gi = 1 si la commune possède au moins un accès à un réseau de transport en commun (train, car), 0 sinon » ;
+« hi = 1 si la commune dispose d'un réseau de transport en commun régulier par le bus, 0 sinon ».
 
 Construit le fichier versionné `stage_ambroise/Données/opp3_acces_corse.json` (un enregistrement par commune corse) que lit `construire_indice_v2.py`.
 
@@ -7,10 +8,15 @@ communaux simplifiés à 100 m ; à défaut la commune la plus proche à moins d
   - train : Chemins de fer de la Corse (fichier GTFS du Point d'accès national déposé le 3 mars 2026 ; gares et haltes réellement desservies, présentes dans stop_times.txt, points techniques « ADV » et « Cxxxx » écartés) ;
   - car   : Réseau interurbain - Corse du Sud (2A) (Via Strada) et Réseau interurbain - Haute Corse (2B) (lignes privées), export « Arrêts de transport en France » du
             13 janvier 2026 (le flux de Haute-Corse n'est plus en ligne : il n'est connu que par cet export).
-Ne comptent pas pour g : les réseaux urbains (Muvitarra, Via Bastia, A Citadina, A Balanina, A Berlina : c'est le terme h, fixé à 1 pour Ajaccio, Bastia, Porto-Vecchio et
-L'Île-Rousse), les autocars longue distance (BlaBlaCar Bus), les liaisons maritimes, l'arrêt d'aéroport et la navette estivale de la Restonica.
+Ne comptent pas pour g : les réseaux urbains (terme h), les autocars longue distance (BlaBlaCar Bus), les liaisons maritimes, l'arrêt d'aéroport et la navette estivale de la Restonica.
+
+Terme h (décision du 2026-12-07, même règle que le calcul OppChoVec France 2024) : h = 1 si la commune a au moins un arrêt d'un réseau de bus urbain régulier (jeux de données
+« Réseau urbain … » du Point d'accès national : Muvitarra, Via Bastia, A Citadina, A Berlina, A Balanina ; réseaux estivaux exclus), export « Arrêts de transport en France » du
+9 septembre 2025, même règle de rattachement. La couronne desservie compte (Afa, Sarrola-Carcopino, Biguglia, Furiani…). Jusqu'au 2026-12-07 : h = 1 pour Ajaccio, Bastia,
+Porto-Vecchio et L'Île-Rousse seulement (liste fixe, jugement de la doctorante du 2026-11-15 : desserte de la couronne partielle).
 
 Entrées (hors dépôt) : C:/These/Données2/arrets_transport/arrets_communes.parquet (rattacher_arrets_communes.py, branche electre_tri_opp3_arrets),
+                       C:/These/Données2/oppchovec_france_2024/sources/arrets_2025/arrets_20250909.csv (terme h),
                        C:/These/Données2/arrets_transport/gtfs_corse/chemins_de_fer_corse.zip, contours C:/These/Données2/medianes_france/4g/communes-100m.geojson.gz
 Usage : python construire_opp3_acces.py
 """
@@ -35,6 +41,9 @@ SORTIE = RACINE / "Données" / "opp3_acces_corse.json"
 GEOJSON = RACINE / "Données" / "Commune_Corse.geojson"
 FLUX_CAR = {"Réseau interurbain - Corse du Sud (2A)": "car_2A", "Réseau interurbain - Haute Corse (2B)": "car_2B"}
 FICHIER_TRAIN = D / "gtfs_corse" / "chemins_de_fer_corse.zip"
+EXPORT_H = Path("C:/These/Données2/oppchovec_france_2024/sources/arrets_2025/arrets_20250909.csv")
+RE_URBAIN = re.compile(r"^Réseaux? urbains?\b", re.I)
+RE_SAISON = re.compile(r"estiva|hivernal|saisonni", re.I)
 TECHNIQUE = re.compile(r"\bADV\s?\d*$|\bC\d{3,4}$")      # points techniques du fichier ferroviaire (aiguillages, postes) : pas des gares
 
 
@@ -82,16 +91,28 @@ def main():
     hors = int(train["code"].isna().sum())
     train = train.dropna(subset=["code"])
 
+    u = pd.read_csv(EXPORT_H, dtype=str, low_memory=False, usecols=["dataset_custom_title", "stop_id", "stop_lat", "stop_lon"])
+    u = u[u["dataset_custom_title"].str.contains(RE_URBAIN, na=False) & ~u["dataset_custom_title"].str.contains(RE_SAISON, na=False)].copy()
+    u["lat"], u["lon"] = pd.to_numeric(u["stop_lat"], errors="coerce"), pd.to_numeric(u["stop_lon"], errors="coerce")
+    u = u.dropna(subset=["lat", "lon"])
+    u = u[u["lat"].between(41.3, 43.1) & u["lon"].between(8.5, 9.6)]                      # emprise de la Corse
+    u["code"] = rattacher(u, com)
+    u = u.dropna(subset=["code"])
+    u["reseau"] = u["dataset_custom_title"].str.replace(RE_URBAIN, "", regex=True).str.strip()
+
     sortie = {}
     for c in sorted(noms):
         n_car2a = int(((car["code"] == c) & (car["reseau"] == "car_2A")).sum())
         n_car2b = int(((car["code"] == c) & (car["reseau"] == "car_2B")).sum())
         gares = sorted(set(train.loc[train["code"] == c, "stop_name"]))
-        sortie[c] = {"g": int(n_car2a + n_car2b + len(gares) > 0), "arrets_car_2A": n_car2a, "arrets_car_2B": n_car2b, "gares": gares}
+        uc = u[u["code"] == c]
+        sortie[c] = {"g": int(n_car2a + n_car2b + len(gares) > 0), "arrets_car_2A": n_car2a, "arrets_car_2B": n_car2b, "gares": gares,
+                     "h": int(len(uc) > 0), "arrets_urbains": int(len(uc)), "reseaux_urbains": sorted(set(uc["reseau"]))}
     n_g = sum(v["g"] for v in sortie.values())
     doc = {
-        "description": "Opp3, terme g (article EPS, tableau 1) : 1 si la commune a au moins un arrêt de car interurbain ou une gare desservie, 0 sinon. Arrêts comptés en lignes de l'export "
-                       "(un même arrêt peut figurer deux fois, une par sens) ; gares = noms des gares et haltes desservies des Chemins de fer de la Corse.",
+        "description": "Opp3, termes g et h (article EPS, tableau 1). g : 1 si la commune a au moins un arrêt de car interurbain ou une gare desservie, 0 sinon. Arrêts comptés en lignes de l'export "
+                       "(un même arrêt peut figurer deux fois, une par sens) ; gares = noms des gares et haltes desservies des Chemins de fer de la Corse. h : 1 si la commune a au moins un arrêt "
+                       "d'un réseau de bus urbain régulier (export du 9 septembre 2025), 0 sinon.",
         "construit_le": str(datetime.date.today()), "script": "stage_ambroise/Code/Python/construire_opp3_acces.py",
         "sources": {
             "car_2A": "Réseau interurbain - Corse du Sud (2A), Via Strada, Collectivité de Corse ; export « Arrêts de transport en France » du Point d'accès national du 13 janvier 2026 "
@@ -99,12 +120,15 @@ def main():
             "car_2B": "Réseau interurbain - Haute Corse (2B), lignes privées, Collectivité de Corse ; même export du 13 janvier 2026 (flux retiré du Point d'accès national depuis)",
             "train": "Chemins de fer de la Corse, fichier GTFS du Point d'accès national déposé le 3 mars 2026 (https://static.data.gouv.fr/resources/gtfs-transport-horaires-chemins-de-fer-corse-1/"
                      "20260303-151209/chemin-de-fer-de-la-corse.zip), téléchargé le 31 octobre 2026 ; gares et haltes présentes dans stop_times.txt",
+            "h": "Réseaux urbains Muvitarra, Via Bastia, A Citadina, A Berlina, A Balanina : export « Arrêts de transport en France » du Point d'accès national du 9 septembre 2025 "
+                 "(ressource 81333, 81333.20250909.084307.387696.csv), téléchargé le 7 décembre 2026",
         },
         "regle_de_rattachement": "arrêt rattaché à la commune dont le contour (simplifié à 100 m) le contient ; à défaut à la commune la plus proche à moins de 150 m",
         "non_comptes": "réseaux urbains (terme h), autocars longue distance (BlaBlaCar Bus), liaisons maritimes, arrêt d'aéroport, navette estivale de la Restonica",
         "bilan": {"communes": len(sortie), "communes_g_1": n_g, "communes_avec_car": sum(v["arrets_car_2A"] + v["arrets_car_2B"] > 0 for v in sortie.values()),
                   "communes_avec_gare": sum(bool(v["gares"]) for v in sortie.values()), "gares_declarees": declares, "gares_desservies": int(len(train) + hors),
-                  "gares_hors_corse_ou_non_rattachees": hors},
+                  "gares_hors_corse_ou_non_rattachees": hors,
+                  "communes_h_1": sum(v["h"] for v in sortie.values())},
         "communes": sortie,
     }
     SORTIE.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")

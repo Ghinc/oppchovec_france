@@ -45,8 +45,8 @@ scores de dimension (mode « Betti », mode par défaut de l'appli).
 
 | Champ | Valeur dans `data_scores_0_10.json` | Recalcul indépendant (tests) | Différence |
 |------------|---------------|-------------|------------|
-| **OppChoVec** | 0.813288 | 0.813288 | **0.000000** |
-| **Score_Opp** | 0.877489 | 0.877489 | **0.000000** |
+| **OppChoVec** | 0.810539 | 0.810539 | **0.000000** |
+| **Score_Opp** | 0.875021 | 0.875021 | **0.000000** |
 | **Score_Cho** | 0.639807 | 0.639807 | **0.000000** |
 | **Score_Vec** | 0.519077 | 0.519077 | **0.000000** |
 

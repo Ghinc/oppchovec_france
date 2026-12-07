@@ -5,6 +5,7 @@ Le test qui rejoue construire_indice_v2.py depuis les fichiers sources (volumine
 définir OPPCHOVEC_V2 = dossier des sources (par défaut C:/These/Données2/indice_v2_sources).
 Les scripts sont exécutés sur une COPIE : aucun fichier du dépôt n'est modifié par ces tests.
 """
+import json
 import math
 import os
 import shutil
@@ -69,9 +70,16 @@ class IndicateursDepuisLesComposantes(unittest.TestCase):
         for nom, c in self.v2.items():
             self.assertEqual(c["Opp3"]["g"], int(c["Opp3"]["arrets_car"] > 0 or bool(c["Opp3"]["gares"])), nom)
 
-    def test_opp3_les_quatre_communes_a_reseau_de_bus(self):
+    def test_opp3_bus_communes_desservies_par_un_reseau_urbain(self):
+        """h = 1 si la commune a au moins un arrêt d'un réseau de bus urbain (export du 9 septembre 2025), couronne comprise (décision du 2026-12-07) : 39 communes,
+        dont les 4 villes de l'ancienne liste fixe et la couronne d'Ajaccio et de Bastia."""
+        acces = json.loads((RACINE / "stage_ambroise" / "Données" / "opp3_acces_corse.json").read_text(encoding="utf-8"))["communes"]
+        for nom, c in self.v2.items():
+            self.assertEqual(c["Opp3"]["bus"], acces[c["code"]]["h"], nom)
+            self.assertEqual(acces[c["code"]]["h"], int(bool(acces[c["code"]]["reseaux_urbains"])), nom)
         villes = {nom for nom, c in self.v2.items() if c["Opp3"]["bus"] > 0}
-        self.assertEqual(villes, {"Ajaccio", "Bastia", "Porto-Vecchio", "Île-Rousse"})
+        self.assertEqual(len(villes), 39)
+        self.assertLessEqual({"Ajaccio", "Bastia", "Porto-Vecchio", "Île-Rousse", "Afa", "Sarrola-Carcopino", "Biguglia", "Furiani"}, villes)
 
     def test_opp4_inclut_la_4g_le_debit_et_la_fibre(self):
         self.verifier("Opp4", lambda c: (c["Opp4"]["g4"] + c["Opp4"]["debit"] + c["Opp4"]["fibre"]) / 3)

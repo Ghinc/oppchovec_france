@@ -16,8 +16,10 @@ Indicateurs (identiques aux deux dates ; recensement INSEE, bases « principaux 
         calculé par construire_opp4_serie.py -> Données/opp4_serie_2016_2021.json.
   Opp3  (v + g + h) / 3 comme l'appli (article European Planning Studies, tableau 1 ; opp3_acces.py) : v = part des ménages ayant au moins une voiture (recensement de l'année) ;
         g = accès au train ou au car : AUCUNE donnée d'arrêts datée n'existe pour 2016 ni 2021 (les premières versions des flux corses sur le Point d'accès national datent de 2022),
-        g est donc celui de l'appli (arrêts de 2026, Données/opp3_acces_corse.json) aux deux dates ; h = 1 pour les 3 villes qui avaient un réseau de bus urbain aux deux dates
-        (Ajaccio, Bastia, Porto-Vecchio ; A Balanina, à L'Île-Rousse, roule depuis mai 2022). g et h étant fixes, Opp3 n'évolue que par v.
+        g est donc celui de l'appli (arrêts de 2026, Données/opp3_acces_corse.json) aux deux dates ; h = 1 pour les communes desservies (arrêts de 2025, même fichier) par les
+        réseaux de bus urbains qui existaient aux deux dates : Muvitarra (Ajaccio), Via Bastia, A Citadina (Porto-Vecchio), couronne comprise (décision du 2026-12-07) ; A Balanina
+        (Balagne, depuis mai 2022) et A Berlina (Sud-Corse, depuis 2021) ne comptent pas. g et h étant fixes, Opp3 n'évolue que par v.
+        Jusqu'au 2026-12-07 : h = 1 pour Ajaccio, Bastia et Porto-Vecchio seulement.
         Jusqu'en novembre 2026 : % voiture + 100 si au moins un actif en transports en commun + 100 pour les 3 villes, avec une variante « robuste » du drapeau (retirée) ;
         recalcul d'Opp3 seul : recalculer_opp3_serie.py.
   Cho1  exp(- part de la population municipale vivant en quartier prioritaire), 1 sans quartier, comme l'appli (cho1_part.py), mais sur la géographie QPV de 2015 aux deux dates
@@ -75,7 +77,9 @@ DIMENSIONS = {"Opp": ["Opp1", "Opp2", "Opp3", "Opp4"], "Cho": ["Cho1", "Cho2"], 
 QPV = RACINE / "Données" / "qpv2015_population.json"
 VEC4 = RACINE / "Données" / "vec4_serie_2016_2021.json"
 OPP4 = RACINE / "Données" / "opp4_serie_2016_2021.json"
-VILLES_RESEAU_BUS = {"2A004", "2B033", "2A247"}            # h d'Opp3 aux deux dates (A Balanina, L'Île-Rousse : depuis mai 2022)
+RESEAUX_BUS_SERIE = {"Muvitarra", "Via Bastia", "A Citadina"}   # réseaux urbains en service aux deux dates (A Balanina : mai 2022 ; A Berlina : 2021)
+VILLES_RESEAU_BUS = {c for c, v in json.loads((RACINE / "Données" / "opp3_acces_corse.json").read_text(encoding="utf-8"))["communes"].items()
+                     if RESEAUX_BUS_SERIE & set(v.get("reseaux_urbains", []))}   # h d'Opp3 aux deux dates
 ALPHA, BETA = 2.5, 1.5
 
 

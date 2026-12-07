@@ -8,8 +8,9 @@ Indicateurs (mêmes définitions que la v1 sauf mention) :
   Opp1  niveau de diplôme moyen (7 niveaux) des 18 ans et plus non scolarisés ; recensement 2023, base communale « Diplômes - Formation » ; 15-17 ans non scolarisés retirés du niveau 1.
   Opp2  diversité sociale = (nuit + jour) / 2, chacune = 1 - Theil / ln n (plus haut = plus diversifié) ; nuit : 8 catégories socioprofessionnelles des habitants de 15 ans et plus ; jour : 6 groupes d'actifs occupés à leur commune de travail (fichier Mobilités professionnelles) + retraités à leur commune de résidence ; recensement 2023, base « Évolution et structure de la population ».
   Opp3  (v + g + h) / 3 (article European Planning Studies, tableau 1 ; opp3_acces.py) : v = part des ménages avec au moins une voiture (base « Logement 2023 ») ;
-        g = 1 si la commune a au moins un arrêt de car interurbain ou une gare desservie (Données/opp3_acces_corse.json, construire_opp3_acces.py) ; h = 1 pour Ajaccio, Bastia,
-        Porto-Vecchio et L'Île-Rousse (réseaux de bus urbains réguliers). Entre 0 et 1.
+        g = 1 si la commune a au moins un arrêt de car interurbain ou une gare desservie (Données/opp3_acces_corse.json, construire_opp3_acces.py) ; h = 1 si la commune a au moins
+        un arrêt d'un réseau de bus urbain régulier, couronne comprise (même fichier ; export du 9 septembre 2025 ; 39 communes). Entre 0 et 1.
+        Jusqu'au 2026-12-07 : h = 1 pour Ajaccio, Bastia, Porto-Vecchio et L'Île-Rousse seulement.
         Jusqu'en novembre 2026 : % voiture + 100 si au moins un actif occupé va travailler en transports en commun + 100 pour les 4 villes (étiquette Git these-v1).
   Opp4  (4G + débit >= 30 Mbit/s + fibre) / 3, en % : 4G = population couverte par au moins un opérateur (ARCEP T4 2024 x grille INSEE de 200 m) ; débit et fibre = locaux éligibles
         (ARCEP « Ma connexion internet » T4 2024, offres filaires).
@@ -101,7 +102,9 @@ def indicateurs(dossier):
     voiture = 100 * lg["P23_RP_VOIT1P"] / lg["P23_RP"]
     acces = detail_corse()["communes"]
     for c in codes:
-        a, h = acces[c], int(c in H_CORSE)
+        a = acces[c]
+        h = int(a["h"])
+        assert h == int(c in H_CORSE)
         sortie[c]["Opp3"] = {"valeur": float(opp3(voiture[c], a["g"], h)), "voiture": float(voiture[c]), "g": a["g"], "bus": h,
                              "arrets_car": a["arrets_car_2A"] + a["arrets_car_2B"], "gares": a["gares"]}
     ppp = lg["P23_PMEN"] / lg["P23_NBPI_RP"]
@@ -167,7 +170,7 @@ def indicateurs(dossier):
 SOURCES = {
     "Opp1": "INSEE, recensement 2023, base communale Diplômes - Formation (base_cc_diplomes_formation_2023), mise en ligne le 25/06/2026",
     "Opp2": "INSEE, recensement 2023, base communale Évolution et structure de la population (base_cc_evol_struct_pop_2023) pour les résidents (nuit) et les retraités ; fichier détail Mobilités professionnelles (RP2023_mobpro) pour les actifs occupés à leur commune de travail (jour)",
-    "Opp3": "INSEE, recensement 2023, base communale Logement (ménages avec voiture) ; accès au train ou au car : arrêts des réseaux interurbains de Corse-du-Sud et de Haute-Corse (export « Arrêts de transport en France » du Point d'accès national, 13 janvier 2026) et gares desservies des chemins de fer de la Corse (fichier GTFS du 3 mars 2026) ; réseaux de bus urbains réguliers : Muvitarra, Via Bastia, A Citadina, A Balanina (transport.data.gouv.fr), sélection faite par la doctorante",
+    "Opp3": "INSEE, recensement 2023, base communale Logement (ménages avec voiture) ; accès au train ou au car : arrêts des réseaux interurbains de Corse-du-Sud et de Haute-Corse (export « Arrêts de transport en France » du Point d'accès national, 13 janvier 2026) et gares desservies des chemins de fer de la Corse (fichier GTFS du 3 mars 2026) ; réseaux de bus urbains réguliers : arrêts de Muvitarra, Via Bastia, A Citadina, A Berlina et A Balanina (export « Arrêts de transport en France » du Point d'accès national, 9 septembre 2025), couronne comprise",
     "Opp4": "ARCEP, couvertures théoriques 4G T4 2024 (4 opérateurs) x grille de population INSEE Filosofi 200 m (2021) ; ARCEP « Ma connexion internet » T4 2024, offres filaires (commune_debit_filaire, commune_techno)",
     "Cho1": "INSEE, population municipale en QPV 2024 (pop_reference_communales_QPV24, référence 1er janvier 2020, publiée le 10/07/2025) / population municipale 2020 (séries historiques de population, base-pop-historiques-1876-2023)",
     "Cho2": "INSEE, recensement 2023, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge)",
@@ -176,7 +179,7 @@ SOURCES = {
     "Vec3": "INSEE, recensement 2023, bases communales Caractéristiques de l'emploi et Emploi - population active",
     "Vec4": "INSEE, base permanente des équipements 2024 ; temps de trajet OSRM sur OpenStreetMap (Geofabrik, 06/11/2025)",
 }
-MILLESIMES = {"Opp1": "2023", "Opp2": "2023", "Opp3": "voiture 2023 ; arrêts janvier-mars 2026", "Opp4": "T4 2024", "Cho1": "QPV 2024 (population au 1er janvier 2020)", "Cho2": "2023", "Vec1": "revenus 2024",
+MILLESIMES = {"Opp1": "2023", "Opp2": "2023", "Opp3": "voiture 2023 ; arrêts septembre 2025 (bus urbains), janvier-mars 2026 (cars, trains)", "Opp4": "T4 2024", "Cho1": "QPV 2024 (population au 1er janvier 2020)", "Cho2": "2023", "Vec1": "revenus 2024",
               "Vec2": "2023", "Vec3": "2023", "Vec4": "2024"}
 
 

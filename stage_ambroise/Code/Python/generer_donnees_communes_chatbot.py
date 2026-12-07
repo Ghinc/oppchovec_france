@@ -100,7 +100,7 @@ Composantes :
            → moyenne de la diversité de nuit (habitants) et de jour (actifs à leur commune de travail et retraités) : plus il est élevé, plus la population est diversifiée, maximum 1 (INSEE, recensement 2023)
 
   Opp3 - Mobilité                     : {data['opportunites']['Opp3_Mobilite']}
-           → Part de ménages avec voiture + 100 si des actifs vont au travail en transports en commun + 100 pour les villes à réseau de bus (INSEE, recensement 2023)
+           → Moyenne, entre 0 et 1, de la part des ménages avec voiture, de l'accès au train ou au car (1/0) et de la desserte par un réseau de bus urbain (1/0) (INSEE, recensement 2023 ; arrêts de transport 2025-2026)
 
   Opp4 - Connectivité numérique       : {data['opportunites']['Opp4_Connectivite']}
            → Moyenne de la couverture 4G, des locaux éligibles à 30 Mbit/s et de la fibre, en % (ARCEP, T4 2024)

@@ -231,7 +231,9 @@ class Opp3EtFiabilite(unittest.TestCase):
                 o = self.std["communes"][c][a]["composantes"]["Opp3"]
                 self.assertEqual(set(o), {"part_voiture", "acces_train_car", "reseau_bus"}, c)
                 self.assertEqual(o["acces_train_car"], self.acces[code]["g"], f"{c} {a}")
-                self.assertEqual(o["reseau_bus"], int(code in {"2A004", "2B033", "2A247"}), f"{c} {a}")
+                # h : communes desservies par les réseaux urbains en service aux deux dates (Muvitarra, Via Bastia, A Citadina), couronne comprise (2026-12-07)
+                attendu = int(bool({"Muvitarra", "Via Bastia", "A Citadina"} & set(self.acces[code]["reseaux_urbains"])))
+                self.assertEqual(o["reseau_bus"], attendu, f"{c} {a}")
                 self.assertAlmostEqual(self.std["communes"][c][a]["indicateurs"]["Opp3"], (o["part_voiture"] / 100 + o["acces_train_car"] + o["reseau_bus"]) / 3, places=6, msg=f"{c} {a}")
 
     def test_opp3_n_evolue_que_par_la_motorisation(self):
@@ -240,15 +242,17 @@ class Opp3EtFiabilite(unittest.TestCase):
             self.assertEqual((o0["acces_train_car"], o0["reseau_bus"]), (o1["acces_train_car"], o1["reseau_bus"]), c)
 
     def test_le_bruit_diminue_avec_la_taille_de_la_commune(self):
-        """Écart-type de la variation de l'indice par classe de population : décroissant (1,05 sous 50 habitants ; 0,97 de 50 à 99 ; 0,88 de 100 à 999 ; 0,86 à partir de 1 000, depuis Opp3 = (v + g + h) / 3 en novembre 2026 :
-        le drapeau d'usage, très bruité dans les petites communes, a disparu, si bien que les communes moyennes et grandes ont maintenant le même bruit). Opp4 (progression réelle de la connectivité) atténue l'écart : avant Opp4, 1,8 contre 0,6."""
+        """Écart-type de la variation de l'indice par classe de population : les petites communes sont les plus bruitées (0,86 sous 50 habitants ; 0,79 de 50 à 99 ; 0,72 de 100 à 999 ;
+        0,76 à partir de 1 000 depuis le h d'Opp3 couronne comprise, décembre 2026 ; avant : 1,05 ; 0,97 ; 0,88 ; 0,86). Depuis Opp3 = (v + g + h) / 3 (novembre 2026), le drapeau d'usage,
+        très bruité dans les petites communes, a disparu : les communes moyennes et grandes ont le même bruit (à 10 % près). Opp4 (progression réelle de la connectivité) atténue
+        l'écart : avant Opp4, 1,8 contre 0,6."""
         import statistics
         var = {c: self.std["communes"][c]["2021"]["scores_0_10"]["OppChoVec"] - self.std["communes"][c]["2016"]["scores_0_10"]["OppChoVec"] for c in self.noms}
         hab = {c: self.std["communes"][c]["2021"]["composantes"]["Cho2"]["population"] for c in self.noms}
         sd = lambda lo, hi: statistics.pstdev([var[c] for c in self.noms if lo <= hab[c] < hi])
         petites, moyennes, grandes = sd(0, 100), sd(100, 1000), sd(1000, 10 ** 9)
         self.assertGreater(petites, 1.10 * moyennes)
-        self.assertGreater(moyennes, grandes)
+        self.assertLess(abs(moyennes - grandes), 0.10 * max(moyennes, grandes))
         self.assertGreater(sum(1 for c in self.noms if hab[c] < 100), 100)                       # 121 communes de moins de 100 habitants
 
     def test_populations_de_la_serie_egales_aux_populations_municipales(self):

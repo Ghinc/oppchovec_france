@@ -5,7 +5,8 @@
   h = 1 si la commune a un réseau de transport en commun régulier par le bus, 0 sinon.
 
 Corse : g vient de Données/opp3_acces_corse.json (construire_opp3_acces.py : arrêts des cars interurbains 2A et 2B, gares desservies des chemins de fer de la Corse) ;
-h = 1 pour Ajaccio, Bastia, Porto-Vecchio et L'Île-Rousse (réseaux de bus urbains réguliers Muvitarra, Via Bastia, A Citadina, A Balanina ; liste de la doctorante).
+h vient du même fichier (décision du 2026-12-07) : 1 si la commune a au moins un arrêt d'un réseau de bus urbain régulier (Muvitarra, Via Bastia, A Citadina, A Berlina,
+A Balanina ; export du Point d'accès national du 9 septembre 2025), couronne comprise : 39 communes. Jusqu'au 2026-12-07 : liste fixe H_CORSE_AVANT (4 villes).
 
 France (repères nationaux d'ELECTRE TRI, `g_france`) : l'export des arrêts ne donne pas le mode de chaque ligne ; g = au moins un arrêt d'un flux local qui n'est pas un réseau urbain
 (titre du jeu de données ne commençant pas par « Réseau urbain » / « Réseaux urbains » ; flux scolaires, saisonniers, maritimes, aériens et autocars longue distance exclus comme dans
@@ -17,7 +18,8 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
 FICHIER_CORSE = RACINE / "Données" / "opp3_acces_corse.json"
-H_CORSE = {"2A004", "2B033", "2A247", "2B134"}        # Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse
+H_CORSE_AVANT = {"2A004", "2B033", "2A247", "2B134"}  # Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse (h jusqu'au 2026-12-07)
+H_CORSE = {c for c, v in json.loads(FICHIER_CORSE.read_text(encoding="utf-8"))["communes"].items() if v["h"]}
 PARQUET_ARRETS = Path("C:/These/Données2/arrets_transport/arrets_communes.parquet")
 RE_HORS_LOCAL = re.compile(r"^Réseau scolaire|Navettes? saisonni|estival|Réseau maritime|Navettes maritimes|Ferries|Bateaux|vols|BlaBlaCar|FlixBus|Brittany", re.I)
 RE_URBAIN = re.compile(r"^Réseaux? urbains?\b", re.I)

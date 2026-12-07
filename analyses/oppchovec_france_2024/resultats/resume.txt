@@ -1,0 +1,40 @@
+Unités : 34788 ; avec les 10 indicateurs : 34779 ; écartées (donnée manquante) : 9
+  écartée 29083 Île-de-Sein : Opp4
+  écartée 29084 Île-Molène : Opp4
+  écartée 31127 Caubous : Vec3
+  écartée 55039 Beaumont-en-Verdunois : Opp1, Opp3, Cho2, Vec2, Vec3
+  écartée 55050 Bezonvaux : Opp1, Opp3, Opp4, Cho2, Vec2, Vec3
+  écartée 55139 Cumières-le-Mort-Homme : Opp1, Opp3, Cho2, Vec2, Vec3
+  écartée 55189 Fleury-devant-Douaumont : Opp1, Opp3, Cho2, Vec2, Vec3
+  écartée 55239 Haumont-près-Samogneux : Opp1, Opp3, Opp4, Cho2, Vec2, Vec3
+  écartée 55307 Louvemont-Côte-du-Poivre : Opp1, Opp3, Opp4, Cho2, Vec2, Vec3
+Cho2 : plafond à 100 utilisé 0 fois ; Vec1 à la moyenne du département : 129 unités
+MOBPRO : 148 codes de lieu de travail hors des unités (étranger, outre-mer)
+Corse : indicateurs du calcul national comparés à ceux de l'appli (écart max | corrélation)
+  Opp1  0 | 1.0000
+  Opp2  0 | 1.0000
+  Opp3  0 | 1.0000
+  Opp4  1.316 | 1.0000
+  Cho1  0 | 1.0000
+  Cho2  0 | 1.0000
+  Vec1  0 | 1.0000
+  Vec2  0 | 1.0000
+  Vec3  0 | 1.0000
+  Vec4  186 | 0.9999
+Corse OppChoVec 0-10 : corrélation avec l'appli 1.0000, corrélation de rang 1.0000, écart max 0.05
+Moyennes régionales (non pondérées) d'OppChoVec 0-10 et des scores 0-10 :
+                            Score_Opp_0_10  Score_Cho_0_10  Score_Vec_0_10  OppChoVec_0_10
+region                                                                                    
+Île-de-France                         5.78            8.66            5.50            6.50
+Centre-Val de Loire                   5.99            8.80            5.25            5.19
+Bourgogne-Franche-Comté               5.75            9.26            4.81            5.20
+Normandie                             5.50            8.93            5.48            5.03
+Hauts-de-France                       5.80            9.14            4.79            4.89
+Grand Est                             6.07            9.47            4.55            5.33
+Pays de la Loire                      5.00            8.48            4.86            4.61
+Bretagne                              5.28            8.14            5.28            4.98
+Nouvelle-Aquitaine                    5.52            8.73            5.83            5.18
+Occitanie                             6.02            8.61            4.34            4.86
+Auvergne-Rhône-Alpes                  5.81            8.96            5.67            5.05
+Provence-Alpes-Côte d'Azur            6.58            9.04            5.17            4.97
+Corse                                 5.92            8.48            4.32            4.86

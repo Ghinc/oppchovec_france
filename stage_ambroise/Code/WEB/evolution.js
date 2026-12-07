@@ -304,11 +304,11 @@ function evolutionComposantes(donnees, commune, cle) {
         ligne('Locaux raccordables à la fibre (FttH)', k[0].fibre, k[1].fibre, 1, (k[1].fibre - k[0].fibre) / 3, 2, '%');
         note = '4G : cartes de couverture théorique de l\'ARCEP (mars 2017 pour ' + a0 + ', décembre 2021 pour ' + a1 + ') croisées avec la population ; débit et fibre : locaux éligibles (Observatoire France Très Haut Débit en ' + a0 + ', ARCEP « Ma connexion internet » en ' + a1 + ').';
     } else if (cle === 'Opp3') {
-        intro = 'Opp3 = (v + g + h) ÷ 3, entre 0 et 1 (définition de l\'appli, article European Planning Studies) : v = part des ménages ayant au moins une voiture ; g = 1 si la commune a un arrêt de car interurbain ou une gare ; h = 1 pour les villes qui ont un réseau de bus urbain régulier. Contribution d\'une composante = son écart ÷ 3.';
+        intro = 'Opp3 = (v + g + h) ÷ 3, entre 0 et 1 (définition de l\'appli, article European Planning Studies) : v = part des ménages ayant au moins une voiture ; g = 1 si la commune a un arrêt de car interurbain ou une gare ; h = 1 si la commune a un arrêt d\'un réseau de bus urbain régulier. Contribution d\'une composante = son écart ÷ 3.';
         ligne('Ménages ayant au moins une voiture (%)', k[0].part_voiture, k[1].part_voiture, 1, (k[1].part_voiture - k[0].part_voiture) / 300, 3, '%');
         ligne('Accès au train ou au car (g)', k[0].acces_train_car, k[1].acces_train_car, 0, (k[1].acces_train_car - k[0].acces_train_car) / 3, 3);
         ligne('Réseau de bus urbain régulier (h)', k[0].reseau_bus, k[1].reseau_bus, 0, (k[1].reseau_bus - k[0].reseau_bus) / 3, 3);
-        note = 'Aucune donnée d\'arrêts datée n\'existe pour ' + a0 + ' ni ' + a1 + ' : g reprend les arrêts de 2026 aux deux dates, et h les trois villes qui avaient un réseau de bus aux deux dates (Ajaccio, Bastia, Porto-Vecchio ; A Balanina, à L\'Île-Rousse, roule depuis mai 2022). Opp3 n\'évolue donc que par la part des ménages motorisés.';
+        note = 'Aucune donnée d\'arrêts datée n\'existe pour ' + a0 + ' ni ' + a1 + ' : g reprend les arrêts de 2026 aux deux dates, et h les communes desservies par les réseaux de bus urbains qui existaient aux deux dates (Muvitarra à Ajaccio, Via Bastia, A Citadina à Porto-Vecchio, couronne comprise ; A Berlina roule depuis 2021 et A Balanina depuis mai 2022). Opp3 n\'évolue donc que par la part des ménages motorisés.';
     } else if (cle === 'Cho1') {
         intro = 'Cho1 = exp(− s), où s est la part de la population municipale qui vit en quartier prioritaire de la politique de la ville (entre 0 et 1) ; 1 pour une commune sans quartier (définition de l\'appli). Plus la part est grande, plus Cho1 est bas.';
         if (k[0].personnes_qpv > 0 || k[1].personnes_qpv > 0) {
@@ -415,7 +415,7 @@ function evolutionLegendes() {
 const EVOLUTION_SOURCES = {
     Opp1: ['Éducation', 'INSEE, recensement 2016, diplômes (4 niveaux)', 'INSEE, recensement 2021, diplômes (4 niveaux)'],
     Opp2: ['Diversité CSP', 'INSEE, recensement 2016, catégories socioprofessionnelles', 'INSEE, recensement 2021, catégories socioprofessionnelles'],
-    Opp3: ['Mobilité', 'INSEE, recensement 2016 (ménages avec voiture) ; accès au train ou au car : arrêts de 2026 (aucune donnée datée de 2016) ; réseau de bus : 3 communes', 'INSEE, recensement 2021 (ménages avec voiture) ; accès au train ou au car : arrêts de 2026 (aucune donnée datée de 2021) ; réseau de bus : 3 communes'],
+    Opp3: ['Mobilité', 'INSEE, recensement 2016 (ménages avec voiture) ; accès au train ou au car : arrêts de 2026 (aucune donnée datée de 2016) ; réseau de bus : 12 communes', 'INSEE, recensement 2021 (ménages avec voiture) ; accès au train ou au car : arrêts de 2026 (aucune donnée datée de 2021) ; réseau de bus : 12 communes'],
     Opp4: ['Accès aux TIC', 'ARCEP, couvertures 4G théoriques de mars 2017 × grille de population Filosofi 2019 ; Observatoire France Très Haut Débit, T4 2016 (débit ≥ 30 Mbit/s, fibre)', 'ARCEP, couvertures 4G théoriques de décembre 2021 × grille Filosofi 2021 ; ARCEP « Ma connexion internet », T4 2021 (débit, fibre)'],
     Cho1: ['Non-discrimination', 'INSEE, population des quartiers prioritaires (géographie 2015), recensement 2013, rapportée à la population municipale 2013 (séries historiques de population)', 'INSEE, population municipale au 1er janvier 2018 des quartiers prioritaires (géographie 2015), rapportée à la population municipale 2018 (séries historiques de population)'],
     Cho2: ['Influence politique', 'INSEE, recensement 2016, population par âge et nationalité', 'INSEE, recensement 2021, population par âge et nationalité'],
@@ -481,7 +481,7 @@ function evolutionBadgeLigne(cle, libelle) {
     if (cle === 'Opp1') return deux(rp(a0, 'base communale Diplômes-formation'), rp(a1, 'base communale Diplômes-formation'));
     if (cle === 'Opp2') return deux(rp(a0, 'base communale Évolution et structure de la population (catégories socioprofessionnelles)'), rp(a1, 'base communale Évolution et structure de la population (catégories socioprofessionnelles)'));
     if (cle === 'Opp3') {
-        if (/bus/i.test(l)) return evolutionBadge(`${l}\nRéseaux urbains d'Ajaccio, de Bastia et de Porto-Vecchio, la même liste aux deux dates (A Balanina, à L'Île-Rousse, roule depuis mai 2022)`);
+        if (/bus/i.test(l)) return evolutionBadge(`${l}\nCommunes desservies par Muvitarra (Ajaccio), Via Bastia et A Citadina (Porto-Vecchio), couronne comprise, la même liste aux deux dates (A Berlina roule depuis 2021, A Balanina depuis mai 2022)`);
         if (/voiture/i.test(l)) return deux(rp(a0, 'base communale Logement'), rp(a1, 'base communale Logement'));
         return evolutionBadge(`${l}\nArrêts des cars interurbains (export « Arrêts de transport en France » du 13 janvier 2026) et gares des chemins de fer de la Corse (fichier du 3 mars 2026), les mêmes aux deux dates : aucune donnée d'arrêts datée de ${a0} ou ${a1}`);
     }

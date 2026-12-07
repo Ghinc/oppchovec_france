@@ -35,20 +35,20 @@ seuil appartient à la classe **inférieure** (`valeur <= seuil`). C'est ce que 
 
 **OppChoVec :**
 ```
-Classe 1 : 0.00 - 3.36
-Classe 2 : 3.36 - 4.76
-Classe 3 : 4.76 - 6.00
-Classe 4 : 6.00 - 7.42
+Classe 1 : 0.00 - 3.10
+Classe 2 : 3.10 - 4.49
+Classe 3 : 4.49 - 5.76
+Classe 4 : 5.76 - 7.42
 Classe 5 : 7.42 - 10.00
 ```
 
 **Score_Opp :**
 ```
-Classe 1 : 0.00 - 3.54
-Classe 2 : 3.54 - 4.87
-Classe 3 : 4.87 - 6.06
-Classe 4 : 6.06 - 7.31
-Classe 5 : 7.31 - 10.00
+Classe 1 : 0.00 - 3.58
+Classe 2 : 3.58 - 5.52
+Classe 3 : 5.52 - 7.00
+Classe 4 : 7.00 - 8.36
+Classe 5 : 8.36 - 10.00
 ```
 
 **Score_Cho :**
@@ -81,10 +81,10 @@ Voisinage = 5 plus proches voisins (KNN k = 5), 9999 permutations, graine 42.
 
 | Fichier | Constante JS | Indice | Seuil | Communes significatives |
 |---|---|---|---|---|
-| `lisa_data.js` | `LISA_DATA` | p_k égaux | 5 % | 86 communes (23,9 %) |
-| `lisa_data_1pct.js` | `LISA_DATA_1PCT` | p_k égaux | 1 % | 35 communes (9,7 %) |
-| `lisa_data_betti.js` | `LISA_DATA_BETTI` | p_k de Betti et al. | 5 % | 115 communes (31,9 %) |
-| `lisa_data_betti_1pct.js` | `LISA_DATA_BETTI_1PCT` | p_k de Betti et al. | 1 % | 50 communes (13,9 %) |
+| `lisa_data.js` | `LISA_DATA` | p_k égaux | 5 % | 88 communes (24,4 %) |
+| `lisa_data_1pct.js` | `LISA_DATA_1PCT` | p_k égaux | 1 % | 41 communes (11,4 %) |
+| `lisa_data_betti.js` | `LISA_DATA_BETTI` | p_k de Betti et al. | 5 % | 129 communes (35,8 %) |
+| `lisa_data_betti_1pct.js` | `LISA_DATA_BETTI_1PCT` | p_k de Betti et al. | 1 % | 65 communes (18,1 %) |
 
 Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `statistiques` (effectif par type de cluster) et
 `clusters` : pour chaque commune `cluster` (`HH (High-High)`, `LL (Low-Low)`, `HL (High-Low)`, `LH (Low-High)` ou
@@ -156,7 +156,7 @@ comparent `oppchovec.py` aux données et le signalent comme « échec attendu »
 ## ✅ Vérification rapide
 
 1. **Console navigateur (F12)** : la page doit se charger sans aucune erreur.
-2. **Test rapide** : `console.log(data_indicateursOriginaux['Cauro'].OppChoVec_0_10)` devrait afficher `10`.
+2. **Test rapide** : `console.log(data_indicateursOriginaux['Afa'].OppChoVec_0_10)` devrait afficher `10`.
 3. **Seuils** : `console.log(seuilsJenks.oppchovec)` devrait afficher 6 valeurs.
 
 ## ⚠️ Important

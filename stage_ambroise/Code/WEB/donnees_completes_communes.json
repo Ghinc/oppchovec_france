@@ -1,15 +1,15 @@
 {
   "Afa": {
     "scores_globaux": {
-      "OppChoVec": 9.59,
-      "Opportunités": 7.42,
+      "OppChoVec": 10.0,
+      "Opportunités": 8.58,
       "Choix": 8.53,
       "Vécu": 10.0
     },
     "opportunites": {
       "Opp1_Education": 3.71,
       "Opp2_Inegalites": 0.8387,
-      "Opp3_Mobilite": 0.32,
+      "Opp3_Mobilite": 0.65,
       "Opp4_Connectivite": 99.2
     },
     "choix": {
@@ -25,8 +25,8 @@
   },
   "Ajaccio": {
     "scores_globaux": {
-      "OppChoVec": 6.56,
-      "Opportunités": 10.0,
+      "OppChoVec": 5.96,
+      "Opportunités": 9.82,
       "Choix": 5.04,
       "Vécu": 5.8
     },
@@ -49,8 +49,8 @@
   },
   "Alata": {
     "scores_globaux": {
-      "OppChoVec": 9.09,
-      "Opportunités": 7.11,
+      "OppChoVec": 8.29,
+      "Opportunités": 7.0,
       "Choix": 8.58,
       "Vécu": 9.65
     },
@@ -73,8 +73,8 @@
   },
   "Albitreccia": {
     "scores_globaux": {
-      "OppChoVec": 8.04,
-      "Opportunités": 8.42,
+      "OppChoVec": 7.32,
+      "Opportunités": 8.28,
       "Choix": 8.64,
       "Vécu": 5.75
     },
@@ -97,8 +97,8 @@
   },
   "Altagène": {
     "scores_globaux": {
-      "OppChoVec": 5.7,
-      "Opportunités": 3.95,
+      "OppChoVec": 5.2,
+      "Opportunités": 3.89,
       "Choix": 9.47,
       "Vécu": 6.8
     },
@@ -121,8 +121,8 @@
   },
   "Ambiegna": {
     "scores_globaux": {
-      "OppChoVec": 5.68,
-      "Opportunités": 6.34,
+      "OppChoVec": 5.18,
+      "Opportunités": 6.25,
       "Choix": 9.02,
       "Vécu": 4.04
     },
@@ -145,8 +145,8 @@
   },
   "Appietto": {
     "scores_globaux": {
-      "OppChoVec": 8.44,
-      "Opportunités": 6.65,
+      "OppChoVec": 7.69,
+      "Opportunités": 6.55,
       "Choix": 8.49,
       "Vécu": 9.45
     },
@@ -169,8 +169,8 @@
   },
   "Arbellara": {
     "scores_globaux": {
-      "OppChoVec": 3.76,
-      "Opportunités": 6.35,
+      "OppChoVec": 3.43,
+      "Opportunités": 6.25,
       "Choix": 6.8,
       "Vécu": 3.7
     },
@@ -193,8 +193,8 @@
   },
   "Arbori": {
     "scores_globaux": {
-      "OppChoVec": 6.16,
-      "Opportunités": 5.45,
+      "OppChoVec": 5.62,
+      "Opportunités": 5.37,
       "Choix": 9.55,
       "Vécu": 5.48
     },
@@ -217,8 +217,8 @@
   },
   "Argiusta-Moriccio": {
     "scores_globaux": {
-      "OppChoVec": 4.11,
-      "Opportunités": 4.25,
+      "OppChoVec": 3.75,
+      "Opportunités": 4.19,
       "Choix": 9.36,
       "Vécu": 3.09
     },
@@ -241,8 +241,8 @@
   },
   "Arro": {
     "scores_globaux": {
-      "OppChoVec": 3.91,
-      "Opportunités": 2.41,
+      "OppChoVec": 3.57,
+      "Opportunités": 2.37,
       "Choix": 10.0,
       "Vécu": 3.8
     },
@@ -265,8 +265,8 @@
   },
   "Aullène": {
     "scores_globaux": {
-      "OppChoVec": 2.38,
-      "Opportunités": 4.87,
+      "OppChoVec": 2.16,
+      "Opportunités": 4.78,
       "Choix": 6.67,
       "Vécu": 2.77
     },
@@ -289,8 +289,8 @@
   },
   "Azilone-Ampaza": {
     "scores_globaux": {
-      "OppChoVec": 4.07,
-      "Opportunités": 4.27,
+      "OppChoVec": 3.71,
+      "Opportunités": 4.21,
       "Choix": 8.81,
       "Vécu": 4.08
     },
@@ -313,8 +313,8 @@
   },
   "Azzana": {
     "scores_globaux": {
-      "OppChoVec": 4.38,
-      "Opportunités": 2.46,
+      "OppChoVec": 4.0,
+      "Opportunités": 2.42,
       "Choix": 10.0,
       "Vécu": 4.86
     },
@@ -337,8 +337,8 @@
   },
   "Balogna": {
     "scores_globaux": {
-      "OppChoVec": 3.3,
-      "Opportunités": 2.72,
+      "OppChoVec": 3.01,
+      "Opportunités": 2.68,
       "Choix": 8.89,
       "Vécu": 4.13
     },
@@ -361,8 +361,8 @@
   },
   "Bastelica": {
     "scores_globaux": {
-      "OppChoVec": 3.77,
-      "Opportunités": 4.25,
+      "OppChoVec": 3.44,
+      "Opportunités": 4.19,
       "Choix": 8.32,
       "Vécu": 4.32
     },
@@ -385,8 +385,8 @@
   },
   "Bastelicaccia": {
     "scores_globaux": {
-      "OppChoVec": 9.01,
-      "Opportunités": 7.6,
+      "OppChoVec": 8.21,
+      "Opportunités": 7.48,
       "Choix": 8.03,
       "Vécu": 9.62
     },
@@ -409,8 +409,8 @@
   },
   "Belvédère-Campomoro": {
     "scores_globaux": {
-      "OppChoVec": 6.63,
-      "Opportunités": 7.59,
+      "OppChoVec": 6.04,
+      "Opportunités": 7.47,
       "Choix": 8.0,
       "Vécu": 5.69
     },
@@ -433,8 +433,8 @@
   },
   "Bilia": {
     "scores_globaux": {
-      "OppChoVec": 5.91,
-      "Opportunités": 6.44,
+      "OppChoVec": 5.39,
+      "Opportunités": 6.35,
       "Choix": 10.0,
       "Vécu": 2.3
     },
@@ -457,8 +457,8 @@
   },
   "Bocognano": {
     "scores_globaux": {
-      "OppChoVec": 4.84,
-      "Opportunités": 5.54,
+      "OppChoVec": 4.4,
+      "Opportunités": 5.44,
       "Choix": 8.81,
       "Vécu": 3.91
     },
@@ -481,15 +481,15 @@
   },
   "Bonifacio": {
     "scores_globaux": {
-      "OppChoVec": 4.47,
-      "Opportunités": 7.55,
+      "OppChoVec": 5.08,
+      "Opportunités": 8.69,
       "Choix": 6.45,
       "Vécu": 3.84
     },
     "opportunites": {
       "Opp1_Education": 3.35,
       "Opp2_Inegalites": 0.8916,
-      "Opp3_Mobilite": 0.63,
+      "Opp3_Mobilite": 0.97,
       "Opp4_Connectivite": 79.07
     },
     "choix": {
@@ -505,8 +505,8 @@
   },
   "Calcatoggio": {
     "scores_globaux": {
-      "OppChoVec": 7.03,
-      "Opportunités": 8.27,
+      "OppChoVec": 6.4,
+      "Opportunités": 8.14,
       "Choix": 7.82,
       "Vécu": 5.54
     },
@@ -529,8 +529,8 @@
   },
   "Campo": {
     "scores_globaux": {
-      "OppChoVec": 7.78,
-      "Opportunités": 8.26,
+      "OppChoVec": 7.09,
+      "Opportunités": 8.13,
       "Choix": 9.74,
       "Vécu": 3.44
     },
@@ -553,8 +553,8 @@
   },
   "Cannelle": {
     "scores_globaux": {
-      "OppChoVec": 6.15,
-      "Opportunités": 6.23,
+      "OppChoVec": 5.61,
+      "Opportunités": 6.14,
       "Choix": 9.6,
       "Vécu": 4.12
     },
@@ -577,8 +577,8 @@
   },
   "Carbini": {
     "scores_globaux": {
-      "OppChoVec": 5.15,
-      "Opportunités": 4.72,
+      "OppChoVec": 4.7,
+      "Opportunités": 4.65,
       "Choix": 9.77,
       "Vécu": 4.03
     },
@@ -601,8 +601,8 @@
   },
   "Carbuccia": {
     "scores_globaux": {
-      "OppChoVec": 6.16,
-      "Opportunités": 7.49,
+      "OppChoVec": 5.61,
+      "Opportunités": 7.37,
       "Choix": 8.28,
       "Vécu": 4.41
     },
@@ -625,8 +625,8 @@
   },
   "Cardo-Torgia": {
     "scores_globaux": {
-      "OppChoVec": 3.79,
-      "Opportunités": 2.79,
+      "OppChoVec": 3.46,
+      "Opportunités": 2.75,
       "Choix": 10.0,
       "Vécu": 3.0
     },
@@ -649,8 +649,8 @@
   },
   "Cargèse": {
     "scores_globaux": {
-      "OppChoVec": 5.67,
-      "Opportunités": 8.02,
+      "OppChoVec": 5.16,
+      "Opportunités": 7.89,
       "Choix": 7.75,
       "Vécu": 3.28
     },
@@ -673,8 +673,8 @@
   },
   "Cargiaca": {
     "scores_globaux": {
-      "OppChoVec": 2.57,
-      "Opportunités": 3.54,
+      "OppChoVec": 2.35,
+      "Opportunités": 3.49,
       "Choix": 7.46,
       "Vécu": 3.85
     },
@@ -697,8 +697,8 @@
   },
   "Casaglione": {
     "scores_globaux": {
-      "OppChoVec": 5.98,
-      "Opportunités": 8.19,
+      "OppChoVec": 5.44,
+      "Opportunités": 8.05,
       "Choix": 7.51,
       "Vécu": 4.11
     },
@@ -721,8 +721,8 @@
   },
   "Casalabriva": {
     "scores_globaux": {
-      "OppChoVec": 3.91,
-      "Opportunités": 7.31,
+      "OppChoVec": 3.56,
+      "Opportunités": 7.19,
       "Choix": 6.42,
       "Vécu": 2.95
     },
@@ -745,8 +745,8 @@
   },
   "Cauro": {
     "scores_globaux": {
-      "OppChoVec": 10.0,
-      "Opportunités": 8.36,
+      "OppChoVec": 9.1,
+      "Opportunités": 8.22,
       "Choix": 8.79,
       "Vécu": 8.8
     },
@@ -769,8 +769,8 @@
   },
   "Ciamannacce": {
     "scores_globaux": {
-      "OppChoVec": 6.84,
-      "Opportunités": 6.9,
+      "OppChoVec": 6.24,
+      "Opportunités": 6.79,
       "Choix": 9.62,
       "Vécu": 4.37
     },
@@ -793,8 +793,8 @@
   },
   "Coggia": {
     "scores_globaux": {
-      "OppChoVec": 6.66,
-      "Opportunités": 8.19,
+      "OppChoVec": 6.06,
+      "Opportunités": 8.05,
       "Choix": 8.15,
       "Vécu": 4.37
     },
@@ -817,8 +817,8 @@
   },
   "Cognocoli-Monticchi": {
     "scores_globaux": {
-      "OppChoVec": 4.97,
-      "Opportunités": 5.21,
+      "OppChoVec": 4.52,
+      "Opportunités": 5.12,
       "Choix": 8.75,
       "Vécu": 4.86
     },
@@ -841,8 +841,8 @@
   },
   "Conca": {
     "scores_globaux": {
-      "OppChoVec": 5.0,
-      "Opportunités": 6.85,
+      "OppChoVec": 4.55,
+      "Opportunités": 6.74,
       "Choix": 6.58,
       "Vécu": 6.02
     },
@@ -865,8 +865,8 @@
   },
   "Corrano": {
     "scores_globaux": {
-      "OppChoVec": 4.2,
-      "Opportunités": 4.7,
+      "OppChoVec": 3.82,
+      "Opportunités": 4.62,
       "Choix": 9.01,
       "Vécu": 3.35
     },
@@ -889,8 +889,8 @@
   },
   "Coti-Chiavari": {
     "scores_globaux": {
-      "OppChoVec": 6.59,
-      "Opportunités": 6.86,
+      "OppChoVec": 6.01,
+      "Opportunités": 6.76,
       "Choix": 8.47,
       "Vécu": 6.03
     },
@@ -913,8 +913,8 @@
   },
   "Cozzano": {
     "scores_globaux": {
-      "OppChoVec": 5.68,
-      "Opportunités": 7.55,
+      "OppChoVec": 5.17,
+      "Opportunités": 7.42,
       "Choix": 8.17,
       "Vécu": 3.45
     },
@@ -937,8 +937,8 @@
   },
   "Cristinacce": {
     "scores_globaux": {
-      "OppChoVec": 6.0,
-      "Opportunités": 5.1,
+      "OppChoVec": 5.46,
+      "Opportunités": 5.01,
       "Choix": 10.0,
       "Vécu": 4.86
     },
@@ -961,8 +961,8 @@
   },
   "Cuttoli-Corticchiato": {
     "scores_globaux": {
-      "OppChoVec": 6.68,
-      "Opportunités": 6.61,
+      "OppChoVec": 6.09,
+      "Opportunités": 6.51,
       "Choix": 8.95,
       "Vécu": 5.79
     },
@@ -985,8 +985,8 @@
   },
   "Eccica-Suarella": {
     "scores_globaux": {
-      "OppChoVec": 8.66,
-      "Opportunités": 6.98,
+      "OppChoVec": 7.9,
+      "Opportunités": 6.87,
       "Choix": 8.15,
       "Vécu": 9.83
     },
@@ -1009,8 +1009,8 @@
   },
   "Évisa": {
     "scores_globaux": {
-      "OppChoVec": 3.99,
-      "Opportunités": 5.59,
+      "OppChoVec": 3.64,
+      "Opportunités": 5.49,
       "Choix": 8.09,
       "Vécu": 3.17
     },
@@ -1033,15 +1033,15 @@
   },
   "Figari": {
     "scores_globaux": {
-      "OppChoVec": 5.35,
-      "Opportunités": 8.48,
+      "OppChoVec": 5.99,
+      "Opportunités": 9.61,
       "Choix": 6.52,
       "Vécu": 3.91
     },
     "opportunites": {
       "Opp1_Education": 3.53,
       "Opp2_Inegalites": 0.8896,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 93.86
     },
     "choix": {
@@ -1057,8 +1057,8 @@
   },
   "Foce": {
     "scores_globaux": {
-      "OppChoVec": 6.59,
-      "Opportunités": 6.96,
+      "OppChoVec": 6.01,
+      "Opportunités": 6.86,
       "Choix": 8.69,
       "Vécu": 5.47
     },
@@ -1081,8 +1081,8 @@
   },
   "Forciolo": {
     "scores_globaux": {
-      "OppChoVec": 6.03,
-      "Opportunités": 4.93,
+      "OppChoVec": 5.5,
+      "Opportunités": 4.86,
       "Choix": 9.73,
       "Vécu": 5.67
     },
@@ -1105,8 +1105,8 @@
   },
   "Fozzano": {
     "scores_globaux": {
-      "OppChoVec": 4.26,
-      "Opportunités": 6.06,
+      "OppChoVec": 3.89,
+      "Opportunités": 5.97,
       "Choix": 8.02,
       "Vécu": 3.16
     },
@@ -1129,8 +1129,8 @@
   },
   "Frasseto": {
     "scores_globaux": {
-      "OppChoVec": 7.03,
-      "Opportunités": 7.5,
+      "OppChoVec": 6.4,
+      "Opportunités": 7.38,
       "Choix": 9.59,
       "Vécu": 3.67
     },
@@ -1153,8 +1153,8 @@
   },
   "Giuncheto": {
     "scores_globaux": {
-      "OppChoVec": 5.82,
-      "Opportunités": 6.75,
+      "OppChoVec": 5.31,
+      "Opportunités": 6.64,
       "Choix": 8.71,
       "Vécu": 4.23
     },
@@ -1177,8 +1177,8 @@
   },
   "Granace": {
     "scores_globaux": {
-      "OppChoVec": 6.06,
-      "Opportunités": 6.12,
+      "OppChoVec": 5.52,
+      "Opportunités": 6.03,
       "Choix": 8.6,
       "Vécu": 5.96
     },
@@ -1201,8 +1201,8 @@
   },
   "Grossa": {
     "scores_globaux": {
-      "OppChoVec": 4.55,
-      "Opportunités": 6.15,
+      "OppChoVec": 4.15,
+      "Opportunités": 6.06,
       "Choix": 8.98,
       "Vécu": 1.69
     },
@@ -1225,8 +1225,8 @@
   },
   "Grosseto-Prugna": {
     "scores_globaux": {
-      "OppChoVec": 9.15,
-      "Opportunités": 8.93,
+      "OppChoVec": 8.33,
+      "Opportunités": 8.79,
       "Choix": 8.91,
       "Vécu": 6.28
     },
@@ -1249,8 +1249,8 @@
   },
   "Guagno": {
     "scores_globaux": {
-      "OppChoVec": 3.99,
-      "Opportunités": 3.38,
+      "OppChoVec": 3.64,
+      "Opportunités": 3.33,
       "Choix": 8.98,
       "Vécu": 4.78
     },
@@ -1273,8 +1273,8 @@
   },
   "Guargualé": {
     "scores_globaux": {
-      "OppChoVec": 3.8,
-      "Opportunités": 4.1,
+      "OppChoVec": 3.47,
+      "Opportunités": 4.04,
       "Choix": 9.13,
       "Vécu": 3.02
     },
@@ -1297,8 +1297,8 @@
   },
   "Guitera-les-Bains": {
     "scores_globaux": {
-      "OppChoVec": 5.09,
-      "Opportunités": 4.93,
+      "OppChoVec": 4.63,
+      "Opportunités": 4.85,
       "Choix": 9.47,
       "Vécu": 4.17
     },
@@ -1321,15 +1321,15 @@
   },
   "Lecci": {
     "scores_globaux": {
-      "OppChoVec": 5.34,
-      "Opportunités": 7.61,
+      "OppChoVec": 5.94,
+      "Opportunités": 8.77,
       "Choix": 6.46,
       "Vécu": 5.64
     },
     "opportunites": {
       "Opp1_Education": 3.97,
       "Opp2_Inegalites": 0.9067,
-      "Opp3_Mobilite": 0.32,
+      "Opp3_Mobilite": 0.66,
       "Opp4_Connectivite": 89.59
     },
     "choix": {
@@ -1345,8 +1345,8 @@
   },
   "Letia": {
     "scores_globaux": {
-      "OppChoVec": 5.07,
-      "Opportunités": 4.96,
+      "OppChoVec": 4.63,
+      "Opportunités": 4.88,
       "Choix": 9.29,
       "Vécu": 4.46
     },
@@ -1369,8 +1369,8 @@
   },
   "Levie": {
     "scores_globaux": {
-      "OppChoVec": 5.52,
-      "Opportunités": 7.85,
+      "OppChoVec": 5.03,
+      "Opportunités": 7.72,
       "Choix": 7.99,
       "Vécu": 2.81
     },
@@ -1393,8 +1393,8 @@
   },
   "Lopigna": {
     "scores_globaux": {
-      "OppChoVec": 5.55,
-      "Opportunités": 4.47,
+      "OppChoVec": 5.06,
+      "Opportunités": 4.4,
       "Choix": 10.0,
       "Vécu": 4.84
     },
@@ -1417,8 +1417,8 @@
   },
   "Loreto-di-Tallano": {
     "scores_globaux": {
-      "OppChoVec": 2.89,
-      "Opportunités": 3.32,
+      "OppChoVec": 2.63,
+      "Opportunités": 3.27,
       "Choix": 7.79,
       "Vécu": 4.38
     },
@@ -1441,8 +1441,8 @@
   },
   "Marignana": {
     "scores_globaux": {
-      "OppChoVec": 4.3,
-      "Opportunités": 5.07,
+      "OppChoVec": 3.91,
+      "Opportunités": 4.98,
       "Choix": 9.02,
       "Vécu": 2.95
     },
@@ -1465,8 +1465,8 @@
   },
   "Mela": {
     "scores_globaux": {
-      "OppChoVec": 3.75,
-      "Opportunités": 1.16,
+      "OppChoVec": 3.42,
+      "Opportunités": 1.14,
       "Choix": 9.37,
       "Vécu": 5.85
     },
@@ -1489,8 +1489,8 @@
   },
   "Moca-Croce": {
     "scores_globaux": {
-      "OppChoVec": 6.38,
-      "Opportunités": 6.65,
+      "OppChoVec": 5.82,
+      "Opportunités": 6.55,
       "Choix": 9.53,
       "Vécu": 4.02
     },
@@ -1513,15 +1513,15 @@
   },
   "Monacia-d'Aullène": {
     "scores_globaux": {
-      "OppChoVec": 6.46,
-      "Opportunités": 7.8,
+      "OppChoVec": 7.02,
+      "Opportunités": 8.95,
       "Choix": 8.91,
       "Vécu": 3.23
     },
     "opportunites": {
       "Opp1_Education": 3.65,
       "Opp2_Inegalites": 0.6641,
-      "Opp3_Mobilite": 0.63,
+      "Opp3_Mobilite": 0.96,
       "Opp4_Connectivite": 98.94
     },
     "choix": {
@@ -1537,8 +1537,8 @@
   },
   "Murzo": {
     "scores_globaux": {
-      "OppChoVec": 5.19,
-      "Opportunités": 5.54,
+      "OppChoVec": 4.73,
+      "Opportunités": 5.45,
       "Choix": 8.98,
       "Vécu": 4.4
     },
@@ -1561,8 +1561,8 @@
   },
   "Ocana": {
     "scores_globaux": {
-      "OppChoVec": 5.84,
-      "Opportunités": 6.85,
+      "OppChoVec": 5.32,
+      "Opportunités": 6.75,
       "Choix": 8.36,
       "Vécu": 4.75
     },
@@ -1585,8 +1585,8 @@
   },
   "Olivese": {
     "scores_globaux": {
-      "OppChoVec": 4.09,
-      "Opportunités": 4.0,
+      "OppChoVec": 3.74,
+      "Opportunités": 3.94,
       "Choix": 9.07,
       "Vécu": 4.03
     },
@@ -1609,8 +1609,8 @@
   },
   "Olmeto": {
     "scores_globaux": {
-      "OppChoVec": 6.82,
-      "Opportunités": 7.97,
+      "OppChoVec": 6.21,
+      "Opportunités": 7.84,
       "Choix": 8.29,
       "Vécu": 4.86
     },
@@ -1633,8 +1633,8 @@
   },
   "Olmiccia": {
     "scores_globaux": {
-      "OppChoVec": 4.5,
-      "Opportunités": 5.45,
+      "OppChoVec": 4.1,
+      "Opportunités": 5.35,
       "Choix": 8.42,
       "Vécu": 4.03
     },
@@ -1657,8 +1657,8 @@
   },
   "Orto": {
     "scores_globaux": {
-      "OppChoVec": 4.57,
-      "Opportunités": 2.52,
+      "OppChoVec": 4.17,
+      "Opportunités": 2.48,
       "Choix": 9.41,
       "Vécu": 6.28
     },
@@ -1681,8 +1681,8 @@
   },
   "Osani": {
     "scores_globaux": {
-      "OppChoVec": 4.76,
-      "Opportunités": 5.97,
+      "OppChoVec": 4.33,
+      "Opportunités": 5.87,
       "Choix": 8.15,
       "Vécu": 4.26
     },
@@ -1705,8 +1705,8 @@
   },
   "Ota": {
     "scores_globaux": {
-      "OppChoVec": 2.71,
-      "Opportunités": 5.22,
+      "OppChoVec": 2.46,
+      "Opportunités": 5.13,
       "Choix": 8.06,
       "Vécu": 0.0
     },
@@ -1729,8 +1729,8 @@
   },
   "Palneca": {
     "scores_globaux": {
-      "OppChoVec": 5.78,
-      "Opportunités": 6.76,
+      "OppChoVec": 5.27,
+      "Opportunités": 6.65,
       "Choix": 9.81,
       "Vécu": 1.75
     },
@@ -1753,8 +1753,8 @@
   },
   "Partinello": {
     "scores_globaux": {
-      "OppChoVec": 3.16,
-      "Opportunités": 4.25,
+      "OppChoVec": 2.88,
+      "Opportunités": 4.17,
       "Choix": 7.55,
       "Vécu": 4.24
     },
@@ -1777,8 +1777,8 @@
   },
   "Pastricciola": {
     "scores_globaux": {
-      "OppChoVec": 3.05,
-      "Opportunités": 2.21,
+      "OppChoVec": 2.79,
+      "Opportunités": 2.18,
       "Choix": 9.23,
       "Vécu": 3.38
     },
@@ -1801,8 +1801,8 @@
   },
   "Peri": {
     "scores_globaux": {
-      "OppChoVec": 6.29,
-      "Opportunités": 6.88,
+      "OppChoVec": 5.73,
+      "Opportunités": 6.77,
       "Choix": 8.2,
       "Vécu": 5.89
     },
@@ -1825,8 +1825,8 @@
   },
   "Petreto-Bicchisano": {
     "scores_globaux": {
-      "OppChoVec": 7.51,
-      "Opportunités": 7.98,
+      "OppChoVec": 6.84,
+      "Opportunités": 7.84,
       "Choix": 9.04,
       "Vécu": 4.83
     },
@@ -1849,8 +1849,8 @@
   },
   "Piana": {
     "scores_globaux": {
-      "OppChoVec": 4.25,
-      "Opportunités": 7.23,
+      "OppChoVec": 3.87,
+      "Opportunités": 7.11,
       "Choix": 6.84,
       "Vécu": 3.2
     },
@@ -1873,15 +1873,15 @@
   },
   "Pianottoli-Caldarello": {
     "scores_globaux": {
-      "OppChoVec": 6.83,
-      "Opportunités": 8.19,
+      "OppChoVec": 7.4,
+      "Opportunités": 9.33,
       "Choix": 8.38,
       "Vécu": 4.31
     },
     "opportunites": {
       "Opp1_Education": 3.69,
       "Opp2_Inegalites": 0.8096,
-      "Opp3_Mobilite": 0.64,
+      "Opp3_Mobilite": 0.97,
       "Opp4_Connectivite": 91.74
     },
     "choix": {
@@ -1897,8 +1897,8 @@
   },
   "Pietrosella": {
     "scores_globaux": {
-      "OppChoVec": 6.69,
-      "Opportunités": 7.03,
+      "OppChoVec": 6.1,
+      "Opportunités": 6.92,
       "Choix": 8.62,
       "Vécu": 5.69
     },
@@ -1921,8 +1921,8 @@
   },
   "Pila-Canale": {
     "scores_globaux": {
-      "OppChoVec": 3.69,
-      "Opportunités": 5.8,
+      "OppChoVec": 3.36,
+      "Opportunités": 5.7,
       "Choix": 7.16,
       "Vécu": 3.84
     },
@@ -1945,8 +1945,8 @@
   },
   "Poggiolo": {
     "scores_globaux": {
-      "OppChoVec": 3.71,
-      "Opportunités": 3.14,
+      "OppChoVec": 3.39,
+      "Opportunités": 3.09,
       "Choix": 8.89,
       "Vécu": 4.62
     },
@@ -1969,8 +1969,8 @@
   },
   "Porto-Vecchio": {
     "scores_globaux": {
-      "OppChoVec": 4.46,
-      "Opportunités": 9.84,
+      "OppChoVec": 4.05,
+      "Opportunités": 9.66,
       "Choix": 2.4,
       "Vécu": 5.44
     },
@@ -1993,8 +1993,8 @@
   },
   "Propriano": {
     "scores_globaux": {
-      "OppChoVec": 3.53,
-      "Opportunités": 8.02,
+      "OppChoVec": 3.21,
+      "Opportunités": 7.88,
       "Choix": 5.59,
       "Vécu": 1.98
     },
@@ -2017,8 +2017,8 @@
   },
   "Quasquara": {
     "scores_globaux": {
-      "OppChoVec": 3.04,
-      "Opportunités": 3.0,
+      "OppChoVec": 2.77,
+      "Opportunités": 2.95,
       "Choix": 8.93,
       "Vécu": 2.98
     },
@@ -2041,8 +2041,8 @@
   },
   "Quenza": {
     "scores_globaux": {
-      "OppChoVec": 3.85,
-      "Opportunités": 5.54,
+      "OppChoVec": 3.51,
+      "Opportunités": 5.44,
       "Choix": 7.57,
       "Vécu": 3.92
     },
@@ -2065,8 +2065,8 @@
   },
   "Renno": {
     "scores_globaux": {
-      "OppChoVec": 5.4,
-      "Opportunités": 4.96,
+      "OppChoVec": 4.92,
+      "Opportunités": 4.87,
       "Choix": 10.0,
       "Vécu": 3.78
     },
@@ -2089,8 +2089,8 @@
   },
   "Rezza": {
     "scores_globaux": {
-      "OppChoVec": 3.55,
-      "Opportunités": 2.74,
+      "OppChoVec": 3.24,
+      "Opportunités": 2.7,
       "Choix": 9.45,
       "Vécu": 3.61
     },
@@ -2113,8 +2113,8 @@
   },
   "Rosazia": {
     "scores_globaux": {
-      "OppChoVec": 3.85,
-      "Opportunités": 3.47,
+      "OppChoVec": 3.51,
+      "Opportunités": 3.42,
       "Choix": 9.5,
       "Vécu": 3.31
     },
@@ -2137,8 +2137,8 @@
   },
   "Salice": {
     "scores_globaux": {
-      "OppChoVec": 5.77,
-      "Opportunités": 4.59,
+      "OppChoVec": 5.26,
+      "Opportunités": 4.52,
       "Choix": 10.0,
       "Vécu": 5.12
     },
@@ -2161,8 +2161,8 @@
   },
   "Sampolo": {
     "scores_globaux": {
-      "OppChoVec": 6.15,
-      "Opportunités": 5.53,
+      "OppChoVec": 5.61,
+      "Opportunités": 5.44,
       "Choix": 9.72,
       "Vécu": 5.05
     },
@@ -2185,8 +2185,8 @@
   },
   "Sari-Solenzara": {
     "scores_globaux": {
-      "OppChoVec": 5.84,
-      "Opportunités": 8.34,
+      "OppChoVec": 5.31,
+      "Opportunités": 8.2,
       "Choix": 7.81,
       "Vécu": 2.9
     },
@@ -2209,8 +2209,8 @@
   },
   "Sari-d'Orcino": {
     "scores_globaux": {
-      "OppChoVec": 5.32,
-      "Opportunités": 7.07,
+      "OppChoVec": 4.86,
+      "Opportunités": 6.96,
       "Choix": 8.04,
       "Vécu": 3.82
     },
@@ -2233,15 +2233,15 @@
   },
   "Sarrola-Carcopino": {
     "scores_globaux": {
-      "OppChoVec": 7.85,
-      "Opportunités": 8.38,
+      "OppChoVec": 8.39,
+      "Opportunités": 9.51,
       "Choix": 7.93,
       "Vécu": 6.68
     },
     "opportunites": {
       "Opp1_Education": 3.38,
       "Opp2_Inegalites": 0.8607,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 98.48
     },
     "choix": {
@@ -2257,8 +2257,8 @@
   },
   "Sartène": {
     "scores_globaux": {
-      "OppChoVec": 4.58,
-      "Opportunités": 8.3,
+      "OppChoVec": 4.17,
+      "Opportunités": 8.16,
       "Choix": 6.86,
       "Vécu": 1.71
     },
@@ -2281,8 +2281,8 @@
   },
   "Serra-di-Ferro": {
     "scores_globaux": {
-      "OppChoVec": 5.46,
-      "Opportunités": 8.47,
+      "OppChoVec": 4.97,
+      "Opportunités": 8.33,
       "Choix": 6.56,
       "Vécu": 4.11
     },
@@ -2305,8 +2305,8 @@
   },
   "Serra-di-Scopamène": {
     "scores_globaux": {
-      "OppChoVec": 2.48,
-      "Opportunités": 6.54,
+      "OppChoVec": 2.26,
+      "Opportunités": 6.43,
       "Choix": 4.53,
       "Vécu": 3.87
     },
@@ -2329,8 +2329,8 @@
   },
   "Serriera": {
     "scores_globaux": {
-      "OppChoVec": 3.6,
-      "Opportunités": 4.81,
+      "OppChoVec": 3.28,
+      "Opportunités": 4.72,
       "Choix": 8.44,
       "Vécu": 2.78
     },
@@ -2353,8 +2353,8 @@
   },
   "Soccia": {
     "scores_globaux": {
-      "OppChoVec": 4.13,
-      "Opportunités": 2.87,
+      "OppChoVec": 3.77,
+      "Opportunités": 2.82,
       "Choix": 9.55,
       "Vécu": 4.66
     },
@@ -2377,8 +2377,8 @@
   },
   "Sollacaro": {
     "scores_globaux": {
-      "OppChoVec": 4.13,
-      "Opportunités": 5.73,
+      "OppChoVec": 3.77,
+      "Opportunités": 5.64,
       "Choix": 8.06,
       "Vécu": 3.34
     },
@@ -2401,8 +2401,8 @@
   },
   "Sorbollano": {
     "scores_globaux": {
-      "OppChoVec": 5.14,
-      "Opportunités": 4.26,
+      "OppChoVec": 4.68,
+      "Opportunités": 4.19,
       "Choix": 10.0,
       "Vécu": 4.23
     },
@@ -2425,15 +2425,15 @@
   },
   "Sotta": {
     "scores_globaux": {
-      "OppChoVec": 6.24,
-      "Opportunités": 8.34,
+      "OppChoVec": 6.84,
+      "Opportunités": 9.47,
       "Choix": 7.05,
       "Vécu": 5.19
     },
     "opportunites": {
       "Opp1_Education": 3.63,
       "Opp2_Inegalites": 0.8115,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.99,
       "Opp4_Connectivite": 95.12
     },
     "choix": {
@@ -2449,8 +2449,8 @@
   },
   "Sant'Andréa-d'Orcino": {
     "scores_globaux": {
-      "OppChoVec": 6.0,
-      "Opportunités": 6.23,
+      "OppChoVec": 5.48,
+      "Opportunités": 6.14,
       "Choix": 8.37,
       "Vécu": 6.09
     },
@@ -2473,8 +2473,8 @@
   },
   "San-Gavino-di-Carbini": {
     "scores_globaux": {
-      "OppChoVec": 4.96,
-      "Opportunités": 8.43,
+      "OppChoVec": 4.51,
+      "Opportunités": 8.29,
       "Choix": 5.17,
       "Vécu": 5.37
     },
@@ -2497,8 +2497,8 @@
   },
   "Sainte-Lucie-de-Tallano": {
     "scores_globaux": {
-      "OppChoVec": 4.71,
-      "Opportunités": 5.35,
+      "OppChoVec": 4.29,
+      "Opportunités": 5.26,
       "Choix": 9.44,
       "Vécu": 2.61
     },
@@ -2521,8 +2521,8 @@
   },
   "Santa-Maria-Figaniella": {
     "scores_globaux": {
-      "OppChoVec": 3.16,
-      "Opportunités": 5.08,
+      "OppChoVec": 2.88,
+      "Opportunités": 5.0,
       "Choix": 7.98,
       "Vécu": 2.01
     },
@@ -2545,8 +2545,8 @@
   },
   "Santa-Maria-Siché": {
     "scores_globaux": {
-      "OppChoVec": 7.42,
-      "Opportunités": 8.04,
+      "OppChoVec": 6.75,
+      "Opportunités": 7.9,
       "Choix": 8.96,
       "Vécu": 4.7
     },
@@ -2569,8 +2569,8 @@
   },
   "Tasso": {
     "scores_globaux": {
-      "OppChoVec": 4.09,
-      "Opportunités": 4.38,
+      "OppChoVec": 3.73,
+      "Opportunités": 4.31,
       "Choix": 9.7,
       "Vécu": 2.07
     },
@@ -2593,8 +2593,8 @@
   },
   "Tavaco": {
     "scores_globaux": {
-      "OppChoVec": 6.19,
-      "Opportunités": 7.07,
+      "OppChoVec": 5.64,
+      "Opportunités": 6.96,
       "Choix": 8.34,
       "Vécu": 5.14
     },
@@ -2617,8 +2617,8 @@
   },
   "Tavera": {
     "scores_globaux": {
-      "OppChoVec": 4.58,
-      "Opportunités": 5.5,
+      "OppChoVec": 4.17,
+      "Opportunités": 5.4,
       "Choix": 8.12,
       "Vécu": 4.69
     },
@@ -2641,8 +2641,8 @@
   },
   "Tolla": {
     "scores_globaux": {
-      "OppChoVec": 6.36,
-      "Opportunités": 6.76,
+      "OppChoVec": 5.8,
+      "Opportunités": 6.66,
       "Choix": 9.2,
       "Vécu": 4.42
     },
@@ -2665,8 +2665,8 @@
   },
   "Ucciani": {
     "scores_globaux": {
-      "OppChoVec": 7.52,
-      "Opportunités": 7.78,
+      "OppChoVec": 6.85,
+      "Opportunités": 7.65,
       "Choix": 9.37,
       "Vécu": 4.61
     },
@@ -2689,8 +2689,8 @@
   },
   "Urbalacone": {
     "scores_globaux": {
-      "OppChoVec": 5.93,
-      "Opportunités": 6.35,
+      "OppChoVec": 5.4,
+      "Opportunités": 6.24,
       "Choix": 10.0,
       "Vécu": 2.54
     },
@@ -2713,8 +2713,8 @@
   },
   "Valle-di-Mezzana": {
     "scores_globaux": {
-      "OppChoVec": 5.74,
-      "Opportunités": 6.68,
+      "OppChoVec": 5.23,
+      "Opportunités": 6.58,
       "Choix": 7.72,
       "Vécu": 5.96
     },
@@ -2737,8 +2737,8 @@
   },
   "Vero": {
     "scores_globaux": {
-      "OppChoVec": 4.68,
-      "Opportunités": 4.16,
+      "OppChoVec": 4.27,
+      "Opportunités": 4.09,
       "Choix": 8.65,
       "Vécu": 5.91
     },
@@ -2761,8 +2761,8 @@
   },
   "Vico": {
     "scores_globaux": {
-      "OppChoVec": 6.42,
-      "Opportunités": 7.88,
+      "OppChoVec": 5.85,
+      "Opportunités": 7.75,
       "Choix": 8.26,
       "Vécu": 4.29
     },
@@ -2785,8 +2785,8 @@
   },
   "Viggianello": {
     "scores_globaux": {
-      "OppChoVec": 6.59,
-      "Opportunités": 7.3,
+      "OppChoVec": 6.01,
+      "Opportunités": 7.19,
       "Choix": 8.17,
       "Vécu": 5.82
     },
@@ -2809,8 +2809,8 @@
   },
   "Villanova": {
     "scores_globaux": {
-      "OppChoVec": 7.74,
-      "Opportunités": 7.11,
+      "OppChoVec": 7.06,
+      "Opportunités": 7.0,
       "Choix": 8.85,
       "Vécu": 7.08
     },
@@ -2833,8 +2833,8 @@
   },
   "Zérubia": {
     "scores_globaux": {
-      "OppChoVec": 4.2,
-      "Opportunités": 4.53,
+      "OppChoVec": 3.83,
+      "Opportunités": 4.46,
       "Choix": 9.45,
       "Vécu": 2.69
     },
@@ -2857,8 +2857,8 @@
   },
   "Zévaco": {
     "scores_globaux": {
-      "OppChoVec": 3.41,
-      "Opportunités": 4.9,
+      "OppChoVec": 3.1,
+      "Opportunités": 4.81,
       "Choix": 7.58,
       "Vécu": 3.82
     },
@@ -2881,8 +2881,8 @@
   },
   "Zicavo": {
     "scores_globaux": {
-      "OppChoVec": 4.89,
-      "Opportunités": 5.25,
+      "OppChoVec": 4.45,
+      "Opportunités": 5.15,
       "Choix": 9.41,
       "Vécu": 3.31
     },
@@ -2905,8 +2905,8 @@
   },
   "Zigliara": {
     "scores_globaux": {
-      "OppChoVec": 4.87,
-      "Opportunités": 3.88,
+      "OppChoVec": 4.44,
+      "Opportunités": 3.82,
       "Choix": 9.62,
       "Vécu": 4.92
     },
@@ -2929,15 +2929,15 @@
   },
   "Zonza": {
     "scores_globaux": {
-      "OppChoVec": 5.64,
-      "Opportunités": 8.09,
+      "OppChoVec": 6.25,
+      "Opportunités": 9.23,
       "Choix": 6.64,
       "Vécu": 5.1
     },
     "opportunites": {
       "Opp1_Education": 3.63,
       "Opp2_Inegalites": 0.8387,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 87.05
     },
     "choix": {
@@ -2953,8 +2953,8 @@
   },
   "Zoza": {
     "scores_globaux": {
-      "OppChoVec": 3.83,
-      "Opportunités": 2.55,
+      "OppChoVec": 3.5,
+      "Opportunités": 2.51,
       "Choix": 10.0,
       "Vécu": 3.42
     },
@@ -2977,8 +2977,8 @@
   },
   "Aghione": {
     "scores_globaux": {
-      "OppChoVec": 0.37,
-      "Opportunités": 4.91,
+      "OppChoVec": 0.34,
+      "Opportunités": 4.84,
       "Choix": 3.11,
       "Vécu": 2.3
     },
@@ -3001,8 +3001,8 @@
   },
   "Aiti": {
     "scores_globaux": {
-      "OppChoVec": 4.68,
-      "Opportunités": 4.64,
+      "OppChoVec": 4.26,
+      "Opportunités": 4.55,
       "Choix": 7.42,
       "Vécu": 7.3
     },
@@ -3025,8 +3025,8 @@
   },
   "Alando": {
     "scores_globaux": {
-      "OppChoVec": 5.93,
-      "Opportunités": 8.16,
+      "OppChoVec": 5.41,
+      "Opportunités": 8.04,
       "Choix": 8.67,
       "Vécu": 1.67
     },
@@ -3049,8 +3049,8 @@
   },
   "Albertacce": {
     "scores_globaux": {
-      "OppChoVec": 6.11,
-      "Opportunités": 7.55,
+      "OppChoVec": 5.56,
+      "Opportunités": 7.42,
       "Choix": 8.77,
       "Vécu": 3.24
     },
@@ -3073,8 +3073,8 @@
   },
   "Aléria": {
     "scores_globaux": {
-      "OppChoVec": 3.92,
-      "Opportunités": 7.86,
+      "OppChoVec": 3.57,
+      "Opportunités": 7.73,
       "Choix": 5.66,
       "Vécu": 3.26
     },
@@ -3097,8 +3097,8 @@
   },
   "Algajola": {
     "scores_globaux": {
-      "OppChoVec": 5.94,
-      "Opportunités": 8.41,
+      "OppChoVec": 5.4,
+      "Opportunités": 8.27,
       "Choix": 7.19,
       "Vécu": 4.16
     },
@@ -3121,8 +3121,8 @@
   },
   "Altiani": {
     "scores_globaux": {
-      "OppChoVec": 6.84,
-      "Opportunités": 6.65,
+      "OppChoVec": 6.23,
+      "Opportunités": 6.53,
       "Choix": 9.53,
       "Vécu": 4.97
     },
@@ -3145,8 +3145,8 @@
   },
   "Alzi": {
     "scores_globaux": {
-      "OppChoVec": 6.39,
-      "Opportunités": 6.18,
+      "OppChoVec": 5.83,
+      "Opportunités": 6.08,
       "Choix": 10.0,
       "Vécu": 3.92
     },
@@ -3169,8 +3169,8 @@
   },
   "Ampriani": {
     "scores_globaux": {
-      "OppChoVec": 5.88,
-      "Opportunités": 6.56,
+      "OppChoVec": 5.36,
+      "Opportunités": 6.46,
       "Choix": 8.94,
       "Vécu": 4.24
     },
@@ -3193,8 +3193,8 @@
   },
   "Antisanti": {
     "scores_globaux": {
-      "OppChoVec": 1.64,
-      "Opportunités": 5.53,
+      "OppChoVec": 1.49,
+      "Opportunités": 5.45,
       "Choix": 4.36,
       "Vécu": 3.51
     },
@@ -3217,8 +3217,8 @@
   },
   "Aregno": {
     "scores_globaux": {
-      "OppChoVec": 5.42,
-      "Opportunités": 6.15,
+      "OppChoVec": 4.94,
+      "Opportunités": 6.04,
       "Choix": 9.0,
       "Vécu": 3.84
     },
@@ -3241,8 +3241,8 @@
   },
   "Asco": {
     "scores_globaux": {
-      "OppChoVec": 7.73,
-      "Opportunités": 7.47,
+      "OppChoVec": 7.04,
+      "Opportunités": 7.34,
       "Choix": 9.59,
       "Vécu": 5.16
     },
@@ -3265,8 +3265,8 @@
   },
   "Avapessa": {
     "scores_globaux": {
-      "OppChoVec": 3.26,
-      "Opportunités": 4.05,
+      "OppChoVec": 2.97,
+      "Opportunités": 3.97,
       "Choix": 8.04,
       "Vécu": 3.89
     },
@@ -3289,8 +3289,8 @@
   },
   "Barbaggio": {
     "scores_globaux": {
-      "OppChoVec": 7.97,
-      "Opportunités": 8.46,
+      "OppChoVec": 7.26,
+      "Opportunités": 8.32,
       "Choix": 8.46,
       "Vécu": 5.87
     },
@@ -3313,8 +3313,8 @@
   },
   "Barrettali": {
     "scores_globaux": {
-      "OppChoVec": 5.49,
-      "Opportunités": 5.24,
+      "OppChoVec": 5.0,
+      "Opportunités": 5.15,
       "Choix": 9.16,
       "Vécu": 5.17
     },
@@ -3337,8 +3337,8 @@
   },
   "Bastia": {
     "scores_globaux": {
-      "OppChoVec": 2.68,
-      "Opportunités": 9.55,
+      "OppChoVec": 2.43,
+      "Opportunités": 9.38,
       "Choix": 0.0,
       "Vécu": 4.57
     },
@@ -3361,15 +3361,15 @@
   },
   "Belgodère": {
     "scores_globaux": {
-      "OppChoVec": 6.08,
-      "Opportunités": 8.62,
+      "OppChoVec": 6.7,
+      "Opportunités": 9.75,
       "Choix": 7.14,
       "Vécu": 4.14
     },
     "opportunites": {
       "Opp1_Education": 3.94,
       "Opp2_Inegalites": 0.8786,
-      "Opp3_Mobilite": 0.64,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 87.74
     },
     "choix": {
@@ -3385,8 +3385,8 @@
   },
   "Bigorno": {
     "scores_globaux": {
-      "OppChoVec": 3.81,
-      "Opportunités": 2.93,
+      "OppChoVec": 3.48,
+      "Opportunités": 2.88,
       "Choix": 9.75,
       "Vécu": 3.42
     },
@@ -3409,15 +3409,15 @@
   },
   "Biguglia": {
     "scores_globaux": {
-      "OppChoVec": 8.93,
-      "Opportunités": 8.76,
+      "OppChoVec": 9.45,
+      "Opportunités": 9.88,
       "Choix": 7.76,
       "Vécu": 8.1
     },
     "opportunites": {
       "Opp1_Education": 3.62,
       "Opp2_Inegalites": 0.8908,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 97.53
     },
     "choix": {
@@ -3433,8 +3433,8 @@
   },
   "Bisinchi": {
     "scores_globaux": {
-      "OppChoVec": 3.92,
-      "Opportunités": 3.0,
+      "OppChoVec": 3.58,
+      "Opportunités": 2.95,
       "Choix": 9.11,
       "Vécu": 4.85
     },
@@ -3457,8 +3457,8 @@
   },
   "Borgo": {
     "scores_globaux": {
-      "OppChoVec": 7.29,
-      "Opportunités": 8.47,
+      "OppChoVec": 6.64,
+      "Opportunités": 8.33,
       "Choix": 7.13,
       "Vécu": 6.8
     },
@@ -3481,15 +3481,15 @@
   },
   "Brando": {
     "scores_globaux": {
-      "OppChoVec": 9.0,
-      "Opportunités": 8.59,
+      "OppChoVec": 9.51,
+      "Opportunités": 9.72,
       "Choix": 9.0,
       "Vécu": 6.5
     },
     "opportunites": {
       "Opp1_Education": 4.09,
       "Opp2_Inegalites": 0.7485,
-      "Opp3_Mobilite": 0.64,
+      "Opp3_Mobilite": 0.97,
       "Opp4_Connectivite": 95.84
     },
     "choix": {
@@ -3505,8 +3505,8 @@
   },
   "Bustanico": {
     "scores_globaux": {
-      "OppChoVec": 4.32,
-      "Opportunités": 4.74,
+      "OppChoVec": 3.94,
+      "Opportunités": 4.67,
       "Choix": 8.78,
       "Vécu": 4.04
     },
@@ -3529,8 +3529,8 @@
   },
   "Cagnano": {
     "scores_globaux": {
-      "OppChoVec": 6.88,
-      "Opportunités": 7.8,
+      "OppChoVec": 6.26,
+      "Opportunités": 7.67,
       "Choix": 8.9,
       "Vécu": 4.15
     },
@@ -3553,8 +3553,8 @@
   },
   "Calacuccia": {
     "scores_globaux": {
-      "OppChoVec": 5.59,
-      "Opportunités": 7.18,
+      "OppChoVec": 5.09,
+      "Opportunités": 7.07,
       "Choix": 8.8,
       "Vécu": 2.68
     },
@@ -3577,8 +3577,8 @@
   },
   "Calenzana": {
     "scores_globaux": {
-      "OppChoVec": 5.76,
-      "Opportunités": 8.24,
+      "OppChoVec": 5.24,
+      "Opportunités": 8.11,
       "Choix": 6.97,
       "Vécu": 4.5
     },
@@ -3601,8 +3601,8 @@
   },
   "Calvi": {
     "scores_globaux": {
-      "OppChoVec": 2.07,
-      "Opportunités": 7.95,
+      "OppChoVec": 1.88,
+      "Opportunités": 7.82,
       "Choix": 3.61,
       "Vécu": 1.23
     },
@@ -3625,8 +3625,8 @@
   },
   "Cambia": {
     "scores_globaux": {
-      "OppChoVec": 3.74,
-      "Opportunités": 3.86,
+      "OppChoVec": 3.42,
+      "Opportunités": 3.8,
       "Choix": 7.81,
       "Vécu": 5.71
     },
@@ -3649,8 +3649,8 @@
   },
   "Campana": {
     "scores_globaux": {
-      "OppChoVec": 3.63,
-      "Opportunités": 2.73,
+      "OppChoVec": 3.31,
+      "Opportunités": 2.69,
       "Choix": 8.94,
       "Vécu": 4.8
     },
@@ -3673,8 +3673,8 @@
   },
   "Campi": {
     "scores_globaux": {
-      "OppChoVec": 6.97,
-      "Opportunités": 5.85,
+      "OppChoVec": 6.35,
+      "Opportunités": 5.76,
       "Choix": 10.0,
       "Vécu": 5.64
     },
@@ -3697,8 +3697,8 @@
   },
   "Campile": {
     "scores_globaux": {
-      "OppChoVec": 4.99,
-      "Opportunités": 5.8,
+      "OppChoVec": 4.55,
+      "Opportunités": 5.71,
       "Choix": 8.46,
       "Vécu": 4.52
     },
@@ -3721,8 +3721,8 @@
   },
   "Campitello": {
     "scores_globaux": {
-      "OppChoVec": 4.02,
-      "Opportunités": 2.36,
+      "OppChoVec": 3.67,
+      "Opportunités": 2.33,
       "Choix": 9.77,
       "Vécu": 4.58
     },
@@ -3745,8 +3745,8 @@
   },
   "Canale-di-Verde": {
     "scores_globaux": {
-      "OppChoVec": 4.57,
-      "Opportunités": 5.9,
+      "OppChoVec": 4.17,
+      "Opportunités": 5.81,
       "Choix": 7.93,
       "Vécu": 4.35
     },
@@ -3769,8 +3769,8 @@
   },
   "Canari": {
     "scores_globaux": {
-      "OppChoVec": 4.11,
-      "Opportunités": 5.61,
+      "OppChoVec": 3.75,
+      "Opportunités": 5.52,
       "Choix": 8.72,
       "Vécu": 2.12
     },
@@ -3793,8 +3793,8 @@
   },
   "Canavaggia": {
     "scores_globaux": {
-      "OppChoVec": 4.68,
-      "Opportunités": 3.94,
+      "OppChoVec": 4.27,
+      "Opportunités": 3.88,
       "Choix": 9.12,
       "Vécu": 5.35
     },
@@ -3817,8 +3817,8 @@
   },
   "Carcheto-Brustico": {
     "scores_globaux": {
-      "OppChoVec": 5.15,
-      "Opportunités": 5.7,
+      "OppChoVec": 4.7,
+      "Opportunités": 5.61,
       "Choix": 8.99,
       "Vécu": 4.02
     },
@@ -3841,8 +3841,8 @@
   },
   "Carpineto": {
     "scores_globaux": {
-      "OppChoVec": 4.72,
-      "Opportunités": 3.0,
+      "OppChoVec": 4.31,
+      "Opportunités": 2.96,
       "Choix": 10.0,
       "Vécu": 4.99
     },
@@ -3865,8 +3865,8 @@
   },
   "Carticasi": {
     "scores_globaux": {
-      "OppChoVec": 3.7,
-      "Opportunités": 3.13,
+      "OppChoVec": 3.37,
+      "Opportunités": 3.08,
       "Choix": 10.0,
       "Vécu": 2.27
     },
@@ -3889,8 +3889,8 @@
   },
   "Casabianca": {
     "scores_globaux": {
-      "OppChoVec": 3.56,
-      "Opportunités": 4.48,
+      "OppChoVec": 3.25,
+      "Opportunités": 4.41,
       "Choix": 8.94,
       "Vécu": 2.15
     },
@@ -3913,8 +3913,8 @@
   },
   "Casalta": {
     "scores_globaux": {
-      "OppChoVec": 5.5,
-      "Opportunités": 5.15,
+      "OppChoVec": 5.02,
+      "Opportunités": 5.08,
       "Choix": 9.52,
       "Vécu": 4.65
     },
@@ -3937,8 +3937,8 @@
   },
   "Casamaccioli": {
     "scores_globaux": {
-      "OppChoVec": 5.06,
-      "Opportunités": 4.85,
+      "OppChoVec": 4.61,
+      "Opportunités": 4.78,
       "Choix": 9.54,
       "Vécu": 4.09
     },
@@ -3961,8 +3961,8 @@
   },
   "Casanova": {
     "scores_globaux": {
-      "OppChoVec": 6.77,
-      "Opportunités": 7.06,
+      "OppChoVec": 6.17,
+      "Opportunités": 6.96,
       "Choix": 8.59,
       "Vécu": 5.83
     },
@@ -3985,8 +3985,8 @@
   },
   "Casevecchie": {
     "scores_globaux": {
-      "OppChoVec": 3.79,
-      "Opportunités": 3.31,
+      "OppChoVec": 3.46,
+      "Opportunités": 3.26,
       "Choix": 8.5,
       "Vécu": 5.31
     },
@@ -4009,8 +4009,8 @@
   },
   "Castellare-di-Casinca": {
     "scores_globaux": {
-      "OppChoVec": 6.09,
-      "Opportunités": 6.75,
+      "OppChoVec": 5.56,
+      "Opportunités": 6.65,
       "Choix": 8.01,
       "Vécu": 6.04
     },
@@ -4033,8 +4033,8 @@
   },
   "Castellare-di-Mercurio": {
     "scores_globaux": {
-      "OppChoVec": 5.45,
-      "Opportunités": 6.26,
+      "OppChoVec": 4.97,
+      "Opportunités": 6.17,
       "Choix": 9.27,
       "Vécu": 3.15
     },
@@ -4057,8 +4057,8 @@
   },
   "Castello-di-Rostino": {
     "scores_globaux": {
-      "OppChoVec": 4.81,
-      "Opportunités": 6.72,
+      "OppChoVec": 4.38,
+      "Opportunités": 6.61,
       "Choix": 7.9,
       "Vécu": 3.52
     },
@@ -4081,8 +4081,8 @@
   },
   "Castifao": {
     "scores_globaux": {
-      "OppChoVec": 6.15,
-      "Opportunités": 7.79,
+      "OppChoVec": 5.6,
+      "Opportunités": 7.66,
       "Choix": 8.58,
       "Vécu": 3.23
     },
@@ -4105,8 +4105,8 @@
   },
   "Castiglione": {
     "scores_globaux": {
-      "OppChoVec": 5.84,
-      "Opportunités": 5.38,
+      "OppChoVec": 5.32,
+      "Opportunités": 5.3,
       "Choix": 10.0,
       "Vécu": 4.07
     },
@@ -4129,8 +4129,8 @@
   },
   "Castineta": {
     "scores_globaux": {
-      "OppChoVec": 2.48,
-      "Opportunités": 1.26,
+      "OppChoVec": 2.27,
+      "Opportunités": 1.24,
       "Choix": 9.34,
       "Vécu": 2.58
     },
@@ -4153,8 +4153,8 @@
   },
   "Castirla": {
     "scores_globaux": {
-      "OppChoVec": 5.96,
-      "Opportunités": 6.6,
+      "OppChoVec": 5.44,
+      "Opportunités": 6.5,
       "Choix": 9.1,
       "Vécu": 4.04
     },
@@ -4177,8 +4177,8 @@
   },
   "Cateri": {
     "scores_globaux": {
-      "OppChoVec": 4.99,
-      "Opportunités": 5.21,
+      "OppChoVec": 4.55,
+      "Opportunités": 5.12,
       "Choix": 9.05,
       "Vécu": 4.33
     },
@@ -4201,8 +4201,8 @@
   },
   "Centuri": {
     "scores_globaux": {
-      "OppChoVec": 4.07,
-      "Opportunités": 3.91,
+      "OppChoVec": 3.71,
+      "Opportunités": 3.85,
       "Choix": 8.92,
       "Vécu": 4.38
     },
@@ -4225,8 +4225,8 @@
   },
   "Cervione": {
     "scores_globaux": {
-      "OppChoVec": 6.3,
-      "Opportunités": 8.02,
+      "OppChoVec": 5.74,
+      "Opportunités": 7.88,
       "Choix": 8.41,
       "Vécu": 3.45
     },
@@ -4249,8 +4249,8 @@
   },
   "Chiatra": {
     "scores_globaux": {
-      "OppChoVec": 5.75,
-      "Opportunités": 5.86,
+      "OppChoVec": 5.24,
+      "Opportunités": 5.77,
       "Choix": 7.7,
       "Vécu": 7.25
     },
@@ -4273,15 +4273,15 @@
   },
   "Corbara": {
     "scores_globaux": {
-      "OppChoVec": 8.82,
-      "Opportunités": 8.87,
+      "OppChoVec": 9.35,
+      "Opportunités": 10.0,
       "Choix": 8.21,
       "Vécu": 7.01
     },
     "opportunites": {
       "Opp1_Education": 4.0,
       "Opp2_Inegalites": 0.8354,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.99,
       "Opp4_Connectivite": 94.88
     },
     "choix": {
@@ -4297,8 +4297,8 @@
   },
   "Corscia": {
     "scores_globaux": {
-      "OppChoVec": 5.88,
-      "Opportunités": 6.65,
+      "OppChoVec": 5.36,
+      "Opportunités": 6.54,
       "Choix": 9.25,
       "Vécu": 3.49
     },
@@ -4321,8 +4321,8 @@
   },
   "Corte": {
     "scores_globaux": {
-      "OppChoVec": 5.33,
-      "Opportunités": 8.42,
+      "OppChoVec": 4.85,
+      "Opportunités": 8.28,
       "Choix": 7.83,
       "Vécu": 1.37
     },
@@ -4345,15 +4345,15 @@
   },
   "Costa": {
     "scores_globaux": {
-      "OppChoVec": 7.86,
-      "Opportunités": 8.15,
+      "OppChoVec": 8.38,
+      "Opportunités": 9.29,
       "Choix": 8.99,
       "Vécu": 5.27
     },
     "opportunites": {
       "Opp1_Education": 3.7,
       "Opp2_Inegalites": 0.7565,
-      "Opp3_Mobilite": 0.66,
+      "Opp3_Mobilite": 0.99,
       "Opp4_Connectivite": 93.94
     },
     "choix": {
@@ -4369,8 +4369,8 @@
   },
   "Croce": {
     "scores_globaux": {
-      "OppChoVec": 3.99,
-      "Opportunités": 3.02,
+      "OppChoVec": 3.64,
+      "Opportunités": 2.98,
       "Choix": 9.66,
       "Vécu": 3.93
     },
@@ -4393,8 +4393,8 @@
   },
   "Crocicchia": {
     "scores_globaux": {
-      "OppChoVec": 4.19,
-      "Opportunités": 3.39,
+      "OppChoVec": 3.83,
+      "Opportunités": 3.34,
       "Choix": 9.08,
       "Vécu": 5.06
     },
@@ -4417,8 +4417,8 @@
   },
   "Erbajolo": {
     "scores_globaux": {
-      "OppChoVec": 6.16,
-      "Opportunités": 4.74,
+      "OppChoVec": 5.62,
+      "Opportunités": 4.67,
       "Choix": 10.0,
       "Vécu": 5.71
     },
@@ -4442,7 +4442,7 @@
   "Érone": {
     "scores_globaux": {
       "OppChoVec": 0.0,
-      "Opportunités": 2.28,
+      "Opportunités": 2.24,
       "Choix": 3.37,
       "Vécu": 4.34
     },
@@ -4465,8 +4465,8 @@
   },
   "Ersa": {
     "scores_globaux": {
-      "OppChoVec": 4.21,
-      "Opportunités": 3.51,
+      "OppChoVec": 3.84,
+      "Opportunités": 3.45,
       "Choix": 9.62,
       "Vécu": 3.91
     },
@@ -4489,8 +4489,8 @@
   },
   "Farinole": {
     "scores_globaux": {
-      "OppChoVec": 5.38,
-      "Opportunités": 6.2,
+      "OppChoVec": 4.91,
+      "Opportunités": 6.11,
       "Choix": 7.91,
       "Vécu": 5.68
     },
@@ -4513,8 +4513,8 @@
   },
   "Favalello": {
     "scores_globaux": {
-      "OppChoVec": 6.8,
-      "Opportunités": 6.74,
+      "OppChoVec": 6.2,
+      "Opportunités": 6.64,
       "Choix": 10.0,
       "Vécu": 3.79
     },
@@ -4537,8 +4537,8 @@
   },
   "Felce": {
     "scores_globaux": {
-      "OppChoVec": 6.15,
-      "Opportunités": 6.42,
+      "OppChoVec": 5.61,
+      "Opportunités": 6.32,
       "Choix": 9.09,
       "Vécu": 4.79
     },
@@ -4561,15 +4561,15 @@
   },
   "Feliceto": {
     "scores_globaux": {
-      "OppChoVec": 4.2,
-      "Opportunités": 6.51,
+      "OppChoVec": 4.77,
+      "Opportunités": 7.69,
       "Choix": 7.61,
       "Vécu": 2.97
     },
     "opportunites": {
       "Opp1_Education": 3.56,
       "Opp2_Inegalites": 0.8026,
-      "Opp3_Mobilite": 0.3,
+      "Opp3_Mobilite": 0.64,
       "Opp4_Connectivite": 87.62
     },
     "choix": {
@@ -4585,8 +4585,8 @@
   },
   "Ficaja": {
     "scores_globaux": {
-      "OppChoVec": 3.17,
-      "Opportunités": 3.32,
+      "OppChoVec": 2.9,
+      "Opportunités": 3.27,
       "Choix": 8.94,
       "Vécu": 2.87
     },
@@ -4609,8 +4609,8 @@
   },
   "Focicchia": {
     "scores_globaux": {
-      "OppChoVec": 3.88,
-      "Opportunités": 3.63,
+      "OppChoVec": 3.54,
+      "Opportunités": 3.58,
       "Choix": 10.0,
       "Vécu": 2.01
     },
@@ -4633,15 +4633,15 @@
   },
   "Furiani": {
     "scores_globaux": {
-      "OppChoVec": 8.81,
-      "Opportunités": 8.48,
+      "OppChoVec": 9.31,
+      "Opportunités": 9.62,
       "Choix": 8.0,
       "Vécu": 7.98
     },
     "opportunites": {
       "Opp1_Education": 3.62,
       "Opp2_Inegalites": 0.8738,
-      "Opp3_Mobilite": 0.64,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 93.5
     },
     "choix": {
@@ -4657,8 +4657,8 @@
   },
   "Galéria": {
     "scores_globaux": {
-      "OppChoVec": 6.46,
-      "Opportunités": 7.97,
+      "OppChoVec": 5.88,
+      "Opportunités": 7.84,
       "Choix": 9.04,
       "Vécu": 2.6
     },
@@ -4681,8 +4681,8 @@
   },
   "Gavignano": {
     "scores_globaux": {
-      "OppChoVec": 3.26,
-      "Opportunités": 3.85,
+      "OppChoVec": 2.97,
+      "Opportunités": 3.79,
       "Choix": 8.14,
       "Vécu": 3.96
     },
@@ -4705,8 +4705,8 @@
   },
   "Ghisonaccia": {
     "scores_globaux": {
-      "OppChoVec": 2.8,
-      "Opportunités": 7.7,
+      "OppChoVec": 2.55,
+      "Opportunités": 7.57,
       "Choix": 4.03,
       "Vécu": 3.36
     },
@@ -4729,8 +4729,8 @@
   },
   "Ghisoni": {
     "scores_globaux": {
-      "OppChoVec": 4.71,
-      "Opportunités": 5.36,
+      "OppChoVec": 4.3,
+      "Opportunités": 5.28,
       "Choix": 9.86,
       "Vécu": 1.62
     },
@@ -4753,8 +4753,8 @@
   },
   "Giocatojo": {
     "scores_globaux": {
-      "OppChoVec": 3.22,
-      "Opportunités": 3.93,
+      "OppChoVec": 2.94,
+      "Opportunités": 3.88,
       "Choix": 8.75,
       "Vécu": 2.49
     },
@@ -4777,8 +4777,8 @@
   },
   "Giuncaggio": {
     "scores_globaux": {
-      "OppChoVec": 2.87,
-      "Opportunités": 3.34,
+      "OppChoVec": 2.62,
+      "Opportunités": 3.29,
       "Choix": 8.16,
       "Vécu": 3.6
     },
@@ -4801,8 +4801,8 @@
   },
   "Isolaccio-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 4.16,
-      "Opportunités": 4.01,
+      "OppChoVec": 3.8,
+      "Opportunités": 3.95,
       "Choix": 9.57,
       "Vécu": 3.17
     },
@@ -4825,15 +4825,15 @@
   },
   "Lama": {
     "scores_globaux": {
-      "OppChoVec": 6.16,
-      "Opportunités": 7.87,
+      "OppChoVec": 6.73,
+      "Opportunités": 9.01,
       "Choix": 8.69,
       "Vécu": 2.85
     },
     "opportunites": {
       "Opp1_Education": 3.71,
       "Opp2_Inegalites": 0.7103,
-      "Opp3_Mobilite": 0.62,
+      "Opp3_Mobilite": 0.96,
       "Opp4_Connectivite": 94.42
     },
     "choix": {
@@ -4849,8 +4849,8 @@
   },
   "Lano": {
     "scores_globaux": {
-      "OppChoVec": 4.96,
-      "Opportunités": 3.0,
+      "OppChoVec": 4.53,
+      "Opportunités": 2.95,
       "Choix": 10.0,
       "Vécu": 5.51
     },
@@ -4873,8 +4873,8 @@
   },
   "Lavatoggio": {
     "scores_globaux": {
-      "OppChoVec": 2.93,
-      "Opportunités": 3.96,
+      "OppChoVec": 2.68,
+      "Opportunités": 3.9,
       "Choix": 8.01,
       "Vécu": 3.19
     },
@@ -4897,8 +4897,8 @@
   },
   "Lento": {
     "scores_globaux": {
-      "OppChoVec": 5.47,
-      "Opportunités": 5.38,
+      "OppChoVec": 4.99,
+      "Opportunités": 5.3,
       "Choix": 9.54,
       "Vécu": 4.19
     },
@@ -4921,8 +4921,8 @@
   },
   "Linguizzetta": {
     "scores_globaux": {
-      "OppChoVec": 2.57,
-      "Opportunités": 7.7,
+      "OppChoVec": 2.34,
+      "Opportunités": 7.57,
       "Choix": 3.96,
       "Vécu": 2.81
     },
@@ -4945,8 +4945,8 @@
   },
   "Loreto-di-Casinca": {
     "scores_globaux": {
-      "OppChoVec": 6.25,
-      "Opportunités": 6.13,
+      "OppChoVec": 5.7,
+      "Opportunités": 6.04,
       "Choix": 9.72,
       "Vécu": 4.25
     },
@@ -4969,8 +4969,8 @@
   },
   "Lozzi": {
     "scores_globaux": {
-      "OppChoVec": 6.79,
-      "Opportunités": 7.16,
+      "OppChoVec": 6.2,
+      "Opportunités": 7.06,
       "Choix": 9.57,
       "Vécu": 3.87
     },
@@ -4993,8 +4993,8 @@
   },
   "Lucciana": {
     "scores_globaux": {
-      "OppChoVec": 6.27,
-      "Opportunités": 8.39,
+      "OppChoVec": 5.71,
+      "Opportunités": 8.25,
       "Choix": 6.77,
       "Vécu": 5.61
     },
@@ -5017,8 +5017,8 @@
   },
   "Lugo-di-Nazza": {
     "scores_globaux": {
-      "OppChoVec": 4.0,
-      "Opportunités": 4.38,
+      "OppChoVec": 3.65,
+      "Opportunités": 4.32,
       "Choix": 8.43,
       "Vécu": 4.48
     },
@@ -5041,8 +5041,8 @@
   },
   "Lumio": {
     "scores_globaux": {
-      "OppChoVec": 6.41,
-      "Opportunités": 8.34,
+      "OppChoVec": 5.83,
+      "Opportunités": 8.2,
       "Choix": 7.23,
       "Vécu": 5.21
     },
@@ -5065,8 +5065,8 @@
   },
   "Luri": {
     "scores_globaux": {
-      "OppChoVec": 6.5,
-      "Opportunités": 8.25,
+      "OppChoVec": 5.92,
+      "Opportunités": 8.11,
       "Choix": 8.56,
       "Vécu": 3.1
     },
@@ -5089,8 +5089,8 @@
   },
   "Manso": {
     "scores_globaux": {
-      "OppChoVec": 7.86,
-      "Opportunités": 7.73,
+      "OppChoVec": 7.15,
+      "Opportunités": 7.6,
       "Choix": 9.79,
       "Vécu": 4.54
     },
@@ -5113,8 +5113,8 @@
   },
   "Matra": {
     "scores_globaux": {
-      "OppChoVec": 6.91,
-      "Opportunités": 6.41,
+      "OppChoVec": 6.3,
+      "Opportunités": 6.32,
       "Choix": 10.0,
       "Vécu": 4.6
     },
@@ -5137,8 +5137,8 @@
   },
   "Mausoléo": {
     "scores_globaux": {
-      "OppChoVec": 7.54,
-      "Opportunités": 7.21,
+      "OppChoVec": 6.87,
+      "Opportunités": 7.09,
       "Choix": 9.11,
       "Vécu": 6.12
     },
@@ -5161,8 +5161,8 @@
   },
   "Mazzola": {
     "scores_globaux": {
-      "OppChoVec": 4.92,
-      "Opportunités": 6.48,
+      "OppChoVec": 4.49,
+      "Opportunités": 6.39,
       "Choix": 7.89,
       "Vécu": 4.25
     },
@@ -5185,8 +5185,8 @@
   },
   "Meria": {
     "scores_globaux": {
-      "OppChoVec": 6.69,
-      "Opportunités": 7.28,
+      "OppChoVec": 6.09,
+      "Opportunités": 7.16,
       "Choix": 9.43,
       "Vécu": 3.69
     },
@@ -5209,8 +5209,8 @@
   },
   "Moïta": {
     "scores_globaux": {
-      "OppChoVec": 4.85,
-      "Opportunités": 5.53,
+      "OppChoVec": 4.42,
+      "Opportunités": 5.44,
       "Choix": 10.0,
       "Vécu": 1.33
     },
@@ -5233,8 +5233,8 @@
   },
   "Moltifao": {
     "scores_globaux": {
-      "OppChoVec": 6.69,
-      "Opportunités": 7.16,
+      "OppChoVec": 6.1,
+      "Opportunités": 7.05,
       "Choix": 9.17,
       "Vécu": 4.46
     },
@@ -5257,8 +5257,8 @@
   },
   "Monacia-d'Orezza": {
     "scores_globaux": {
-      "OppChoVec": 2.9,
-      "Opportunités": 4.24,
+      "OppChoVec": 2.64,
+      "Opportunités": 4.17,
       "Choix": 7.79,
       "Vécu": 3.09
     },
@@ -5281,8 +5281,8 @@
   },
   "Moncale": {
     "scores_globaux": {
-      "OppChoVec": 5.31,
-      "Opportunités": 6.63,
+      "OppChoVec": 4.84,
+      "Opportunités": 6.53,
       "Choix": 8.27,
       "Vécu": 4.16
     },
@@ -5305,8 +5305,8 @@
   },
   "Monte": {
     "scores_globaux": {
-      "OppChoVec": 2.78,
-      "Opportunités": 6.6,
+      "OppChoVec": 2.54,
+      "Opportunités": 6.5,
       "Choix": 5.23,
       "Vécu": 3.43
     },
@@ -5329,8 +5329,8 @@
   },
   "Montegrosso": {
     "scores_globaux": {
-      "OppChoVec": 7.22,
-      "Opportunités": 7.97,
+      "OppChoVec": 6.57,
+      "Opportunités": 7.83,
       "Choix": 8.21,
       "Vécu": 5.78
     },
@@ -5353,15 +5353,15 @@
   },
   "Monticello": {
     "scores_globaux": {
-      "OppChoVec": 6.71,
-      "Opportunités": 8.08,
+      "OppChoVec": 7.27,
+      "Opportunités": 9.22,
       "Choix": 7.94,
       "Vécu": 5.07
     },
     "opportunites": {
       "Opp1_Education": 3.56,
       "Opp2_Inegalites": 0.7703,
-      "Opp3_Mobilite": 0.64,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 95.59
     },
     "choix": {
@@ -5377,8 +5377,8 @@
   },
   "Morosaglia": {
     "scores_globaux": {
-      "OppChoVec": 5.39,
-      "Opportunités": 7.44,
+      "OppChoVec": 4.9,
+      "Opportunités": 7.32,
       "Choix": 8.06,
       "Vécu": 3.19
     },
@@ -5401,8 +5401,8 @@
   },
   "Morsiglia": {
     "scores_globaux": {
-      "OppChoVec": 3.24,
-      "Opportunités": 3.88,
+      "OppChoVec": 2.95,
+      "Opportunités": 3.82,
       "Choix": 8.63,
       "Vécu": 2.87
     },
@@ -5425,8 +5425,8 @@
   },
   "Muracciole": {
     "scores_globaux": {
-      "OppChoVec": 4.1,
-      "Opportunités": 2.73,
+      "OppChoVec": 3.74,
+      "Opportunités": 2.69,
       "Choix": 9.25,
       "Vécu": 5.34
     },
@@ -5449,8 +5449,8 @@
   },
   "Murato": {
     "scores_globaux": {
-      "OppChoVec": 4.36,
-      "Opportunités": 3.31,
+      "OppChoVec": 3.98,
+      "Opportunités": 3.26,
       "Choix": 9.17,
       "Vécu": 5.38
     },
@@ -5473,15 +5473,15 @@
   },
   "Muro": {
     "scores_globaux": {
-      "OppChoVec": 5.18,
-      "Opportunités": 6.39,
+      "OppChoVec": 5.71,
+      "Opportunités": 7.57,
       "Choix": 8.72,
       "Vécu": 3.38
     },
     "opportunites": {
       "Opp1_Education": 3.42,
       "Opp2_Inegalites": 0.74,
-      "Opp3_Mobilite": 0.29,
+      "Opp3_Mobilite": 0.62,
       "Opp4_Connectivite": 96.05
     },
     "choix": {
@@ -5497,15 +5497,15 @@
   },
   "Nessa": {
     "scores_globaux": {
-      "OppChoVec": 5.92,
-      "Opportunités": 6.77,
+      "OppChoVec": 6.45,
+      "Opportunités": 7.94,
       "Choix": 8.78,
       "Vécu": 4.29
     },
     "opportunites": {
       "Opp1_Education": 4.0,
       "Opp2_Inegalites": 0.6224,
-      "Opp3_Mobilite": 0.31,
+      "Opp3_Mobilite": 0.64,
       "Opp4_Connectivite": 98.1
     },
     "choix": {
@@ -5521,8 +5521,8 @@
   },
   "Nocario": {
     "scores_globaux": {
-      "OppChoVec": 3.39,
-      "Opportunités": 2.52,
+      "OppChoVec": 3.09,
+      "Opportunités": 2.48,
       "Choix": 9.1,
       "Vécu": 4.16
     },
@@ -5545,8 +5545,8 @@
   },
   "Noceta": {
     "scores_globaux": {
-      "OppChoVec": 4.17,
-      "Opportunités": 3.98,
+      "OppChoVec": 3.81,
+      "Opportunités": 3.92,
       "Choix": 9.01,
       "Vécu": 4.37
     },
@@ -5569,8 +5569,8 @@
   },
   "Nonza": {
     "scores_globaux": {
-      "OppChoVec": 7.14,
-      "Opportunités": 6.96,
+      "OppChoVec": 6.51,
+      "Opportunités": 6.86,
       "Choix": 9.56,
       "Vécu": 4.96
     },
@@ -5593,8 +5593,8 @@
   },
   "Novale": {
     "scores_globaux": {
-      "OppChoVec": 3.36,
-      "Opportunités": 2.81,
+      "OppChoVec": 3.07,
+      "Opportunités": 2.77,
       "Choix": 9.09,
       "Vécu": 3.77
     },
@@ -5617,15 +5617,15 @@
   },
   "Novella": {
     "scores_globaux": {
-      "OppChoVec": 6.23,
-      "Opportunités": 7.42,
+      "OppChoVec": 6.77,
+      "Opportunités": 8.57,
       "Choix": 8.84,
       "Vécu": 3.61
     },
     "opportunites": {
       "Opp1_Education": 3.32,
       "Opp2_Inegalites": 0.7097,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.99,
       "Opp4_Connectivite": 92.48
     },
     "choix": {
@@ -5641,15 +5641,15 @@
   },
   "Occhiatana": {
     "scores_globaux": {
-      "OppChoVec": 7.74,
-      "Opportunités": 7.58,
+      "OppChoVec": 8.23,
+      "Opportunités": 8.73,
       "Choix": 9.46,
       "Vécu": 5.2
     },
     "opportunites": {
       "Opp1_Education": 3.47,
       "Opp2_Inegalites": 0.71,
-      "Opp3_Mobilite": 0.63,
+      "Opp3_Mobilite": 0.96,
       "Opp4_Connectivite": 93.96
     },
     "choix": {
@@ -5665,8 +5665,8 @@
   },
   "Ogliastro": {
     "scores_globaux": {
-      "OppChoVec": 4.71,
-      "Opportunités": 5.81,
+      "OppChoVec": 4.3,
+      "Opportunités": 5.73,
       "Choix": 9.42,
       "Vécu": 1.78
     },
@@ -5689,8 +5689,8 @@
   },
   "Olcani": {
     "scores_globaux": {
-      "OppChoVec": 4.44,
-      "Opportunités": 4.94,
+      "OppChoVec": 4.05,
+      "Opportunités": 4.86,
       "Choix": 9.47,
       "Vécu": 2.58
     },
@@ -5713,8 +5713,8 @@
   },
   "Oletta": {
     "scores_globaux": {
-      "OppChoVec": 6.23,
-      "Opportunités": 7.21,
+      "OppChoVec": 5.68,
+      "Opportunités": 7.1,
       "Choix": 8.59,
       "Vécu": 4.51
     },
@@ -5737,8 +5737,8 @@
   },
   "Olmeta-di-Capocorso": {
     "scores_globaux": {
-      "OppChoVec": 3.47,
-      "Opportunités": 2.75,
+      "OppChoVec": 3.17,
+      "Opportunités": 2.71,
       "Choix": 9.34,
       "Vécu": 3.62
     },
@@ -5761,8 +5761,8 @@
   },
   "Olmeta-di-Tuda": {
     "scores_globaux": {
-      "OppChoVec": 5.53,
-      "Opportunités": 4.56,
+      "OppChoVec": 5.05,
+      "Opportunités": 4.49,
       "Choix": 8.97,
       "Vécu": 6.55
     },
@@ -5785,15 +5785,15 @@
   },
   "Olmi-Cappella": {
     "scores_globaux": {
-      "OppChoVec": 5.19,
-      "Opportunités": 6.46,
+      "OppChoVec": 5.72,
+      "Opportunités": 7.64,
       "Choix": 9.22,
       "Vécu": 2.23
     },
     "opportunites": {
       "Opp1_Education": 3.71,
       "Opp2_Inegalites": 0.6625,
-      "Opp3_Mobilite": 0.3,
+      "Opp3_Mobilite": 0.63,
       "Opp4_Connectivite": 95.68
     },
     "choix": {
@@ -5809,8 +5809,8 @@
   },
   "Olmo": {
     "scores_globaux": {
-      "OppChoVec": 1.3,
-      "Opportunités": 4.96,
+      "OppChoVec": 1.19,
+      "Opportunités": 4.89,
       "Choix": 3.69,
       "Vécu": 4.45
     },
@@ -5833,8 +5833,8 @@
   },
   "Omessa": {
     "scores_globaux": {
-      "OppChoVec": 5.53,
-      "Opportunités": 7.8,
+      "OppChoVec": 5.03,
+      "Opportunités": 7.67,
       "Choix": 7.85,
       "Vécu": 3.22
     },
@@ -5857,8 +5857,8 @@
   },
   "Ortale": {
     "scores_globaux": {
-      "OppChoVec": 6.68,
-      "Opportunités": 6.45,
+      "OppChoVec": 6.09,
+      "Opportunités": 6.35,
       "Choix": 10.0,
       "Vécu": 4.06
     },
@@ -5881,8 +5881,8 @@
   },
   "Ortiporio": {
     "scores_globaux": {
-      "OppChoVec": 4.28,
-      "Opportunités": 3.17,
+      "OppChoVec": 3.91,
+      "Opportunités": 3.12,
       "Choix": 9.81,
       "Vécu": 4.15
     },
@@ -5905,15 +5905,15 @@
   },
   "Palasca": {
     "scores_globaux": {
-      "OppChoVec": 4.66,
-      "Opportunités": 7.55,
+      "OppChoVec": 5.27,
+      "Opportunités": 8.69,
       "Choix": 6.78,
       "Vécu": 3.71
     },
     "opportunites": {
       "Opp1_Education": 3.86,
       "Opp2_Inegalites": 0.8497,
-      "Opp3_Mobilite": 0.64,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 68.24
     },
     "choix": {
@@ -5929,8 +5929,8 @@
   },
   "Pancheraccia": {
     "scores_globaux": {
-      "OppChoVec": 2.36,
-      "Opportunités": 3.28,
+      "OppChoVec": 2.16,
+      "Opportunités": 3.23,
       "Choix": 7.61,
       "Vécu": 3.36
     },
@@ -5953,8 +5953,8 @@
   },
   "Parata": {
     "scores_globaux": {
-      "OppChoVec": 3.53,
-      "Opportunités": 1.62,
+      "OppChoVec": 3.22,
+      "Opportunités": 1.6,
       "Choix": 10.0,
       "Vécu": 3.7
     },
@@ -5977,8 +5977,8 @@
   },
   "Patrimonio": {
     "scores_globaux": {
-      "OppChoVec": 5.99,
-      "Opportunités": 8.14,
+      "OppChoVec": 5.45,
+      "Opportunités": 8.0,
       "Choix": 7.11,
       "Vécu": 4.95
     },
@@ -6001,8 +6001,8 @@
   },
   "Penta-Acquatella": {
     "scores_globaux": {
-      "OppChoVec": 4.88,
-      "Opportunités": 3.46,
+      "OppChoVec": 4.45,
+      "Opportunités": 3.4,
       "Choix": 10.0,
       "Vécu": 4.76
     },
@@ -6025,8 +6025,8 @@
   },
   "Penta-di-Casinca": {
     "scores_globaux": {
-      "OppChoVec": 5.92,
-      "Opportunités": 8.09,
+      "OppChoVec": 5.38,
+      "Opportunités": 7.96,
       "Choix": 7.5,
       "Vécu": 4.17
     },
@@ -6049,8 +6049,8 @@
   },
   "Perelli": {
     "scores_globaux": {
-      "OppChoVec": 2.97,
-      "Opportunités": 2.99,
+      "OppChoVec": 2.71,
+      "Opportunités": 2.94,
       "Choix": 9.08,
       "Vécu": 2.47
     },
@@ -6073,8 +6073,8 @@
   },
   "Pero-Casevecchie": {
     "scores_globaux": {
-      "OppChoVec": 5.27,
-      "Opportunités": 5.85,
+      "OppChoVec": 4.81,
+      "Opportunités": 5.76,
       "Choix": 9.56,
       "Vécu": 2.87
     },
@@ -6097,8 +6097,8 @@
   },
   "Pianello": {
     "scores_globaux": {
-      "OppChoVec": 5.16,
-      "Opportunités": 5.74,
+      "OppChoVec": 4.71,
+      "Opportunités": 5.65,
       "Choix": 10.0,
       "Vécu": 1.77
     },
@@ -6121,8 +6121,8 @@
   },
   "Piano": {
     "scores_globaux": {
-      "OppChoVec": 6.65,
-      "Opportunités": 5.37,
+      "OppChoVec": 6.07,
+      "Opportunités": 5.29,
       "Choix": 10.0,
       "Vécu": 5.76
     },
@@ -6145,8 +6145,8 @@
   },
   "Piazzali": {
     "scores_globaux": {
-      "OppChoVec": 3.99,
-      "Opportunités": 4.48,
+      "OppChoVec": 3.64,
+      "Opportunités": 4.41,
       "Choix": 7.56,
       "Vécu": 5.85
     },
@@ -6169,8 +6169,8 @@
   },
   "Piazzole": {
     "scores_globaux": {
-      "OppChoVec": 7.09,
-      "Opportunités": 5.7,
+      "OppChoVec": 6.46,
+      "Opportunités": 5.61,
       "Choix": 10.0,
       "Vécu": 6.08
     },
@@ -6193,8 +6193,8 @@
   },
   "Piedicorte-di-Gaggio": {
     "scores_globaux": {
-      "OppChoVec": 1.36,
-      "Opportunités": 3.43,
+      "OppChoVec": 1.25,
+      "Opportunités": 3.38,
       "Choix": 6.91,
       "Vécu": 1.33
     },
@@ -6217,8 +6217,8 @@
   },
   "Piedicroce": {
     "scores_globaux": {
-      "OppChoVec": 7.25,
-      "Opportunités": 6.97,
+      "OppChoVec": 6.61,
+      "Opportunités": 6.86,
       "Choix": 9.7,
       "Vécu": 4.91
     },
@@ -6241,8 +6241,8 @@
   },
   "Piedigriggio": {
     "scores_globaux": {
-      "OppChoVec": 7.34,
-      "Opportunités": 7.08,
+      "OppChoVec": 6.69,
+      "Opportunités": 6.97,
       "Choix": 9.51,
       "Vécu": 5.24
     },
@@ -6265,8 +6265,8 @@
   },
   "Piedipartino": {
     "scores_globaux": {
-      "OppChoVec": 4.42,
-      "Opportunités": 5.19,
+      "OppChoVec": 4.03,
+      "Opportunités": 5.12,
       "Choix": 10.0,
       "Vécu": 0.74
     },
@@ -6289,8 +6289,8 @@
   },
   "Pie-d'Orezza": {
     "scores_globaux": {
-      "OppChoVec": 2.89,
-      "Opportunités": 6.31,
+      "OppChoVec": 2.64,
+      "Opportunités": 6.21,
       "Choix": 5.08,
       "Vécu": 4.5
     },
@@ -6313,15 +6313,15 @@
   },
   "Pietralba": {
     "scores_globaux": {
-      "OppChoVec": 5.71,
-      "Opportunités": 5.9,
+      "OppChoVec": 6.18,
+      "Opportunités": 7.08,
       "Choix": 8.97,
       "Vécu": 4.96
     },
     "opportunites": {
       "Opp1_Education": 3.04,
       "Opp2_Inegalites": 0.7419,
-      "Opp3_Mobilite": 0.28,
+      "Opp3_Mobilite": 0.61,
       "Opp4_Connectivite": 95.42
     },
     "choix": {
@@ -6337,8 +6337,8 @@
   },
   "Pietracorbara": {
     "scores_globaux": {
-      "OppChoVec": 7.25,
-      "Opportunités": 8.15,
+      "OppChoVec": 6.6,
+      "Opportunités": 8.01,
       "Choix": 8.7,
       "Vécu": 4.63
     },
@@ -6361,8 +6361,8 @@
   },
   "Pietra-di-Verde": {
     "scores_globaux": {
-      "OppChoVec": 5.61,
-      "Opportunités": 5.88,
+      "OppChoVec": 5.12,
+      "Opportunités": 5.79,
       "Choix": 9.75,
       "Vécu": 3.21
     },
@@ -6385,8 +6385,8 @@
   },
   "Pietraserena": {
     "scores_globaux": {
-      "OppChoVec": 2.71,
-      "Opportunités": 4.77,
+      "OppChoVec": 2.48,
+      "Opportunités": 4.69,
       "Choix": 7.98,
       "Vécu": 1.2
     },
@@ -6409,8 +6409,8 @@
   },
   "Pietricaggio": {
     "scores_globaux": {
-      "OppChoVec": 2.06,
-      "Opportunités": 3.08,
+      "OppChoVec": 1.88,
+      "Opportunités": 3.03,
       "Choix": 7.01,
       "Vécu": 3.88
     },
@@ -6433,8 +6433,8 @@
   },
   "Pietroso": {
     "scores_globaux": {
-      "OppChoVec": 3.87,
-      "Opportunités": 5.05,
+      "OppChoVec": 3.53,
+      "Opportunités": 4.98,
       "Choix": 8.04,
       "Vécu": 3.86
     },
@@ -6457,8 +6457,8 @@
   },
   "Piève": {
     "scores_globaux": {
-      "OppChoVec": 4.12,
-      "Opportunités": 3.54,
+      "OppChoVec": 3.76,
+      "Opportunités": 3.48,
       "Choix": 9.16,
       "Vécu": 4.55
     },
@@ -6481,15 +6481,15 @@
   },
   "Pigna": {
     "scores_globaux": {
-      "OppChoVec": 3.71,
-      "Opportunités": 5.87,
+      "OppChoVec": 4.26,
+      "Opportunités": 7.06,
       "Choix": 7.42,
       "Vécu": 3.25
     },
     "opportunites": {
       "Opp1_Education": 4.22,
       "Opp2_Inegalites": 0.8383,
-      "Opp3_Mobilite": 0.32,
+      "Opp3_Mobilite": 0.65,
       "Opp4_Connectivite": 50.93
     },
     "choix": {
@@ -6505,8 +6505,8 @@
   },
   "Pino": {
     "scores_globaux": {
-      "OppChoVec": 4.83,
-      "Opportunités": 4.22,
+      "OppChoVec": 4.4,
+      "Opportunités": 4.15,
       "Choix": 9.51,
       "Vécu": 4.57
     },
@@ -6529,8 +6529,8 @@
   },
   "Piobetta": {
     "scores_globaux": {
-      "OppChoVec": 3.47,
-      "Opportunités": 2.76,
+      "OppChoVec": 3.17,
+      "Opportunités": 2.71,
       "Choix": 8.94,
       "Vécu": 4.39
     },
@@ -6553,15 +6553,15 @@
   },
   "Pioggiola": {
     "scores_globaux": {
-      "OppChoVec": 6.95,
-      "Opportunités": 7.85,
+      "OppChoVec": 7.5,
+      "Opportunités": 9.0,
       "Choix": 8.68,
       "Vécu": 4.64
     },
     "opportunites": {
       "Opp1_Education": 4.37,
       "Opp2_Inegalites": 0.7641,
-      "Opp3_Mobilite": 0.33,
+      "Opp3_Mobilite": 0.66,
       "Opp4_Connectivite": 97.4
     },
     "choix": {
@@ -6577,8 +6577,8 @@
   },
   "Poggio-di-Nazza": {
     "scores_globaux": {
-      "OppChoVec": 2.39,
-      "Opportunités": 2.86,
+      "OppChoVec": 2.19,
+      "Opportunités": 2.82,
       "Choix": 8.35,
       "Vécu": 2.51
     },
@@ -6601,8 +6601,8 @@
   },
   "Poggio-di-Venaco": {
     "scores_globaux": {
-      "OppChoVec": 3.22,
-      "Opportunités": 4.66,
+      "OppChoVec": 2.94,
+      "Opportunités": 4.59,
       "Choix": 7.54,
       "Vécu": 3.79
     },
@@ -6625,8 +6625,8 @@
   },
   "Poggio-d'Oletta": {
     "scores_globaux": {
-      "OppChoVec": 8.13,
-      "Opportunités": 7.41,
+      "OppChoVec": 7.42,
+      "Opportunités": 7.3,
       "Choix": 9.06,
       "Vécu": 6.92
     },
@@ -6649,8 +6649,8 @@
   },
   "Poggio-Marinaccio": {
     "scores_globaux": {
-      "OppChoVec": 4.89,
-      "Opportunités": 3.25,
+      "OppChoVec": 4.46,
+      "Opportunités": 3.2,
       "Choix": 9.4,
       "Vécu": 6.15
     },
@@ -6673,8 +6673,8 @@
   },
   "Poggio-Mezzana": {
     "scores_globaux": {
-      "OppChoVec": 4.67,
-      "Opportunités": 6.62,
+      "OppChoVec": 4.26,
+      "Opportunités": 6.52,
       "Choix": 7.27,
       "Vécu": 4.55
     },
@@ -6697,8 +6697,8 @@
   },
   "Polveroso": {
     "scores_globaux": {
-      "OppChoVec": 3.19,
-      "Opportunités": 2.01,
+      "OppChoVec": 2.91,
+      "Opportunités": 1.98,
       "Choix": 9.17,
       "Vécu": 4.09
     },
@@ -6721,8 +6721,8 @@
   },
   "Popolasca": {
     "scores_globaux": {
-      "OppChoVec": 6.48,
-      "Opportunités": 5.3,
+      "OppChoVec": 5.91,
+      "Opportunités": 5.22,
       "Choix": 10.0,
       "Vécu": 5.54
     },
@@ -6745,8 +6745,8 @@
   },
   "Porri": {
     "scores_globaux": {
-      "OppChoVec": 6.63,
-      "Opportunités": 6.38,
+      "OppChoVec": 6.04,
+      "Opportunités": 6.28,
       "Choix": 9.45,
       "Vécu": 5.16
     },
@@ -6769,8 +6769,8 @@
   },
   "Prato-di-Giovellina": {
     "scores_globaux": {
-      "OppChoVec": 6.96,
-      "Opportunités": 5.64,
+      "OppChoVec": 6.35,
+      "Opportunités": 5.55,
       "Choix": 10.0,
       "Vécu": 5.95
     },
@@ -6793,8 +6793,8 @@
   },
   "Prunelli-di-Casacconi": {
     "scores_globaux": {
-      "OppChoVec": 5.35,
-      "Opportunités": 5.71,
+      "OppChoVec": 4.88,
+      "Opportunités": 5.63,
       "Choix": 9.21,
       "Vécu": 4.01
     },
@@ -6817,8 +6817,8 @@
   },
   "Prunelli-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 5.13,
-      "Opportunités": 8.11,
+      "OppChoVec": 4.67,
+      "Opportunités": 7.98,
       "Choix": 6.64,
       "Vécu": 3.95
     },
@@ -6841,8 +6841,8 @@
   },
   "Pruno": {
     "scores_globaux": {
-      "OppChoVec": 5.72,
-      "Opportunités": 6.79,
+      "OppChoVec": 5.22,
+      "Opportunités": 6.68,
       "Choix": 9.16,
       "Vécu": 3.03
     },
@@ -6865,8 +6865,8 @@
   },
   "Quercitello": {
     "scores_globaux": {
-      "OppChoVec": 5.98,
-      "Opportunités": 2.95,
+      "OppChoVec": 5.46,
+      "Opportunités": 2.91,
       "Choix": 10.0,
       "Vécu": 7.56
     },
@@ -6889,8 +6889,8 @@
   },
   "Rapaggio": {
     "scores_globaux": {
-      "OppChoVec": 3.75,
-      "Opportunités": 5.41,
+      "OppChoVec": 3.42,
+      "Opportunités": 5.33,
       "Choix": 8.14,
       "Vécu": 2.75
     },
@@ -6913,8 +6913,8 @@
   },
   "Rapale": {
     "scores_globaux": {
-      "OppChoVec": 4.51,
-      "Opportunités": 4.48,
+      "OppChoVec": 4.11,
+      "Opportunités": 4.41,
       "Choix": 8.67,
       "Vécu": 5.07
     },
@@ -6937,8 +6937,8 @@
   },
   "Riventosa": {
     "scores_globaux": {
-      "OppChoVec": 7.02,
-      "Opportunités": 7.16,
+      "OppChoVec": 6.39,
+      "Opportunités": 7.04,
       "Choix": 9.23,
       "Vécu": 5.02
     },
@@ -6961,8 +6961,8 @@
   },
   "Rogliano": {
     "scores_globaux": {
-      "OppChoVec": 5.52,
-      "Opportunités": 8.01,
+      "OppChoVec": 5.02,
+      "Opportunités": 7.88,
       "Choix": 7.44,
       "Vécu": 3.56
     },
@@ -6985,8 +6985,8 @@
   },
   "Rospigliani": {
     "scores_globaux": {
-      "OppChoVec": 2.72,
-      "Opportunités": 2.65,
+      "OppChoVec": 2.48,
+      "Opportunités": 2.61,
       "Choix": 7.58,
       "Vécu": 5.15
     },
@@ -7009,8 +7009,8 @@
   },
   "Rusio": {
     "scores_globaux": {
-      "OppChoVec": 4.56,
-      "Opportunités": 3.2,
+      "OppChoVec": 4.16,
+      "Opportunités": 3.15,
       "Choix": 10.0,
       "Vécu": 4.37
     },
@@ -7033,8 +7033,8 @@
   },
   "Rutali": {
     "scores_globaux": {
-      "OppChoVec": 5.61,
-      "Opportunités": 5.44,
+      "OppChoVec": 5.12,
+      "Opportunités": 5.36,
       "Choix": 9.25,
       "Vécu": 4.95
     },
@@ -7057,8 +7057,8 @@
   },
   "Saliceto": {
     "scores_globaux": {
-      "OppChoVec": 5.76,
-      "Opportunités": 5.33,
+      "OppChoVec": 5.26,
+      "Opportunités": 5.25,
       "Choix": 9.5,
       "Vécu": 4.98
     },
@@ -7081,8 +7081,8 @@
   },
   "Scata": {
     "scores_globaux": {
-      "OppChoVec": 5.5,
-      "Opportunités": 6.34,
+      "OppChoVec": 5.02,
+      "Opportunités": 6.25,
       "Choix": 9.39,
       "Vécu": 2.85
     },
@@ -7105,8 +7105,8 @@
   },
   "Scolca": {
     "scores_globaux": {
-      "OppChoVec": 5.73,
-      "Opportunités": 5.54,
+      "OppChoVec": 5.22,
+      "Opportunités": 5.45,
       "Choix": 9.54,
       "Vécu": 4.49
     },
@@ -7129,8 +7129,8 @@
   },
   "Sermano": {
     "scores_globaux": {
-      "OppChoVec": 6.46,
-      "Opportunités": 6.55,
+      "OppChoVec": 5.89,
+      "Opportunités": 6.45,
       "Choix": 9.62,
       "Vécu": 4.17
     },
@@ -7153,8 +7153,8 @@
   },
   "Serra-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 6.06,
-      "Opportunités": 6.46,
+      "OppChoVec": 5.52,
+      "Opportunités": 6.34,
       "Choix": 8.89,
       "Vécu": 4.91
     },
@@ -7177,8 +7177,8 @@
   },
   "Silvareccio": {
     "scores_globaux": {
-      "OppChoVec": 5.65,
-      "Opportunités": 6.54,
+      "OppChoVec": 5.16,
+      "Opportunités": 6.44,
       "Choix": 9.29,
       "Vécu": 3.07
     },
@@ -7201,15 +7201,15 @@
   },
   "Sisco": {
     "scores_globaux": {
-      "OppChoVec": 7.79,
-      "Opportunités": 8.18,
+      "OppChoVec": 8.31,
+      "Opportunités": 9.32,
       "Choix": 8.69,
       "Vécu": 5.62
     },
     "opportunites": {
       "Opp1_Education": 3.65,
       "Opp2_Inegalites": 0.76,
-      "Opp3_Mobilite": 0.64,
+      "Opp3_Mobilite": 0.97,
       "Opp4_Connectivite": 97.31
     },
     "choix": {
@@ -7225,8 +7225,8 @@
   },
   "Solaro": {
     "scores_globaux": {
-      "OppChoVec": 5.31,
-      "Opportunités": 5.85,
+      "OppChoVec": 4.84,
+      "Opportunités": 5.76,
       "Choix": 8.66,
       "Vécu": 4.74
     },
@@ -7249,8 +7249,8 @@
   },
   "Sorbo-Ocagnano": {
     "scores_globaux": {
-      "OppChoVec": 7.19,
-      "Opportunités": 8.0,
+      "OppChoVec": 6.55,
+      "Opportunités": 7.87,
       "Choix": 7.86,
       "Vécu": 6.27
     },
@@ -7273,8 +7273,8 @@
   },
   "Sorio": {
     "scores_globaux": {
-      "OppChoVec": 4.19,
-      "Opportunités": 2.98,
+      "OppChoVec": 3.83,
+      "Opportunités": 2.93,
       "Choix": 10.0,
       "Vécu": 3.79
     },
@@ -7297,8 +7297,8 @@
   },
   "Soveria": {
     "scores_globaux": {
-      "OppChoVec": 6.57,
-      "Opportunités": 8.44,
+      "OppChoVec": 5.98,
+      "Opportunités": 8.3,
       "Choix": 7.38,
       "Vécu": 5.1
     },
@@ -7321,15 +7321,15 @@
   },
   "Speloncato": {
     "scores_globaux": {
-      "OppChoVec": 6.55,
-      "Opportunités": 8.1,
+      "OppChoVec": 7.12,
+      "Opportunités": 9.24,
       "Choix": 8.46,
       "Vécu": 3.73
     },
     "opportunites": {
       "Opp1_Education": 3.59,
       "Opp2_Inegalites": 0.7788,
-      "Opp3_Mobilite": 0.63,
+      "Opp3_Mobilite": 0.97,
       "Opp4_Connectivite": 95.61
     },
     "choix": {
@@ -7345,8 +7345,8 @@
   },
   "Stazzona": {
     "scores_globaux": {
-      "OppChoVec": 4.97,
-      "Opportunités": 6.08,
+      "OppChoVec": 4.54,
+      "Opportunités": 5.99,
       "Choix": 8.17,
       "Vécu": 4.54
     },
@@ -7369,8 +7369,8 @@
   },
   "Sant'Andréa-di-Bozio": {
     "scores_globaux": {
-      "OppChoVec": 5.29,
-      "Opportunités": 4.05,
+      "OppChoVec": 4.83,
+      "Opportunités": 3.99,
       "Choix": 10.0,
       "Vécu": 4.89
     },
@@ -7393,8 +7393,8 @@
   },
   "Sant'Andréa-di-Cotone": {
     "scores_globaux": {
-      "OppChoVec": 4.51,
-      "Opportunités": 6.19,
+      "OppChoVec": 4.12,
+      "Opportunités": 6.09,
       "Choix": 8.24,
       "Vécu": 3.13
     },
@@ -7417,8 +7417,8 @@
   },
   "Sant'Antonino": {
     "scores_globaux": {
-      "OppChoVec": 4.73,
-      "Opportunités": 5.37,
+      "OppChoVec": 4.31,
+      "Opportunités": 5.28,
       "Choix": 8.61,
       "Vécu": 4.34
     },
@@ -7441,8 +7441,8 @@
   },
   "San-Damiano": {
     "scores_globaux": {
-      "OppChoVec": 5.55,
-      "Opportunités": 5.44,
+      "OppChoVec": 5.06,
+      "Opportunités": 5.36,
       "Choix": 9.56,
       "Vécu": 4.2
     },
@@ -7465,8 +7465,8 @@
   },
   "Saint-Florent": {
     "scores_globaux": {
-      "OppChoVec": 5.53,
-      "Opportunités": 8.0,
+      "OppChoVec": 5.03,
+      "Opportunités": 7.87,
       "Choix": 8.07,
       "Vécu": 2.34
     },
@@ -7489,8 +7489,8 @@
   },
   "San-Gavino-d'Ampugnani": {
     "scores_globaux": {
-      "OppChoVec": 6.34,
-      "Opportunités": 6.05,
+      "OppChoVec": 5.78,
+      "Opportunités": 5.95,
       "Choix": 9.52,
       "Vécu": 4.98
     },
@@ -7513,8 +7513,8 @@
   },
   "San-Gavino-di-Tenda": {
     "scores_globaux": {
-      "OppChoVec": 4.84,
-      "Opportunités": 5.78,
+      "OppChoVec": 4.42,
+      "Opportunités": 5.69,
       "Choix": 8.37,
       "Vécu": 4.38
     },
@@ -7537,8 +7537,8 @@
   },
   "San-Giovanni-di-Moriani": {
     "scores_globaux": {
-      "OppChoVec": 5.26,
-      "Opportunités": 7.68,
+      "OppChoVec": 4.79,
+      "Opportunités": 7.57,
       "Choix": 7.8,
       "Vécu": 2.91
     },
@@ -7561,8 +7561,8 @@
   },
   "San-Giuliano": {
     "scores_globaux": {
-      "OppChoVec": 3.12,
-      "Opportunités": 7.49,
+      "OppChoVec": 2.84,
+      "Opportunités": 7.37,
       "Choix": 4.48,
       "Vécu": 3.89
     },
@@ -7585,8 +7585,8 @@
   },
   "San-Lorenzo": {
     "scores_globaux": {
-      "OppChoVec": 4.15,
-      "Opportunités": 4.77,
+      "OppChoVec": 3.78,
+      "Opportunités": 4.7,
       "Choix": 8.23,
       "Vécu": 4.62
     },
@@ -7609,15 +7609,15 @@
   },
   "San-Martino-di-Lota": {
     "scores_globaux": {
-      "OppChoVec": 7.93,
-      "Opportunités": 7.11,
+      "OppChoVec": 8.39,
+      "Opportunités": 8.28,
       "Choix": 8.97,
       "Vécu": 7.21
     },
     "opportunites": {
       "Opp1_Education": 4.02,
       "Opp2_Inegalites": 0.6893,
-      "Opp3_Mobilite": 0.3,
+      "Opp3_Mobilite": 0.64,
       "Opp4_Connectivite": 99.35
     },
     "choix": {
@@ -7633,8 +7633,8 @@
   },
   "Santa-Lucia-di-Mercurio": {
     "scores_globaux": {
-      "OppChoVec": 5.48,
-      "Opportunités": 6.32,
+      "OppChoVec": 5.0,
+      "Opportunités": 6.22,
       "Choix": 8.36,
       "Vécu": 4.9
     },
@@ -7657,8 +7657,8 @@
   },
   "Santa-Lucia-di-Moriani": {
     "scores_globaux": {
-      "OppChoVec": 3.95,
-      "Opportunités": 6.29,
+      "OppChoVec": 3.6,
+      "Opportunités": 6.19,
       "Choix": 7.31,
       "Vécu": 3.33
     },
@@ -7681,15 +7681,15 @@
   },
   "Santa-Maria-di-Lota": {
     "scores_globaux": {
-      "OppChoVec": 7.41,
-      "Opportunités": 6.94,
+      "OppChoVec": 7.88,
+      "Opportunités": 8.11,
       "Choix": 8.94,
       "Vécu": 6.61
     },
     "opportunites": {
       "Opp1_Education": 3.89,
       "Opp2_Inegalites": 0.6908,
-      "Opp3_Mobilite": 0.31,
+      "Opp3_Mobilite": 0.64,
       "Opp4_Connectivite": 98.82
     },
     "choix": {
@@ -7705,8 +7705,8 @@
   },
   "Santa-Maria-Poggio": {
     "scores_globaux": {
-      "OppChoVec": 4.8,
-      "Opportunités": 6.28,
+      "OppChoVec": 4.38,
+      "Opportunités": 6.19,
       "Choix": 8.06,
       "Vécu": 4.0
     },
@@ -7729,8 +7729,8 @@
   },
   "San-Nicolao": {
     "scores_globaux": {
-      "OppChoVec": 4.3,
-      "Opportunités": 7.63,
+      "OppChoVec": 3.91,
+      "Opportunités": 7.51,
       "Choix": 6.84,
       "Vécu": 2.49
     },
@@ -7753,8 +7753,8 @@
   },
   "Santo-Pietro-di-Tenda": {
     "scores_globaux": {
-      "OppChoVec": 5.23,
-      "Opportunités": 4.95,
+      "OppChoVec": 4.76,
+      "Opportunités": 4.87,
       "Choix": 9.3,
       "Vécu": 4.78
     },
@@ -7777,8 +7777,8 @@
   },
   "Santo-Pietro-di-Venaco": {
     "scores_globaux": {
-      "OppChoVec": 5.32,
-      "Opportunités": 6.96,
+      "OppChoVec": 4.85,
+      "Opportunités": 6.86,
       "Choix": 7.6,
       "Vécu": 4.8
     },
@@ -7801,15 +7801,15 @@
   },
   "Santa-Reparata-di-Balagna": {
     "scores_globaux": {
-      "OppChoVec": 6.42,
-      "Opportunités": 6.77,
+      "OppChoVec": 6.93,
+      "Opportunités": 7.94,
       "Choix": 8.71,
       "Vécu": 5.45
     },
     "opportunites": {
       "Opp1_Education": 3.65,
       "Opp2_Inegalites": 0.7263,
-      "Opp3_Mobilite": 0.3,
+      "Opp3_Mobilite": 0.64,
       "Opp4_Connectivite": 98.03
     },
     "choix": {
@@ -7825,8 +7825,8 @@
   },
   "Santa-Reparata-di-Moriani": {
     "scores_globaux": {
-      "OppChoVec": 5.28,
-      "Opportunités": 5.49,
+      "OppChoVec": 4.81,
+      "Opportunités": 5.41,
       "Choix": 9.43,
       "Vécu": 3.77
     },
@@ -7849,8 +7849,8 @@
   },
   "Taglio-Isolaccio": {
     "scores_globaux": {
-      "OppChoVec": 5.26,
-      "Opportunités": 6.0,
+      "OppChoVec": 4.8,
+      "Opportunités": 5.9,
       "Choix": 8.22,
       "Vécu": 5.21
     },
@@ -7873,8 +7873,8 @@
   },
   "Talasani": {
     "scores_globaux": {
-      "OppChoVec": 5.79,
-      "Opportunités": 7.57,
+      "OppChoVec": 5.27,
+      "Opportunités": 7.44,
       "Choix": 7.51,
       "Vécu": 4.9
     },
@@ -7897,8 +7897,8 @@
   },
   "Tallone": {
     "scores_globaux": {
-      "OppChoVec": 4.71,
-      "Opportunités": 7.5,
+      "OppChoVec": 4.29,
+      "Opportunités": 7.38,
       "Choix": 6.56,
       "Vécu": 4.29
     },
@@ -7921,8 +7921,8 @@
   },
   "Tarrano": {
     "scores_globaux": {
-      "OppChoVec": 4.68,
-      "Opportunités": 2.95,
+      "OppChoVec": 4.27,
+      "Opportunités": 2.91,
       "Choix": 10.0,
       "Vécu": 4.95
     },
@@ -7945,8 +7945,8 @@
   },
   "Tomino": {
     "scores_globaux": {
-      "OppChoVec": 5.45,
-      "Opportunités": 6.29,
+      "OppChoVec": 4.97,
+      "Opportunités": 6.19,
       "Choix": 8.69,
       "Vécu": 4.26
     },
@@ -7969,8 +7969,8 @@
   },
   "Tox": {
     "scores_globaux": {
-      "OppChoVec": 5.62,
-      "Opportunités": 6.41,
+      "OppChoVec": 5.13,
+      "Opportunités": 6.32,
       "Choix": 9.16,
       "Vécu": 3.51
     },
@@ -7993,8 +7993,8 @@
   },
   "Tralonca": {
     "scores_globaux": {
-      "OppChoVec": 5.93,
-      "Opportunités": 6.88,
+      "OppChoVec": 5.41,
+      "Opportunités": 6.78,
       "Choix": 8.36,
       "Vécu": 4.89
     },
@@ -8017,15 +8017,15 @@
   },
   "Urtaca": {
     "scores_globaux": {
-      "OppChoVec": 5.59,
-      "Opportunités": 7.19,
+      "OppChoVec": 6.16,
+      "Opportunités": 8.36,
       "Choix": 7.82,
       "Vécu": 4.59
     },
     "opportunites": {
       "Opp1_Education": 3.91,
       "Opp2_Inegalites": 0.8132,
-      "Opp3_Mobilite": 0.3,
+      "Opp3_Mobilite": 0.63,
       "Opp4_Connectivite": 92.67
     },
     "choix": {
@@ -8041,8 +8041,8 @@
   },
   "Vallecalle": {
     "scores_globaux": {
-      "OppChoVec": 5.37,
-      "Opportunités": 4.21,
+      "OppChoVec": 4.9,
+      "Opportunités": 4.15,
       "Choix": 9.5,
       "Vécu": 5.78
     },
@@ -8065,8 +8065,8 @@
   },
   "Valle-d'Alesani": {
     "scores_globaux": {
-      "OppChoVec": 4.69,
-      "Opportunités": 5.43,
+      "OppChoVec": 4.28,
+      "Opportunités": 5.35,
       "Choix": 9.2,
       "Vécu": 2.96
     },
@@ -8089,8 +8089,8 @@
   },
   "Valle-di-Campoloro": {
     "scores_globaux": {
-      "OppChoVec": 5.44,
-      "Opportunités": 6.59,
+      "OppChoVec": 4.96,
+      "Opportunités": 6.49,
       "Choix": 8.05,
       "Vécu": 4.91
     },
@@ -8113,8 +8113,8 @@
   },
   "Valle-di-Rostino": {
     "scores_globaux": {
-      "OppChoVec": 4.01,
-      "Opportunités": 3.29,
+      "OppChoVec": 3.66,
+      "Opportunités": 3.24,
       "Choix": 8.8,
       "Vécu": 5.29
     },
@@ -8137,7 +8137,7 @@
   },
   "Valle-d'Orezza": {
     "scores_globaux": {
-      "OppChoVec": 3.68,
+      "OppChoVec": 3.36,
       "Opportunités": 0.0,
       "Choix": 10.0,
       "Vécu": 5.3
@@ -8161,8 +8161,8 @@
   },
   "Vallica": {
     "scores_globaux": {
-      "OppChoVec": 4.87,
-      "Opportunités": 6.22,
+      "OppChoVec": 4.44,
+      "Opportunités": 6.13,
       "Choix": 9.17,
       "Vécu": 1.98
     },
@@ -8185,8 +8185,8 @@
   },
   "Velone-Orneto": {
     "scores_globaux": {
-      "OppChoVec": 6.07,
-      "Opportunités": 5.43,
+      "OppChoVec": 5.53,
+      "Opportunités": 5.35,
       "Choix": 9.74,
       "Vécu": 4.98
     },
@@ -8209,8 +8209,8 @@
   },
   "Venaco": {
     "scores_globaux": {
-      "OppChoVec": 6.33,
-      "Opportunités": 8.26,
+      "OppChoVec": 5.76,
+      "Opportunités": 8.12,
       "Choix": 8.13,
       "Vécu": 3.57
     },
@@ -8233,8 +8233,8 @@
   },
   "Ventiseri": {
     "scores_globaux": {
-      "OppChoVec": 7.56,
-      "Opportunités": 8.69,
+      "OppChoVec": 6.88,
+      "Opportunités": 8.55,
       "Choix": 8.57,
       "Vécu": 4.42
     },
@@ -8257,8 +8257,8 @@
   },
   "Venzolasca": {
     "scores_globaux": {
-      "OppChoVec": 5.63,
-      "Opportunités": 7.55,
+      "OppChoVec": 5.13,
+      "Opportunités": 7.42,
       "Choix": 6.83,
       "Vécu": 5.74
     },
@@ -8281,8 +8281,8 @@
   },
   "Verdèse": {
     "scores_globaux": {
-      "OppChoVec": 2.73,
-      "Opportunités": 3.38,
+      "OppChoVec": 2.49,
+      "Opportunités": 3.33,
       "Choix": 8.17,
       "Vécu": 3.15
     },
@@ -8305,8 +8305,8 @@
   },
   "Vescovato": {
     "scores_globaux": {
-      "OppChoVec": 5.8,
-      "Opportunités": 8.11,
+      "OppChoVec": 5.28,
+      "Opportunités": 7.98,
       "Choix": 6.64,
       "Vécu": 5.39
     },
@@ -8329,8 +8329,8 @@
   },
   "Vezzani": {
     "scores_globaux": {
-      "OppChoVec": 2.67,
-      "Opportunités": 4.39,
+      "OppChoVec": 2.44,
+      "Opportunités": 4.33,
       "Choix": 7.43,
       "Vécu": 2.91
     },
@@ -8353,8 +8353,8 @@
   },
   "Vignale": {
     "scores_globaux": {
-      "OppChoVec": 5.54,
-      "Opportunités": 5.57,
+      "OppChoVec": 5.06,
+      "Opportunités": 5.49,
       "Choix": 8.64,
       "Vécu": 5.71
     },
@@ -8377,15 +8377,15 @@
   },
   "Ville-di-Paraso": {
     "scores_globaux": {
-      "OppChoVec": 6.99,
-      "Opportunités": 7.63,
+      "OppChoVec": 7.51,
+      "Opportunités": 8.77,
       "Choix": 9.13,
       "Vécu": 4.27
     },
     "opportunites": {
       "Opp1_Education": 3.6,
       "Opp2_Inegalites": 0.6672,
-      "Opp3_Mobilite": 0.65,
+      "Opp3_Mobilite": 0.98,
       "Opp4_Connectivite": 93.75
     },
     "choix": {
@@ -8401,15 +8401,15 @@
   },
   "Ville-di-Pietrabugno": {
     "scores_globaux": {
-      "OppChoVec": 8.3,
-      "Opportunités": 7.41,
+      "OppChoVec": 8.77,
+      "Opportunités": 8.57,
       "Choix": 8.87,
       "Vécu": 7.52
     },
     "opportunites": {
       "Opp1_Education": 4.37,
       "Opp2_Inegalites": 0.6929,
-      "Opp3_Mobilite": 0.3,
+      "Opp3_Mobilite": 0.64,
       "Opp4_Connectivite": 96.7
     },
     "choix": {
@@ -8425,8 +8425,8 @@
   },
   "Vivario": {
     "scores_globaux": {
-      "OppChoVec": 4.39,
-      "Opportunités": 5.51,
+      "OppChoVec": 3.99,
+      "Opportunités": 5.41,
       "Choix": 8.71,
       "Vécu": 3.07
     },
@@ -8449,8 +8449,8 @@
   },
   "Volpajola": {
     "scores_globaux": {
-      "OppChoVec": 7.01,
-      "Opportunités": 7.82,
+      "OppChoVec": 6.38,
+      "Opportunités": 7.69,
       "Choix": 9.18,
       "Vécu": 3.84
     },
@@ -8473,8 +8473,8 @@
   },
   "Zalana": {
     "scores_globaux": {
-      "OppChoVec": 5.28,
-      "Opportunités": 5.03,
+      "OppChoVec": 4.82,
+      "Opportunités": 4.95,
       "Choix": 9.84,
       "Vécu": 3.71
     },
@@ -8497,8 +8497,8 @@
   },
   "Zilia": {
     "scores_globaux": {
-      "OppChoVec": 4.35,
-      "Opportunités": 7.45,
+      "OppChoVec": 3.96,
+      "Opportunités": 7.33,
       "Choix": 6.93,
       "Vécu": 2.84
     },
@@ -8521,8 +8521,8 @@
   },
   "Zuani": {
     "scores_globaux": {
-      "OppChoVec": 4.67,
-      "Opportunités": 5.88,
+      "OppChoVec": 4.26,
+      "Opportunités": 5.79,
       "Choix": 8.71,
       "Vécu": 3.12
     },
@@ -8545,8 +8545,8 @@
   },
   "San-Gavino-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 4.31,
-      "Opportunités": 3.36,
+      "OppChoVec": 3.93,
+      "Opportunités": 3.3,
       "Choix": 10.0,
       "Vécu": 3.57
     },
@@ -8569,8 +8569,8 @@
   },
   "Chisa": {
     "scores_globaux": {
-      "OppChoVec": 4.99,
-      "Opportunités": 4.64,
+      "OppChoVec": 4.55,
+      "Opportunités": 4.57,
       "Choix": 8.97,
       "Vécu": 5.35
     },
@@ -8593,8 +8593,8 @@
   },
   "Porta": {
     "scores_globaux": {
-      "OppChoVec": 3.67,
-      "Opportunités": 4.31,
+      "OppChoVec": 3.35,
+      "Opportunités": 4.25,
       "Choix": 9.41,
       "Vécu": 1.67
     },
@@ -8617,8 +8617,8 @@
   },
   "Île-Rousse": {
     "scores_globaux": {
-      "OppChoVec": 3.69,
-      "Opportunités": 8.91,
+      "OppChoVec": 3.35,
+      "Opportunités": 8.75,
       "Choix": 4.82,
       "Vécu": 1.81
     },

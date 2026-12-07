@@ -1,0 +1,408 @@
+﻿classe,dataset_custom_title,communes
+G,Agrégat des réseaux urbains et interurbains de Bretagne,880
+G,Agrégat des réseaux urbains et interurbains de Normandie,1049
+G,Agrégat des réseaux urbains et interurbains de la Région Pays de la Loire,842
+G,Agrégat des réseaux urbains et interurbains de la région Auvergne-Rhône-Alpes,1858
+G,Agrégat des réseaux urbains et interurbains de la région Centre-Val-de-Loire,962
+G,Agrégat des réseaux urbains et interurbains de la région Nouvelle Aquitaine,2083
+G,La Navette de la CC Sel et Vermois,5
+G,Navette SNGO! Giverny Vernon - Gare SNCF,2
+G,Navette centre-ville - QUB city,1
+G,Navette de Montbrison et de Saint Just Saint Rambert,4
+G,Navette interquartiers de Saint-Cyr-sur-Mer,1
+G,Navettes Paris - Saclay,24
+G,Navettes de la communauté de communes du Guillestrois et du Queyras,10
+G,"Réseau SNCF TGV, Intercités et TER",2700
+G,Réseau interurbain  - Corrèze (19),71
+G,Réseau interurbain  - Gironde (33),329
+G,Réseau interurbain - Charente (16),157
+G,Réseau interurbain - Creuse (23),93
+G,Réseau interurbain - Deux-Sèvres (79),130
+G,Réseau interurbain - Dordogne (24),128
+G,Réseau interurbain - Haute-Vienne (87),125
+G,Réseau interurbain - Landes (40),51
+G,Réseau interurbain - Lot-et-Garonne (47),55
+G,Réseau interurbain - Pyrénées-Atlantiques (64),135
+G,Réseau interurbain Aravis bus de l'Ain (01),13
+G,Réseau interurbain BreizhGo Car,552
+G,Réseau interurbain BreizhGo Car 35 (expérimentation),139
+G,Réseau interurbain BreizhGo TER,386
+G,Réseau interurbain Cars Région Express,125
+G,Réseau interurbain Corolis,53
+G,Réseau interurbain Express ZOU !,160
+G,Réseau interurbain Fluo Grand-Est - Ardennes (08),70
+G,Réseau interurbain Fluo Grand-Est - Aube (10),84
+G,Réseau interurbain Fluo Grand-Est - Bas-Rhin (67),175
+G,Réseau interurbain Fluo Grand-Est - Haut-Rhin (68),252
+G,Réseau interurbain Fluo Grand-Est - Haute-Marne (52),24
+G,Réseau interurbain Fluo Grand-Est - Marne (51),57
+G,Réseau interurbain Fluo Grand-Est - Meurthe-et-Moselle (54),516
+G,Réseau interurbain Fluo Grand-Est - Meuse (55),477
+G,Réseau interurbain Fluo Grand-Est - Moselle (57),683
+G,Réseau interurbain Fluo Grand-Est - Vosges (88),113
+G,Réseau interurbain Mobigo,913
+G,Réseau interurbain Nomad Car,992
+G,Réseau interurbain Rémi,962
+G,Réseau interurbain TIC,22
+G,Réseau interurbain TXIK TXAK,90
+G,Réseau interurbain Trains régionaux ZOU !,206
+G,Réseau interurbain ZOU - Transdev Rail Sud Intermétropole,11
+G,Réseau interurbain bus Proximité ZOU !,478
+G,Réseau interurbain de Corse du Sud (2A),76
+G,Réseau interurbain de Haute Corse (2B),74
+G,Réseau interurbain de l'Ain (01),213
+G,Réseau interurbain de l'Aisne (02),526
+G,Réseau interurbain de l'Allier (03),141
+G,Réseau interurbain de l'Ardèche (07),185
+G,Réseau interurbain de l'Isère (38),484
+G,Réseau interurbain de la Haute-Loire (43),111
+G,Réseau interurbain de la Haute-Savoie (74),134
+G,Réseau interurbain de la Loire (42),132
+G,Réseau interurbain de la Savoie (73),54
+G,Réseau interurbain de la Somme (80),571
+G,Réseau interurbain de la Vienne (86),92
+G,Réseau interurbain des Chemins de fer Corse,33
+G,Réseau interurbain du Cantal (15),79
+G,Réseau interurbain du Pas-de-Calais (62),489
+G,Réseau interurbain du Puy-de-Dôme (63),154
+G,Réseau interurbain et scolaire de l'Oise (60),712
+G,Réseau interurbain et scolaire de la Drôme (26),353
+G,Réseau interurbain et scolaire du Nord (59),561
+G,Réseau interurbain liO Occitanie,1657
+G,Réseaux interurbains Aléop - Pays de la Loire,866
+G,Réseaux urbains de la Métropole Aix-Marseille-Provence,89
+G,SNCF Transilien,416
+G,TAD ligne Arrens-Marsous - Lourdes,13
+G,TAD réseau AlloTIC,21
+G,TAD réseau CoqueliGO,12
+G,TAD réseau Tempo,26
+G,TAD zonal réseau Aléop - Pays de la Loire,509
+G,TAD zonal réseau TAO Orléans,23
+U,Agrégat des réseaux urbains et interurbains de Bretagne,268
+U,Agrégat des réseaux urbains et interurbains de Normandie,429
+U,Agrégat des réseaux urbains et interurbains de la Région Pays de la Loire,234
+U,Agrégat des réseaux urbains et interurbains de la région Auvergne-Rhône-Alpes,551
+U,Agrégat des réseaux urbains et interurbains de la région Centre-Val-de-Loire,320
+U,Réseau urbain A Balanina,20
+U,Réseau urbain A Berlina,8
+U,Réseau urbain A Citadina,1
+U,Réseau urbain AXO,15
+U,Réseau urbain AggloBus,20
+U,Réseau urbain Alesy,102
+U,Réseau urbain Alliance,4
+U,Réseau urbain Alégo,8
+U,Réseau urbain Amelys,16
+U,Réseau urbain Ametis,40
+U,Réseau urbain Amibus,1
+U,Réseau urbain Ar bus,3
+U,Réseau urbain Argentan Bus,2
+U,Réseau urbain Artis,46
+U,Réseau urbain Astrobus,54
+U,Réseau urbain Astuce,75
+U,Réseau urbain Azalys,43
+U,Réseau urbain BUSS,3
+U,Réseau urbain Bagnoles de l'Orne,1
+U,Réseau urbain Bandol - Sanary-sur-mer,3
+U,Réseau urbain Baïa,4
+U,Réseau urbain Bibus,9
+U,Réseau urbain Brévibus,2
+U,Réseau urbain Buss,36
+U,Réseau urbain Bybus,3
+U,Réseau urbain CA2BM,25
+U,Réseau urbain CABUS,36
+U,Réseau urbain CTS,31
+U,Réseau urbain CVL Mobilité,6
+U,Réseau urbain Calibus,28
+U,Réseau urbain Cap Cotentin,65
+U,Réseau urbain Cap’Bus,10
+U,Réseau urbain Cara'bus,35
+U,Réseau urbain Chamonix,4
+U,Réseau urbain Cherpa,1
+U,Réseau urbain Choletbus,26
+U,Réseau urbain Citéa,72
+U,Réseau urbain Citéline,50
+U,Réseau urbain Cmonbus,18
+U,Réseau urbain Colibri,49
+U,Réseau urbain Compagnie d'Autobus de Monaco,4
+U,Réseau urbain Coralie,9
+U,Réseau urbain Corolis,2
+U,Réseau urbain Cosibus,4
+U,Réseau urbain Couralin,8
+U,Réseau urbain Côte&Bus,20
+U,Réseau urbain DK'BUS,18
+U,Réseau urbain DeepMob,3
+U,Réseau urbain Dinamo,26
+U,Réseau urbain Distribus,56
+U,Réseau urbain DiviaMobilités,23
+U,Réseau urbain ECLA Mobilité,3
+U,Réseau urbain ELSA,12
+U,Réseau urbain ENVIBUS,14
+U,Réseau urbain EVA'D,21
+U,Réseau urbain Elios,8
+U,Réseau urbain Envia,8
+U,Réseau urbain Evalys,4
+U,Réseau urbain Eveole,59
+U,Réseau urbain Evidence,5
+U,Réseau urbain F'Bus,10
+U,Réseau urbain Fablio,10
+U,Réseau urbain Ficibus,1
+U,Réseau urbain Figeac - Le Bus,1
+U,Réseau urbain Filibus,60
+U,Réseau urbain Forbus,19
+U,Réseau urbain GPSO,7
+U,Réseau urbain Ginko,67
+U,Réseau urbain Glazgo,4
+U,Réseau urbain Grand Reims Mobilités,62
+U,Réseau urbain Grandole Mobilités,48
+U,Réseau urbain Gratibus,4
+U,Réseau urbain Hilagobus et Gillobus,14
+U,Réseau urbain Hobus,4
+U,Réseau urbain Hop Bus,25
+U,Réseau urbain Hoplà,19
+U,Réseau urbain Horizon,14
+U,Réseau urbain Idelis,20
+U,Réseau urbain Illygo,30
+U,Réseau urbain Imagine,6
+U,Réseau urbain Impulsyon,14
+U,Réseau urbain Intercom,25
+U,Réseau urbain Irigo,33
+U,Réseau urbain Isibus,3
+U,Réseau urbain Izilo,29
+U,Réseau urbain Jybus,12
+U,Réseau urbain Kicéo,37
+U,Réseau urbain L'Agglo en Bus,2
+U,Réseau urbain L'va,40
+U,Réseau urbain La Croix Valmer,1
+U,Réseau urbain La Navette (Gaillac),2
+U,Réseau urbain La Navette (Graulhet),1
+U,Réseau urbain La Navette Oloron Sainte-Marie,9
+U,Réseau urbain Le Bus,55
+U,Réseau urbain Le Bus de la Ville d’Amboise,2
+U,Réseau urbain Le Fil,29
+U,Réseau urbain Le Met',49
+U,Réseau urbain Le Passe Pont,1
+U,Réseau urbain Le Rayol Canadel sur Mer,1
+U,Réseau urbain Le SIT,14
+U,Réseau urbain Le TACO,2
+U,Réseau urbain Le Vib',1
+U,Réseau urbain LiA,38
+U,Réseau urbain Lib'Bus,1
+U,Réseau urbain Libellus,10
+U,Réseau urbain Libéo,11
+U,Réseau urbain Lignes d'Azur,48
+U,Réseau urbain Lila Presqu'ile,19
+U,Réseau urbain Linead,87
+U,Réseau urbain Linggo En Ville,2
+U,Réseau urbain Linéotim,26
+U,Réseau urbain Lislenbus,2
+U,Réseau urbain Lunéo,4
+U,Réseau urbain Lyneo,46
+U,Réseau urbain Léo,26
+U,Réseau urbain MAT,18
+U,Réseau urbain Maelis,18
+U,Réseau urbain Marinéo,22
+U,Réseau urbain May'bus,1
+U,Réseau urbain Mistral,14
+U,Réseau urbain Mobi,62
+U,Réseau urbain Mobivie,6
+U,Réseau urbain MonRéZO,10
+U,Réseau urbain Montelibus,32
+U,Réseau urbain Mouv'enbus,30
+U,Réseau urbain Mouvéo,29
+U,Réseau urbain Move,15
+U,Réseau urbain Muvitarra,3
+U,Réseau urbain Möbius,38
+U,Réseau urbain Naolib,26
+U,Réseau urbain Navette Grimaud,1
+U,Réseau urbain Navette Ramatuelle,1
+U,Réseau urbain Navette Saint-Tropez,2
+U,Réseau urbain Nemus,3
+U,Réseau urbain Neobus,1
+U,Réseau urbain Nosbus,2
+U,Réseau urbain Néva,15
+U,Réseau urbain Ogalo,46
+U,Réseau urbain Oléane,5
+U,Réseau urbain Ondéa,34
+U,Réseau urbain Optymo,106
+U,Réseau urbain Orizo,18
+U,Réseau urbain Palmbus,11
+U,Réseau urbain Pass'O,1
+U,Réseau urbain PassThelle Bus,47
+U,Réseau urbain Pastel,6
+U,Réseau urbain PondiBUS,3
+U,Réseau urbain Pybus,1
+U,Réseau urbain Péribus,38
+U,Réseau urbain Qub,15
+U,Réseau urbain R'Bus,24
+U,Réseau urbain REZO'BUS,5
+U,Réseau urbain RLV Mobilités,15
+U,Réseau urbain RTCA,24
+U,Réseau urbain RespiRé,10
+U,Réseau urbain Rezo,6
+U,Réseau urbain Rhônexpress,4
+U,Réseau urbain Ritmo,24
+U,Réseau urbain Riv'Connect,12
+U,Réseau urbain Ruban,24
+U,Réseau urbain Rubis,22
+U,Réseau urbain Réso,2
+U,Réseau urbain SETRAM,22
+U,Réseau urbain SITAC,62
+U,Réseau urbain SNgo!,11
+U,Réseau urbain STAR,46
+U,Réseau urbain STAS,59
+U,Réseau urbain SUB - Nancy,25
+U,Réseau urbain SURF,6
+U,Réseau urbain Sablons Bus,11
+U,Réseau urbain Sarlat Bus,2
+U,Réseau urbain Saônibus,28
+U,Réseau urbain Sibra,42
+U,Réseau urbain Solea,41
+U,Réseau urbain Soléa,41
+U,Réseau urbain Stan,21
+U,Réseau urbain Star,28
+U,Réseau urbain Sylvia,72
+U,Réseau urbain Synchro Bus,38
+U,Réseau urbain Sète Agglopole Mobilité,12
+U,Réseau urbain T'MM,20
+U,Réseau urbain T2C,25
+U,Réseau urbain TAC,90
+U,Réseau urbain TADAO,154
+U,Réseau urbain TAG,53
+U,Réseau urbain TAO,25
+U,Réseau urbain TBK,25
+U,Réseau urbain TCAT,44
+U,Réseau urbain TCL,105
+U,Réseau urbain TCVO,1
+U,Réseau urbain TEA,1
+U,Réseau urbain TEDbus,21
+U,Réseau urbain TGL,24
+U,Réseau urbain TIC,7
+U,Réseau urbain TIG,11
+U,Réseau urbain TLP,19
+U,Réseau urbain TMA,3
+U,Réseau urbain TOHM,2
+U,Réseau urbain TRACE,14
+U,Réseau urbain TUB,73
+U,Réseau urbain TUC,55
+U,Réseau urbain TUD,1
+U,Réseau urbain TUL,12
+U,Réseau urbain TUM,3
+U,Réseau urbain TUS,14
+U,Réseau urbain TaM,33
+U,Réseau urbain Tam,1
+U,Réseau urbain Tango,41
+U,Réseau urbain Tanlib,22
+U,Réseau urbain Tanéo,19
+U,Réseau urbain Tempo Bus,15
+U,Réseau urbain Ticéa,11
+U,Réseau urbain Tilt,24
+U,Réseau urbain Tisséo,93
+U,Réseau urbain Titus,5
+U,Réseau urbain Tougo,49
+U,Réseau urbain Tout'enbus,12
+U,Réseau urbain Trans'CoVe,27
+U,Réseau urbain Transavold,18
+U,Réseau urbain Transcom,5
+U,Réseau urbain Transports Montalbanais,14
+U,Réseau urbain Transports du Pays Voironnais,37
+U,Réseau urbain Transp’Or,16
+U,Réseau urbain Transurbain,10
+U,Réseau urbain Transvilles,78
+U,Réseau urbain TréMA,30
+U,Réseau urbain Tréma,34
+U,Réseau urbain TuT,2
+U,Réseau urbain Tudbus,5
+U,Réseau urbain UGGO,51
+U,Réseau urbain Vaï Embrun,2
+U,Réseau urbain Via Bastia,8
+U,Réseau urbain Vikibus,4
+U,Réseau urbain Villéo Retzéo,2
+U,Réseau urbain Vitalis,40
+U,Réseau urbain Vitobus,6
+U,Réseau urbain Yégo,19
+U,Réseau urbain Yélo,29
+U,Réseau urbain Zest,14
+U,Réseau urbain Zoom,52
+U,Réseau urbain agglo'Bus,2
+U,Réseau urbain beeMob,16
+U,Réseau urbain de la 3CM,9
+U,Réseau urbain de la CC Jalle Eau Bourde,5
+U,Réseau urbain de la CC Montesquieu,9
+U,Réseau urbain du Grand Albigeois,17
+U,Réseau urbain du Pays de Gex,2
+U,Réseau urbain et interurbain Aire’MOB,7
+U,Réseau urbain et interurbain Altigo,13
+U,Réseau urbain et interurbain Trans'Agglo,25
+U,Réseau urbain et interurbain du Grand Narbonne,39
+U,Réseau urbain et périurbain Fil Bleu,25
+U,Réseau urbain et scolaire Agglobus,10
+U,Réseau urbain et scolaire CoqueliGO,32
+U,Réseau urbain et scolaire Guingamp-Paimpol Mobilité,8
+U,Réseau urbain et scolaire SEMO,31
+U,Réseau urbain et scolaire STRAN,10
+U,Réseau urbain et scolaire Sankéo,42
+U,Réseau urbain et scolaire Sillages,24
+U,Réseau urbain et scolaire T'CAP,49
+U,Réseau urbain et scolaire TBM,34
+U,Réseau urbain et suburbain TaM,33
+U,Réseau urbain ilévia,95
+U,Réseau urbain l'Bus,2
+U,Réseau urbain ligne Cogolin,1
+U,Réseau urbain moova,23
+U,Réseau urbain évolitY,33
+U,Réseaux urbain MOCA,3
+U,Réseaux urbains de la Métropole Aix-Marseille-Provence,84
+U,Réseaux urbains et interurbains d'Île-de-France Mobilités (IDFM),1360
+X,Agrégat des réseaux urbains et interurbains de Bretagne,16
+X,Agrégat des réseaux urbains et interurbains de Normandie,20
+X,Agrégat des réseaux urbains et interurbains de la Région Pays de la Loire,20
+X,Agrégat des réseaux urbains et interurbains de la région Auvergne-Rhône-Alpes,1
+X,Bacs de Loire en Loire-Atlantique (44),2
+X,Lignes de covoiturage M covoit' Lignes+,26
+X,Lignes estivales Andemu,6
+X,Lignes maritimes de Corse du Sud,3
+X,Navette Aéroport de Bordeaux,2
+X,Navette estivale CVL Mobilité,1
+X,Navette estivale Corté - vallée de la Restonica,1
+X,Navette estivale réseau Vaï,1
+X,Navette estivale îles des Glénan,2
+X,Navette hivernale Méribus,1
+X,Navettes Bagnères-de-Bigorre - La Mongie,4
+X,Navettes Tignes,1
+X,Navettes Val d'Isère,2
+X,Navettes estivales réseau DIGO,10
+X,Navettes hivernales Skibus,3
+X,Navettes hivernales réseau Vaï,9
+X,Navettes saisonnières Cœur de Tarentaise,1
+X,Navettes saisonnières Transaltitude - Isère,4
+X,Navettes saisonnières Valmobus,3
+X,Navettes station Tignes,2
+X,Navettes station Val d'Isère,2
+X,Programme des vols Finist'Air,2
+X,Réseau européen AVE Renfe,9
+X,Réseau européen BlaBlaCar Bus,319
+X,Réseau européen Eurostar,10
+X,Réseau européen FlixBus et FlixTrain,177
+X,Réseau interurbain - Charente-Maritime (17),1
+X,Réseau interurbain BreizhGo Bateaux,16
+X,Réseau maritime - Gironde (33),2
+X,Réseau maritime Bacs de Seine,15
+X,Réseau maritime Corsica Ferries,5
+X,Réseau maritime Yeu-Continent,2
+X,Réseau national Trenitalia France,16
+X,Réseau scolaire REDON Agglomération,31
+X,Réseau scolaire Scolaris,40
+X,Réseau scolaire Start,31
+X,Réseau scolaire TCL,91
+X,Réseau scolaire Tempo Bus,33
+X,Réseau scolaire de Flers,44
+X,Réseau scolaire de Pas-de-Calais (62),748
+X,Réseau scolaire de l'Aisne (02),724
+X,Réseau scolaire de la Somme (80),743
+X,Réseau scolaire interurbain ZOU !,673
+X,Réseau urbain estival Biscabus,1
+X,Réseau urbain estival Cavalaire,2
+X,Réseau urbain hivernal Cavalaire,2
+X,Réseaux urbains de la Métropole Aix-Marseille-Provence,394
+X,Téléphérique de la Bastille - Bulles de Grenoble,1
+X,Téléphérique du Mont Faron,1

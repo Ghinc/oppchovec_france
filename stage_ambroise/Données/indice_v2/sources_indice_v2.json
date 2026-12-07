@@ -4,7 +4,7 @@
  "sources": {
   "Opp1": "INSEE, recensement 2023, base communale Diplômes - Formation (base_cc_diplomes_formation_2023), mise en ligne le 25/06/2026",
   "Opp2": "INSEE, recensement 2023, base communale Évolution et structure de la population (base_cc_evol_struct_pop_2023) pour les résidents (nuit) et les retraités ; fichier détail Mobilités professionnelles (RP2023_mobpro) pour les actifs occupés à leur commune de travail (jour)",
-  "Opp3": "INSEE, recensement 2023, base communale Logement (ménages avec voiture) ; accès au train ou au car : arrêts des réseaux interurbains de Corse-du-Sud et de Haute-Corse (export « Arrêts de transport en France » du Point d'accès national, 13 janvier 2026) et gares desservies des chemins de fer de la Corse (fichier GTFS du 3 mars 2026) ; réseaux de bus urbains réguliers : Muvitarra, Via Bastia, A Citadina, A Balanina (transport.data.gouv.fr), sélection faite par la doctorante",
+  "Opp3": "INSEE, recensement 2023, base communale Logement (ménages avec voiture) ; accès au train ou au car : arrêts des réseaux interurbains de Corse-du-Sud et de Haute-Corse (export « Arrêts de transport en France » du Point d'accès national, 13 janvier 2026) et gares desservies des chemins de fer de la Corse (fichier GTFS du 3 mars 2026) ; réseaux de bus urbains réguliers : arrêts de Muvitarra, Via Bastia, A Citadina, A Berlina et A Balanina (export « Arrêts de transport en France » du Point d'accès national, 9 septembre 2025), couronne comprise",
   "Opp4": "ARCEP, couvertures théoriques 4G T4 2024 (4 opérateurs) x grille de population INSEE Filosofi 200 m (2021) ; ARCEP « Ma connexion internet » T4 2024, offres filaires (commune_debit_filaire, commune_techno)",
   "Cho1": "INSEE, population municipale en QPV 2024 (pop_reference_communales_QPV24, référence 1er janvier 2020, publiée le 10/07/2025) / population municipale 2020 (séries historiques de population, base-pop-historiques-1876-2023)",
   "Cho2": "INSEE, recensement 2023, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge)",
@@ -16,7 +16,7 @@
  "millesimes": {
   "Opp1": "2023",
   "Opp2": "2023",
-  "Opp3": "voiture 2023 ; arrêts janvier-mars 2026",
+  "Opp3": "voiture 2023 ; arrêts septembre 2025 (bus urbains), janvier-mars 2026 (cars, trains)",
   "Opp4": "T4 2024",
   "Cho1": "QPV 2024 (population au 1er janvier 2020)",
   "Cho2": "2023",
@@ -1662,10 +1662,10 @@
     "j7": 505.98173
    },
    "Opp3": {
-    "valeur": 0.6376135299175602,
+    "valeur": 0.9709468632508935,
     "voiture": 91.28405897526805,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 18,
     "gares": []
    },
@@ -2463,10 +2463,10 @@
     "j7": 99.40925
    },
    "Opp3": {
-    "valeur": 0.6346320540839017,
+    "valeur": 0.967965387417235,
     "voiture": 90.38961622517049,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 1,
     "gares": [
      "Le Regino (PL)"
@@ -3711,10 +3711,10 @@
     "j7": 33.73469
    },
    "Opp3": {
-    "valeur": 0.3274854136315453,
+    "valeur": 0.6608187469648786,
     "voiture": 98.24562408946359,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -5849,10 +5849,10 @@
     "j7": 347.59977
    },
    "Opp3": {
-    "valeur": 0.6491770607899746,
+    "valeur": 0.9825103941233081,
     "voiture": 94.75311823699239,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 5,
     "gares": []
    },
@@ -8521,10 +8521,10 @@
     "j7": 321.44279
    },
    "Opp3": {
-    "valeur": 0.3041448426704981,
+    "valeur": 0.6374781760038314,
     "voiture": 91.24345280114943,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -8788,10 +8788,10 @@
     "j7": 550.31371
    },
    "Opp3": {
-    "valeur": 0.30649824069012294,
+    "valeur": 0.6398315740234563,
     "voiture": 91.94947220703689,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -9240,10 +9240,10 @@
     "j7": 83.78678
    },
    "Opp3": {
-    "valeur": 0.649766125616473,
+    "valeur": 0.9830994589498063,
     "voiture": 94.92983768494189,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 1,
     "gares": []
    },
@@ -10500,10 +10500,10 @@
     "j7": 80.39991
    },
    "Opp3": {
-    "valeur": 0.301360754845943,
+    "valeur": 0.6346940881792763,
     "voiture": 90.40822645378289,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -10767,10 +10767,10 @@
     "j7": 52.42119
    },
    "Opp3": {
-    "valeur": 0.6433994825303457,
+    "valeur": 0.976732815863679,
     "voiture": 93.01984475910372,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 9,
     "gares": [
      "Palasca (PL)"
@@ -12996,10 +12996,10 @@
     "j7": 329.19808
    },
    "Opp3": {
-    "valeur": 0.32266816992184505,
+    "valeur": 0.6560015032551784,
     "voiture": 96.8004509765535,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -14333,10 +14333,10 @@
     "j7": 760.35571
    },
    "Opp3": {
-    "valeur": 0.6323381457699874,
+    "valeur": 0.9656714791033206,
     "voiture": 89.70144373099619,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 9,
     "gares": []
    },
@@ -15401,10 +15401,10 @@
     "j7": 58.04839
    },
    "Opp3": {
-    "valeur": 0.30952378532396646,
+    "valeur": 0.6428571186572998,
     "voiture": 92.85713559718994,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -15490,10 +15490,10 @@
     "j7": 37.07317
    },
    "Opp3": {
-    "valeur": 0.6533333306000001,
+    "valeur": 0.9866666639333334,
     "voiture": 95.99999918000003,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": [
      "Novella (PL)"
@@ -16562,10 +16562,10 @@
     "j7": 61.22648
    },
    "Opp3": {
-    "valeur": 0.30217822117975873,
+    "valeur": 0.635511554513092,
     "voiture": 90.65346635392763,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -16740,10 +16740,10 @@
     "j7": 780.9296
    },
    "Opp3": {
-    "valeur": 0.317791688725989,
+    "valeur": 0.6511250220593223,
     "voiture": 95.33750661779669,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -17007,10 +17007,10 @@
     "j7": 1578.90562
    },
    "Opp3": {
-    "valeur": 0.6494045967888188,
+    "valeur": 0.982737930122152,
     "voiture": 94.82137903664561,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 2,
     "gares": [
      "Biguglia",
@@ -17815,10 +17815,10 @@
     "j7": 223.0
    },
    "Opp3": {
-    "valeur": 0.638095238095238,
+    "valeur": 0.9714285714285714,
     "voiture": 91.42857142857143,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 3,
     "gares": []
    },
@@ -18527,10 +18527,10 @@
     "j7": 182.0
    },
    "Opp3": {
-    "valeur": 0.28154050464807434,
+    "valeur": 0.6148738379814077,
     "voiture": 84.4621513944223,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -20047,10 +20047,10 @@
     "j7": 203.15964
    },
    "Opp3": {
-    "valeur": 0.6254142447498902,
+    "valeur": 0.9587475780832234,
     "voiture": 87.62427342496704,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 3,
     "gares": []
    },
@@ -20670,10 +20670,10 @@
     "j7": 776.2275
    },
    "Opp3": {
-    "valeur": 0.6507238785948687,
+    "valeur": 0.9840572119282021,
     "voiture": 95.2171635784606,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 10,
     "gares": []
    },
@@ -21738,10 +21738,10 @@
     "j7": 627.80077
    },
    "Opp3": {
-    "valeur": 0.6446961683903963,
+    "valeur": 0.9780295017237296,
     "voiture": 93.40885051711889,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": [
      "Camping Monticello"
@@ -22452,10 +22452,10 @@
     "j7": 1332.0
    },
    "Opp3": {
-    "valeur": 0.6426867096158434,
+    "valeur": 0.9760200429491768,
     "voiture": 92.80601288475305,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 3,
     "gares": [
      "Furiani",
@@ -23085,10 +23085,10 @@
     "j7": 315.0
    },
    "Opp3": {
-    "valeur": 0.6535269709543569,
+    "valeur": 0.9868603042876902,
     "voiture": 96.05809128630706,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 3,
     "gares": [
      "Bodri",
@@ -23177,10 +23177,10 @@
     "j7": 78.0
    },
    "Opp3": {
-    "valeur": 0.2868217054263566,
+    "valeur": 0.62015503875969,
     "voiture": 86.04651162790698,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -24959,10 +24959,10 @@
     "j7": 164.09188
    },
    "Opp3": {
-    "valeur": 0.6424456674238656,
+    "valeur": 0.9757790007571989,
     "voiture": 92.73370022715969,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 1,
     "gares": [
      "PK 79+800"
@@ -25495,10 +25495,10 @@
     "j7": 577.0066
    },
    "Opp3": {
-    "valeur": 0.647367301467515,
+    "valeur": 0.9807006348008483,
     "voiture": 94.21019044025448,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": [
      "Caldaniccia",
@@ -26124,10 +26124,10 @@
     "j7": 352.0
    },
    "Opp3": {
-    "valeur": 0.6350028785261946,
+    "valeur": 0.968336211859528,
     "voiture": 90.50086355785838,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 1,
     "gares": []
    },
@@ -26660,10 +26660,10 @@
     "j7": 88.43945
    },
    "Opp3": {
-    "valeur": 0.30122360489724115,
+    "valeur": 0.6345569382305745,
     "voiture": 90.36708146917233,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -28798,10 +28798,10 @@
     "j7": 35.0
    },
    "Opp3": {
-    "valeur": 0.3177083333333333,
+    "valeur": 0.6510416666666666,
     "voiture": 95.3125,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -28976,10 +28976,10 @@
     "j7": 415.97147
    },
    "Opp3": {
-    "valeur": 0.652718704571122,
+    "valeur": 0.9860520379044554,
     "voiture": 95.8156113713366,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 3,
     "gares": []
    },
@@ -29512,10 +29512,10 @@
     "j7": 981.6409
    },
    "Opp3": {
-    "valeur": 0.3026640442501416,
+    "valeur": 0.635997377583475,
     "voiture": 90.79921327504248,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -30146,10 +30146,10 @@
     "j7": 13.45098
    },
    "Opp3": {
-    "valeur": 0.6555556056689332,
+    "valeur": 0.9888889390022665,
     "voiture": 96.66668170067994,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 1,
     "gares": []
    },
@@ -30235,10 +30235,10 @@
     "j7": 62.19745
    },
    "Opp3": {
-    "valeur": 0.6245210830566671,
+    "valeur": 0.9578544163900005,
     "voiture": 87.35632491700015,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 3,
     "gares": []
    },
@@ -31481,10 +31481,10 @@
     "j7": 893.01217
    },
    "Opp3": {
-    "valeur": 0.3034838106106827,
+    "valeur": 0.636817143944016,
     "voiture": 91.04514318320481,
     "g": 0,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": []
    },
@@ -31837,10 +31837,10 @@
     "j7": 93.0
    },
    "Opp3": {
-    "valeur": 0.6302083333333334,
+    "valeur": 0.9635416666666666,
     "voiture": 89.0625,
     "g": 1,
-    "bus": 0,
+    "bus": 1,
     "arrets_car": 0,
     "gares": [
      "Belgodere"

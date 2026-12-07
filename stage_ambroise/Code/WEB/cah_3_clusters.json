@@ -14,2549 +14,2549 @@
   "clusters": {
     "Cristinacce": {
       "cluster": 1,
-      "Score_Opp": 5.100421631706933,
+      "Score_Opp": 5.010551251795736,
       "Score_Cho": 10.0,
       "Score_Vec": 4.858204512506022,
-      "OppChoVec": 6.000846955795556
+      "OppChoVec": 5.464339304175821
     },
     "Bastelica": {
       "cluster": 1,
-      "Score_Opp": 4.250942913824138,
+      "Score_Opp": 4.187550145416382,
       "Score_Cho": 8.318250165294648,
       "Score_Vec": 4.321725430758738,
-      "OppChoVec": 3.767102955497497
+      "OppChoVec": 3.437749939506425
     },
     "Quenza": {
       "cluster": 1,
-      "Score_Opp": 5.539331265853211,
+      "Score_Opp": 5.443464043503723,
       "Score_Cho": 7.5669628281933585,
       "Score_Vec": 3.920996190514994,
-      "OppChoVec": 3.851139804360717
+      "OppChoVec": 3.50591574720627
     },
     "Chiatra": {
-      "cluster": 1,
-      "Score_Opp": 5.862414470298686,
+      "cluster": 3,
+      "Score_Opp": 5.774238818563955,
       "Score_Cho": 7.696934421607229,
       "Score_Vec": 7.2493018862489125,
-      "OppChoVec": 5.747328861253935
+      "OppChoVec": 5.241960001379994
     },
     "Ogliastro": {
       "cluster": 1,
-      "Score_Opp": 5.813700420011624,
+      "Score_Opp": 5.725506810098149,
       "Score_Cho": 9.419737778772578,
       "Score_Vec": 1.781708192972563,
-      "OppChoVec": 4.711568231692888
+      "OppChoVec": 4.2974140680025155
     },
     "Frasseto": {
       "cluster": 1,
-      "Score_Opp": 7.502221304213892,
+      "Score_Opp": 7.377634880496705,
       "Score_Cho": 9.589195750884453,
       "Score_Vec": 3.670715590413831,
-      "OppChoVec": 7.025373908656159
+      "OppChoVec": 6.396505926089459
     },
     "Serriera": {
       "cluster": 1,
-      "Score_Opp": 4.8096882184121705,
+      "Score_Opp": 4.724727603255449,
       "Score_Cho": 8.439064600601593,
       "Score_Vec": 2.776332859248888,
-      "OppChoVec": 3.601009720056356
+      "OppChoVec": 3.278663468121303
     },
     "Valle-di-Mezzana": {
-      "cluster": 2,
-      "Score_Opp": 6.677736463073632,
+      "cluster": 3,
+      "Score_Opp": 6.576320151981232,
       "Score_Cho": 7.7161050816506025,
       "Score_Vec": 5.957522348586912,
-      "OppChoVec": 5.738545876390205
+      "OppChoVec": 5.233010617170473
     },
     "Lozzi": {
       "cluster": 1,
-      "Score_Opp": 7.164231604127358,
+      "Score_Opp": 7.05722163240066,
       "Score_Cho": 9.566159998597596,
       "Score_Vec": 3.8741526152760657,
-      "OppChoVec": 6.794511266412185
+      "OppChoVec": 6.196700216125568
     },
     "Sant'Andréa-di-Bozio": {
       "cluster": 1,
-      "Score_Opp": 4.048119689383684,
+      "Score_Opp": 3.98814452410042,
       "Score_Cho": 10.0,
       "Score_Vec": 4.887889259836392,
-      "OppChoVec": 5.294714539891911
+      "OppChoVec": 4.83041854799322
     },
     "Balogna": {
       "cluster": 1,
-      "Score_Opp": 2.7171789125102084,
+      "Score_Opp": 2.676676444838792,
       "Score_Cho": 8.885897431641604,
       "Score_Vec": 4.128733565501569,
-      "OppChoVec": 3.3012893136471604
+      "OppChoVec": 3.0134060991206173
     },
     "Campo": {
       "cluster": 1,
-      "Score_Opp": 8.263562675833553,
+      "Score_Opp": 8.125928172729955,
       "Score_Cho": 9.739208538482828,
       "Score_Vec": 3.4359753214592197,
-      "OppChoVec": 7.78439262444987
+      "OppChoVec": 7.08587810420463
     },
     "Foce": {
-      "cluster": 2,
-      "Score_Opp": 6.964817003244228,
+      "cluster": 3,
+      "Score_Opp": 6.859380297492997,
       "Score_Cho": 8.689217771439262,
       "Score_Vec": 5.47258615589413,
-      "OppChoVec": 6.586113061437971
+      "OppChoVec": 6.00565089090945
     },
     "Pietrosella": {
-      "cluster": 2,
-      "Score_Opp": 7.027754677314021,
+      "cluster": 3,
+      "Score_Opp": 6.921209656497264,
       "Score_Cho": 8.622588036611656,
       "Score_Vec": 5.691339407006295,
-      "OppChoVec": 6.6926073928917855
+      "OppChoVec": 6.1025641507293
     },
     "Propriano": {
-      "cluster": 3,
-      "Score_Opp": 8.016544386534253,
+      "cluster": 2,
+      "Score_Opp": 7.88355933335832,
       "Score_Cho": 5.585718510114138,
       "Score_Vec": 1.9785290127460997,
-      "OppChoVec": 3.532427616910492
+      "OppChoVec": 3.2137202393739015
     },
     "Zérubia": {
       "cluster": 1,
-      "Score_Opp": 4.528028533427205,
+      "Score_Opp": 4.459396783600072,
       "Score_Cho": 9.447371281038869,
       "Score_Vec": 2.689064726111481,
-      "OppChoVec": 4.197284150659144
+      "OppChoVec": 3.829172001812575
     },
     "Linguizzetta": {
-      "cluster": 3,
-      "Score_Opp": 7.695000262232168,
+      "cluster": 2,
+      "Score_Opp": 7.565993763620896,
       "Score_Cho": 3.9605736040903112,
       "Score_Vec": 2.8104170515962053,
-      "OppChoVec": 2.570809637250063
+      "OppChoVec": 2.337569123360964
     },
     "Piedicorte-di-Gaggio": {
       "cluster": 1,
-      "Score_Opp": 3.4310461249955977,
+      "Score_Opp": 3.379752670577268,
       "Score_Cho": 6.905274656662865,
       "Score_Vec": 1.3298075529244282,
-      "OppChoVec": 1.3644464068872333
+      "OppChoVec": 1.2478421445667425
     },
     "Brando": {
-      "cluster": 2,
-      "Score_Opp": 8.589647871748893,
+      "cluster": 3,
+      "Score_Opp": 9.721883334730686,
       "Score_Cho": 9.000776805923877,
       "Score_Vec": 6.496571833447444,
-      "OppChoVec": 9.003303943392124
+      "OppChoVec": 9.505535811347901
     },
     "Pancheraccia": {
       "cluster": 1,
-      "Score_Opp": 3.275158769615165,
+      "Score_Opp": 3.22576258776391,
       "Score_Cho": 7.6067771077868045,
       "Score_Vec": 3.3573904006797206,
-      "OppChoVec": 2.3616195247288756
+      "OppChoVec": 2.156564876087896
     },
     "Aiti": {
-      "cluster": 1,
-      "Score_Opp": 4.637120410794722,
+      "cluster": 3,
+      "Score_Opp": 4.553873400926857,
       "Score_Cho": 7.421063381308178,
       "Score_Vec": 7.300938274686807,
-      "OppChoVec": 4.6781047715723245
+      "OppChoVec": 4.259537049865544
     },
     "Bustanico": {
       "cluster": 1,
-      "Score_Opp": 4.73958924760251,
+      "Score_Opp": 4.667907340981138,
       "Score_Cho": 8.778395358567337,
       "Score_Vec": 4.036790032577082,
-      "OppChoVec": 4.3179242672763545
+      "OppChoVec": 3.9391506260263136
     },
     "Cagnano": {
-      "cluster": 1,
-      "Score_Opp": 7.804641610694786,
+      "cluster": 3,
+      "Score_Opp": 7.674731667082631,
       "Score_Cho": 8.904158214458068,
       "Score_Vec": 4.146657327731928,
-      "OppChoVec": 6.880019201893405
+      "OppChoVec": 6.263159126912593
     },
     "Corscia": {
       "cluster": 1,
-      "Score_Opp": 6.649342588236259,
+      "Score_Opp": 6.537734077499604,
       "Score_Cho": 9.245188956490106,
       "Score_Vec": 3.489312092786259,
-      "OppChoVec": 5.884218669297773
+      "OppChoVec": 5.357735470565174
     },
     "Monte": {
-      "cluster": 3,
-      "Score_Opp": 6.602053437200851,
+      "cluster": 2,
+      "Score_Opp": 6.5026565610878615,
       "Score_Cho": 5.228707696020484,
       "Score_Vec": 3.4291755553664616,
-      "OppChoVec": 2.779004432700758
+      "OppChoVec": 2.5362705158726313
     },
     "Porri": {
       "cluster": 1,
-      "Score_Opp": 6.3753186593702775,
+      "Score_Opp": 6.278679193332336,
       "Score_Cho": 9.447370474404082,
       "Score_Vec": 5.159294290571237,
-      "OppChoVec": 6.6284046315744005
+      "OppChoVec": 6.04431961207514
     },
     "Porta": {
       "cluster": 1,
-      "Score_Opp": 4.309352902038389,
+      "Score_Opp": 4.245063045873332,
       "Score_Cho": 9.405213915247582,
       "Score_Vec": 1.6664457597959292,
-      "OppChoVec": 3.665601927686298
+      "OppChoVec": 3.3452110033190356
     },
     "Speloncato": {
-      "cluster": 1,
-      "Score_Opp": 8.10313441929209,
+      "cluster": 3,
+      "Score_Opp": 9.242760698452013,
       "Score_Cho": 8.45574402603318,
       "Score_Vec": 3.7292172500689524,
-      "OppChoVec": 6.550370140731292
+      "OppChoVec": 7.124568005935031
     },
     "Cognocoli-Monticchi": {
       "cluster": 1,
-      "Score_Opp": 5.213847147305634,
+      "Score_Opp": 5.122235905049164,
       "Score_Cho": 8.74674800899231,
       "Score_Vec": 4.857302309342001,
-      "OppChoVec": 4.969366236434814
+      "OppChoVec": 4.524491177088988
     },
     "Villanova": {
-      "cluster": 2,
-      "Score_Opp": 7.105763473445423,
+      "cluster": 3,
+      "Score_Opp": 6.998205027942043,
       "Score_Cho": 8.853169712200282,
       "Score_Vec": 7.082632748522039,
-      "OppChoVec": 7.74280730685806
+      "OppChoVec": 7.059862156355882
     },
     "Mausoléo": {
-      "cluster": 2,
-      "Score_Opp": 7.210246298795736,
+      "cluster": 3,
+      "Score_Opp": 7.088375136011989,
       "Score_Cho": 9.107290022422555,
       "Score_Vec": 6.123269851758516,
-      "OppChoVec": 7.541197316663028
+      "OppChoVec": 6.865289908304644
     },
     "Osani": {
-      "cluster": 1,
-      "Score_Opp": 5.974636851353376,
+      "cluster": 3,
+      "Score_Opp": 5.87380338421857,
       "Score_Cho": 8.15371499403182,
       "Score_Vec": 4.261106544681904,
-      "OppChoVec": 4.760012264226015
+      "OppChoVec": 4.334559014059708
     },
     "Aghione": {
-      "cluster": 3,
-      "Score_Opp": 4.912033365419888,
+      "cluster": 2,
+      "Score_Opp": 4.837678861539224,
       "Score_Cho": 3.1083713332174883,
       "Score_Vec": 2.3021813020554447,
-      "OppChoVec": 0.3652112196827808
+      "OppChoVec": 0.336518491040902
     },
     "Casabianca": {
       "cluster": 1,
-      "Score_Opp": 4.479084065425321,
+      "Score_Opp": 4.411340462508314,
       "Score_Cho": 8.935303677590673,
       "Score_Vec": 2.1493203438360684,
-      "OppChoVec": 3.5597761373997114
+      "OppChoVec": 3.248216211125567
     },
     "Focicchia": {
       "cluster": 1,
-      "Score_Opp": 3.634629012321145,
+      "Score_Opp": 3.5797288622378014,
       "Score_Cho": 10.0,
       "Score_Vec": 2.0141756049236568,
-      "OppChoVec": 3.878830300890339
+      "OppChoVec": 3.5393141770262453
     },
     "Luri": {
-      "cluster": 1,
-      "Score_Opp": 8.249184270416892,
+      "cluster": 3,
+      "Score_Opp": 8.111960118449417,
       "Score_Cho": 8.56306026336285,
       "Score_Vec": 3.0994796935740574,
-      "OppChoVec": 6.500766162248993
+      "OppChoVec": 5.916734599662201
     },
     "Nocario": {
       "cluster": 1,
-      "Score_Opp": 2.518198451452624,
+      "Score_Opp": 2.4805518894995076,
       "Score_Cho": 9.101006422348117,
       "Score_Vec": 4.162313697437396,
-      "OppChoVec": 3.3866438425869716
+      "OppChoVec": 3.0911933014397737
     },
     "San-Nicolao": {
       "cluster": 3,
-      "Score_Opp": 7.632444590925904,
+      "Score_Opp": 7.505391204397924,
       "Score_Cho": 6.837277420451853,
       "Score_Vec": 2.4904175945681675,
-      "OppChoVec": 4.296456075287102
+      "OppChoVec": 3.9100390554802744
     },
     "Serra-di-Ferro": {
       "cluster": 3,
-      "Score_Opp": 8.46785563396014,
+      "Score_Opp": 8.327337373993174,
       "Score_Cho": 6.5647540049881705,
       "Score_Vec": 4.105915542977955,
-      "OppChoVec": 5.459286690071453
+      "OppChoVec": 4.967848981392064
     },
     "Sorbollano": {
       "cluster": 1,
-      "Score_Opp": 4.263081673157342,
+      "Score_Opp": 4.18504171728841,
       "Score_Cho": 10.0,
       "Score_Vec": 4.234925110636542,
-      "OppChoVec": 5.13676586768038
+      "OppChoVec": 4.677539211490058
     },
     "Felce": {
       "cluster": 1,
-      "Score_Opp": 6.417605047231838,
+      "Score_Opp": 6.321718341399882,
       "Score_Cho": 9.089785368145032,
       "Score_Vec": 4.789570403791804,
-      "OppChoVec": 6.151291373303774
+      "OppChoVec": 5.610498149801328
     },
     "Pioggiola": {
-      "cluster": 1,
-      "Score_Opp": 7.845811609408706,
+      "cluster": 3,
+      "Score_Opp": 9.001393264263836,
       "Score_Cho": 8.681221957189948,
       "Score_Vec": 4.636719576803835,
-      "OppChoVec": 6.949560487465407
+      "OppChoVec": 7.502911120624724
     },
     "Valle-d'Alesani": {
       "cluster": 1,
-      "Score_Opp": 5.426697293743116,
+      "Score_Opp": 5.3469771934941415,
       "Score_Cho": 9.199639997412808,
       "Score_Vec": 2.9567223655369617,
-      "OppChoVec": 4.692000876855801
+      "OppChoVec": 4.281414008548389
     },
     "Palneca": {
       "cluster": 1,
-      "Score_Opp": 6.7645041363561385,
+      "Score_Opp": 6.652373341085035,
       "Score_Cho": 9.812818544973448,
       "Score_Vec": 1.7463094446264347,
-      "OppChoVec": 5.782291440462439
+      "OppChoVec": 5.265697861287616
     },
     "Peri": {
-      "cluster": 2,
-      "Score_Opp": 6.875637416264514,
+      "cluster": 3,
+      "Score_Opp": 6.771501547543232,
       "Score_Cho": 8.203149866135744,
       "Score_Vec": 5.88816639604405,
-      "OppChoVec": 6.287206547356796
+      "OppChoVec": 5.733212120187257
     },
     "Rosazia": {
       "cluster": 1,
-      "Score_Opp": 3.4686988766670543,
+      "Score_Opp": 3.4181190579217873,
       "Score_Cho": 9.49542521576025,
       "Score_Vec": 3.3069715216925766,
-      "OppChoVec": 3.8477983168936096
+      "OppChoVec": 3.5119991663976853
     },
     "Sollacaro": {
       "cluster": 1,
-      "Score_Opp": 5.725011370476628,
+      "Score_Opp": 5.63885823929888,
       "Score_Cho": 8.064093000395303,
       "Score_Vec": 3.3439604182630167,
-      "OppChoVec": 4.129888379162462
+      "OppChoVec": 3.767737552968366
     },
     "Aregno": {
       "cluster": 1,
-      "Score_Opp": 6.151032445675442,
+      "Score_Opp": 6.044966699972773,
       "Score_Cho": 9.00206102934421,
       "Score_Vec": 3.838533840166601,
-      "OppChoVec": 5.424276994805391
+      "OppChoVec": 4.937747818994321
     },
     "Castellare-di-Casinca": {
-      "cluster": 2,
-      "Score_Opp": 6.75232514558898,
+      "cluster": 3,
+      "Score_Opp": 6.650442943503013,
       "Score_Cho": 8.007286364092069,
       "Score_Vec": 6.044133814128379,
-      "OppChoVec": 6.092591157324315
+      "OppChoVec": 5.5561779091816765
     },
     "Castineta": {
       "cluster": 1,
-      "Score_Opp": 1.2599383518693965,
+      "Score_Opp": 1.241853426397081,
       "Score_Cho": 9.336844569284901,
       "Score_Vec": 2.580035028159684,
-      "OppChoVec": 2.484319029799907
+      "OppChoVec": 2.2692312834624047
     },
     "Pietra-di-Verde": {
       "cluster": 1,
-      "Score_Opp": 5.882313123994085,
+      "Score_Opp": 5.794340780494043,
       "Score_Cho": 9.750426000658102,
       "Score_Vec": 3.2099755311957177,
-      "OppChoVec": 5.61252580704079
+      "OppChoVec": 5.119442764803292
     },
     "Calcatoggio": {
-      "cluster": 2,
-      "Score_Opp": 8.273266190650707,
+      "cluster": 3,
+      "Score_Opp": 8.135250195003497,
       "Score_Cho": 7.822707477103085,
       "Score_Vec": 5.542749407485842,
-      "OppChoVec": 7.031290646323431
+      "OppChoVec": 6.399612386921271
     },
     "Moca-Croce": {
       "cluster": 1,
-      "Score_Opp": 6.6471012536169924,
+      "Score_Opp": 6.547376429415913,
       "Score_Cho": 9.526317549489212,
       "Score_Vec": 4.015131488297022,
-      "OppChoVec": 6.37685720113364
+      "OppChoVec": 5.815746297890206
     },
     "Albertacce": {
-      "cluster": 1,
-      "Score_Opp": 7.550871072844866,
+      "cluster": 3,
+      "Score_Opp": 7.423945351803002,
       "Score_Cho": 8.765620030600056,
       "Score_Vec": 3.239215929767286,
-      "OppChoVec": 6.110973746323612
+      "OppChoVec": 5.562122372957882
     },
     "Pie-d'Orezza": {
-      "cluster": 3,
-      "Score_Opp": 6.307453145954876,
+      "cluster": 2,
+      "Score_Opp": 6.213599689745991,
       "Score_Cho": 5.076566484895974,
       "Score_Vec": 4.500590431917905,
-      "OppChoVec": 2.8887824814996153
+      "OppChoVec": 2.6370766963147707
     },
     "Poggio-Mezzana": {
-      "cluster": 1,
-      "Score_Opp": 6.62219737969966,
+      "cluster": 3,
+      "Score_Opp": 6.522199692162922,
       "Score_Cho": 7.273364264302308,
       "Score_Vec": 4.550754676417477,
-      "OppChoVec": 4.672833111769387
+      "OppChoVec": 4.262139107883705
     },
     "Quercitello": {
       "cluster": 1,
-      "Score_Opp": 2.953559126017441,
+      "Score_Opp": 2.9088408304020135,
       "Score_Cho": 10.0,
       "Score_Vec": 7.556348370918965,
-      "OppChoVec": 5.981715101124071
+      "OppChoVec": 5.456220415276665
     },
     "Vallecalle": {
       "cluster": 1,
-      "Score_Opp": 4.210753335994471,
+      "Score_Opp": 4.146451789599098,
       "Score_Cho": 9.49542521576025,
       "Score_Vec": 5.775621378148151,
-      "OppChoVec": 5.371895643298363
+      "OppChoVec": 4.8996044208848915
     },
     "Olivese": {
       "cluster": 1,
-      "Score_Opp": 4.0016369228048925,
+      "Score_Opp": 3.9427596347895157,
       "Score_Cho": 9.066916981908403,
       "Score_Vec": 4.034643251333151,
-      "OppChoVec": 4.093946240697457
+      "OppChoVec": 3.7361362811441694
     },
     "Sampolo": {
       "cluster": 1,
-      "Score_Opp": 5.526930146081924,
+      "Score_Opp": 5.44452891330125,
       "Score_Cho": 9.720356143674357,
       "Score_Vec": 5.050796401805632,
-      "OppChoVec": 6.152637138823861
+      "OppChoVec": 5.611986530515405
     },
     "Pietraserena": {
       "cluster": 1,
-      "Score_Opp": 4.76516316979838,
+      "Score_Opp": 4.69478533887533,
       "Score_Cho": 7.981700863040996,
       "Score_Vec": 1.19926466044795,
-      "OppChoVec": 2.7140635863529
+      "OppChoVec": 2.478230658297757
     },
     "Poggio-di-Nazza": {
       "cluster": 1,
-      "Score_Opp": 2.8614533483857754,
+      "Score_Opp": 2.818303652768701,
       "Score_Cho": 8.35192142274365,
       "Score_Vec": 2.5103482440728047,
-      "OppChoVec": 2.3946663080657853
+      "OppChoVec": 2.1867937355245592
     },
     "Sant'Antonino": {
       "cluster": 1,
-      "Score_Opp": 5.372190514948353,
+      "Score_Opp": 5.2777209793677695,
       "Score_Cho": 8.607373020537928,
       "Score_Vec": 4.342986271930006,
-      "OppChoVec": 4.734733409468105
+      "OppChoVec": 4.310279004016265
     },
     "Santa-Reparata-di-Moriani": {
       "cluster": 1,
-      "Score_Opp": 5.493112355046293,
+      "Score_Opp": 5.412146654286515,
       "Score_Cho": 9.433891108048035,
       "Score_Vec": 3.766389682110196,
-      "OppChoVec": 5.276904491890571
+      "OppChoVec": 4.814395291042492
     },
     "Coti-Chiavari": {
-      "cluster": 2,
-      "Score_Opp": 6.860843322683791,
+      "cluster": 3,
+      "Score_Opp": 6.757017604851429,
       "Score_Cho": 8.472740724593601,
       "Score_Vec": 6.028791238089784,
-      "OppChoVec": 6.588123342477866
+      "OppChoVec": 6.007551478027967
     },
     "Figari": {
       "cluster": 3,
-      "Score_Opp": 8.477668865135623,
+      "Score_Opp": 9.611122530103277,
       "Score_Cho": 6.522695480578541,
       "Score_Vec": 3.9084506458767967,
-      "OppChoVec": 5.347826327481769
+      "OppChoVec": 5.9885515672260805
     },
     "Altiani": {
       "cluster": 1,
-      "Score_Opp": 6.645017103249657,
+      "Score_Opp": 6.531478675940349,
       "Score_Cho": 9.526317549489216,
       "Score_Vec": 4.974962271779066,
-      "OppChoVec": 6.83828426132611
+      "OppChoVec": 6.225363293148565
     },
     "San-Gavino-di-Tenda": {
-      "cluster": 1,
-      "Score_Opp": 5.781891968870302,
+      "cluster": 3,
+      "Score_Opp": 5.6946716482682,
       "Score_Cho": 8.365461966547286,
       "Score_Vec": 4.377155812717128,
-      "OppChoVec": 4.842875521817831
+      "OppChoVec": 4.4174340418713145
     },
     "Santo-Pietro-di-Tenda": {
       "cluster": 1,
-      "Score_Opp": 4.954408991448976,
+      "Score_Opp": 4.867321173783337,
       "Score_Cho": 9.30031524919164,
       "Score_Vec": 4.781302981929706,
-      "OppChoVec": 5.228898232758075
+      "OppChoVec": 4.76158773901961
     },
     "Santo-Pietro-di-Venaco": {
-      "cluster": 1,
-      "Score_Opp": 6.964394858915739,
+      "cluster": 3,
+      "Score_Opp": 6.859892441648682,
       "Score_Cho": 7.600843934552341,
       "Score_Vec": 4.804903611400408,
-      "OppChoVec": 5.320177976549967
+      "OppChoVec": 4.852542867558408
     },
     "Santa-Maria-Poggio": {
-      "cluster": 1,
-      "Score_Opp": 6.283657338128684,
+      "cluster": 3,
+      "Score_Opp": 6.188997114480611,
       "Score_Cho": 8.06000590698199,
       "Score_Vec": 3.9967205609260574,
-      "OppChoVec": 4.800522282153677
+      "OppChoVec": 4.378778313618404
     },
     "Granace": {
-      "cluster": 2,
-      "Score_Opp": 6.119265442934743,
+      "cluster": 3,
+      "Score_Opp": 6.026503697264513,
       "Score_Cho": 8.601780718371776,
       "Score_Vec": 5.96261623255037,
-      "OppChoVec": 6.0553328111960525
+      "OppChoVec": 5.522096433615937
     },
     "Parata": {
       "cluster": 1,
-      "Score_Opp": 1.622607065272238,
+      "Score_Opp": 1.6012506268418978,
       "Score_Cho": 10.0,
       "Score_Vec": 3.6956674989308818,
-      "OppChoVec": 3.5303141987980204
+      "OppChoVec": 3.223410978032723
     },
     "Silvareccio": {
       "cluster": 1,
-      "Score_Opp": 6.538965030427053,
+      "Score_Opp": 6.441144074295757,
       "Score_Cho": 9.289476634749832,
       "Score_Vec": 3.066014867149092,
-      "OppChoVec": 5.652897277892512
+      "OppChoVec": 5.15611370044883
     },
     "Bastelicaccia": {
-      "cluster": 2,
-      "Score_Opp": 7.599473558127281,
+      "cluster": 3,
+      "Score_Opp": 7.484431048920769,
       "Score_Cho": 8.025326564876142,
       "Score_Vec": 9.62499145344244,
-      "OppChoVec": 9.008382146906566
+      "OppChoVec": 8.213153702803787
     },
     "Porto-Vecchio": {
-      "cluster": 3,
-      "Score_Opp": 9.835388974459873,
+      "cluster": 2,
+      "Score_Opp": 9.660943554401783,
       "Score_Cho": 2.4005464246501904,
       "Score_Vec": 5.440708338857406,
-      "OppChoVec": 4.461409882729901
+      "OppChoVec": 4.046600006856222
     },
     "Favalello": {
       "cluster": 1,
-      "Score_Opp": 6.7377784918576555,
+      "Score_Opp": 6.636146181101681,
       "Score_Cho": 10.0,
       "Score_Vec": 3.794228862550451,
-      "OppChoVec": 6.8009042402610405
+      "OppChoVec": 6.201797262268263
     },
     "Prunelli-di-Fiumorbo": {
       "cluster": 3,
-      "Score_Opp": 8.113677351728285,
+      "Score_Opp": 7.978082048017393,
       "Score_Cho": 6.635651608342879,
       "Score_Vec": 3.9468951293869496,
-      "OppChoVec": 5.132162404287274
+      "OppChoVec": 4.669856654808057
     },
     "Ambiegna": {
       "cluster": 1,
-      "Score_Opp": 6.343526213054423,
+      "Score_Opp": 6.2480861943438,
       "Score_Cho": 9.01927717992837,
       "Score_Vec": 4.036116437246722,
-      "OppChoVec": 5.677974666806972
+      "OppChoVec": 5.1786040274831135
     },
     "Cauro": {
-      "cluster": 2,
-      "Score_Opp": 8.357780828849982,
+      "cluster": 3,
+      "Score_Opp": 8.218482191980387,
       "Score_Cho": 8.78631412212774,
       "Score_Vec": 8.803021381256004,
-      "OppChoVec": 10.0
+      "OppChoVec": 9.103983720578547
     },
     "Letia": {
       "cluster": 1,
-      "Score_Opp": 4.9584475617292245,
+      "Score_Opp": 4.883276839513189,
       "Score_Cho": 9.289474725264936,
       "Score_Vec": 4.456478572259168,
-      "OppChoVec": 5.074996155745913
+      "OppChoVec": 4.629002289799228
     },
     "Santa-Lucia-di-Moriani": {
       "cluster": 1,
-      "Score_Opp": 6.286020157542,
+      "Score_Opp": 6.191549461043273,
       "Score_Cho": 7.310817636840564,
       "Score_Vec": 3.3339130174829363,
-      "OppChoVec": 3.94709513883382
+      "OppChoVec": 3.6010812874077507
     },
     "Eccica-Suarella": {
-      "cluster": 2,
-      "Score_Opp": 6.97505140248272,
+      "cluster": 3,
+      "Score_Opp": 6.869343743656494,
       "Score_Cho": 8.149151588239413,
       "Score_Vec": 9.827055578041398,
-      "OppChoVec": 8.661712680298773
+      "OppChoVec": 7.8973367509997505
     },
     "Soveria": {
       "cluster": 3,
-      "Score_Opp": 8.435473590507726,
+      "Score_Opp": 8.29602444271934,
       "Score_Cho": 7.3794675507006335,
       "Score_Vec": 5.097392648555653,
-      "OppChoVec": 6.568843675891623
+      "OppChoVec": 5.979085460881267
     },
     "San-Damiano": {
       "cluster": 1,
-      "Score_Opp": 5.444577879442509,
+      "Score_Opp": 5.362243899597483,
       "Score_Cho": 9.562066915919011,
       "Score_Vec": 4.202530338638684,
-      "OppChoVec": 5.547880415506132
+      "OppChoVec": 5.059973993189023
     },
     "Crocicchia": {
       "cluster": 1,
-      "Score_Opp": 3.3928950013866963,
+      "Score_Opp": 3.3413320735851832,
       "Score_Cho": 9.084658701266482,
       "Score_Vec": 5.055697315610677,
-      "OppChoVec": 4.193994141342648
+      "OppChoVec": 3.82648820699405
     },
     "Cargiaca": {
       "cluster": 1,
-      "Score_Opp": 3.5440817946696352,
+      "Score_Opp": 3.4912428830050724,
       "Score_Cho": 7.461359440475695,
       "Score_Vec": 3.854230256558993,
-      "OppChoVec": 2.5727359552875133
+      "OppChoVec": 2.3492079821959773
     },
     "Grossa": {
       "cluster": 1,
-      "Score_Opp": 6.152934245109853,
+      "Score_Opp": 6.059782162852027,
       "Score_Cho": 8.976009848138288,
       "Score_Vec": 1.69121435560716,
-      "OppChoVec": 4.553773670236974
+      "OppChoVec": 4.153600404628563
     },
     "Guargualé": {
       "cluster": 1,
-      "Score_Opp": 4.103944461863636,
+      "Score_Opp": 4.041079077129747,
       "Score_Cho": 9.127427064848549,
       "Score_Vec": 3.016677105919039,
-      "OppChoVec": 3.801778244540532
+      "OppChoVec": 3.4684699874332474
     },
     "Olmiccia": {
       "cluster": 1,
-      "Score_Opp": 5.446036873394161,
+      "Score_Opp": 5.350305628752846,
       "Score_Cho": 8.420732501719133,
       "Score_Vec": 4.02941453481663,
-      "OppChoVec": 4.498954539301861
+      "OppChoVec": 4.095324748519597
     },
     "Salice": {
       "cluster": 1,
-      "Score_Opp": 4.594664381998407,
+      "Score_Opp": 4.52494560209827,
       "Score_Cho": 10.0,
       "Score_Vec": 5.12000173036677,
-      "OppChoVec": 5.767231760631586
+      "OppChoVec": 5.2600382167583435
     },
     "Ersa": {
       "cluster": 1,
-      "Score_Opp": 3.505073967894061,
+      "Score_Opp": 3.453125304351314,
       "Score_Cho": 9.619499904866391,
       "Score_Vec": 3.9086645806938303,
-      "OppChoVec": 4.210141670912847
+      "OppChoVec": 3.8418525879873275
     },
     "Muracciole": {
       "cluster": 1,
-      "Score_Opp": 2.7270337271530587,
+      "Score_Opp": 2.6879717144433335,
       "Score_Cho": 9.251276126611984,
       "Score_Vec": 5.3367102628906915,
-      "OppChoVec": 4.1018888672673
+      "OppChoVec": 3.74389188031195
     },
     "Piano": {
       "cluster": 1,
-      "Score_Opp": 5.368361395019892,
+      "Score_Opp": 5.289044089330005,
       "Score_Cho": 10.0,
       "Score_Vec": 5.7571008402318675,
-      "OppChoVec": 6.651088802479094
+      "OppChoVec": 6.066857682998604
     },
     "Pino": {
       "cluster": 1,
-      "Score_Opp": 4.223844859333518,
+      "Score_Opp": 4.147627956998326,
       "Score_Cho": 9.506160849467477,
       "Score_Vec": 4.57001337928698,
-      "OppChoVec": 4.8269651104243145
+      "OppChoVec": 4.396064467130203
     },
     "Santa-Reparata-di-Balagna": {
-      "cluster": 2,
-      "Score_Opp": 6.769655244704368,
+      "cluster": 3,
+      "Score_Opp": 7.942245363892088,
       "Score_Cho": 8.706130648375085,
       "Score_Vec": 5.447227424401088,
-      "OppChoVec": 6.421370121787011
+      "OppChoVec": 6.92532789673575
     },
     "Aullène": {
       "cluster": 1,
-      "Score_Opp": 4.866335100099387,
+      "Score_Opp": 4.780443567921602,
       "Score_Cho": 6.667677196939815,
       "Score_Vec": 2.7659273553484924,
-      "OppChoVec": 2.377808021209729
+      "OppChoVec": 2.164319689389582
     },
     "Azilone-Ampaza": {
       "cluster": 1,
-      "Score_Opp": 4.270223113922256,
+      "Score_Opp": 4.20516391403797,
       "Score_Cho": 8.813102496163314,
       "Score_Vec": 4.081143813237404,
-      "OppChoVec": 4.069503596303189
+      "OppChoVec": 3.712604804784175
     },
     "Santa-Maria-di-Lota": {
-      "cluster": 2,
-      "Score_Opp": 6.942111781158413,
+      "cluster": 3,
+      "Score_Opp": 8.112030932894468,
       "Score_Cho": 8.938494639508363,
       "Score_Vec": 6.611187329191663,
-      "OppChoVec": 7.4074452477155885
+      "OppChoVec": 7.880599638421836
     },
     "Petreto-Bicchisano": {
-      "cluster": 1,
-      "Score_Opp": 7.977166660790949,
+      "cluster": 3,
+      "Score_Opp": 7.843875133679388,
       "Score_Cho": 9.039052573352885,
       "Score_Vec": 4.834804688117898,
-      "OppChoVec": 7.510391699615965
+      "OppChoVec": 6.836575149172441
     },
     "Vero": {
       "cluster": 1,
-      "Score_Opp": 4.156404505158613,
+      "Score_Opp": 4.093030845471782,
       "Score_Cho": 8.647511950515254,
       "Score_Vec": 5.914968991313203,
-      "OppChoVec": 4.6779816958272304
+      "OppChoVec": 4.2672180682680025
     },
     "Bastia": {
-      "cluster": 3,
-      "Score_Opp": 9.552326885920593,
+      "cluster": 2,
+      "Score_Opp": 9.383953572315054,
       "Score_Cho": 0.0,
       "Score_Vec": 4.57168234299896,
-      "OppChoVec": 2.683019230295395
+      "OppChoVec": 2.429992842959025
     },
     "Érone": {
-      "cluster": 3,
-      "Score_Opp": 2.2845404850252167,
+      "cluster": 2,
+      "Score_Opp": 2.235369013131199,
       "Score_Cho": 3.3684530612590353,
       "Score_Vec": 4.340652453054574,
       "OppChoVec": 0.0
     },
     "Ville-di-Paraso": {
-      "cluster": 1,
-      "Score_Opp": 7.62808100066403,
+      "cluster": 3,
+      "Score_Opp": 8.774212612824975,
       "Score_Cho": 9.131460526199909,
       "Score_Vec": 4.26906381089746,
-      "OppChoVec": 6.989108013988275
+      "OppChoVec": 7.514213090839986
     },
     "Sartène": {
       "cluster": 3,
-      "Score_Opp": 8.299976336879563,
+      "Score_Opp": 8.162913964250794,
       "Score_Cho": 6.858158635843273,
       "Score_Vec": 1.7110776598984054,
-      "OppChoVec": 4.58012413181973
+      "OppChoVec": 4.167930072390076
     },
     "Sant'Andréa-d'Orcino": {
-      "cluster": 2,
-      "Score_Opp": 6.230922704648214,
+      "cluster": 3,
+      "Score_Opp": 6.13695986609431,
       "Score_Cho": 8.36801701419237,
       "Score_Vec": 6.090308335846288,
-      "OppChoVec": 6.004037679873775
+      "OppChoVec": 5.475665379148252
     },
     "Algajola": {
       "cluster": 3,
-      "Score_Opp": 8.408478556283228,
+      "Score_Opp": 8.268763882805944,
       "Score_Cho": 7.194006544586362,
       "Score_Vec": 4.161479966117802,
-      "OppChoVec": 5.9388574951839885
+      "OppChoVec": 5.404660084399813
     },
     "Azzana": {
       "cluster": 1,
-      "Score_Opp": 2.456351318681958,
+      "Score_Opp": 2.4177521015969603,
       "Score_Cho": 10.0,
       "Score_Vec": 4.856756861382518,
-      "OppChoVec": 4.381448570358449
+      "OppChoVec": 3.9971203792224363
     },
     "Cargèse": {
-      "cluster": 1,
-      "Score_Opp": 8.022780122102239,
+      "cluster": 3,
+      "Score_Opp": 7.889445985999066,
       "Score_Cho": 7.752108947437448,
       "Score_Vec": 3.27702571156572,
-      "OppChoVec": 5.6655931125103915
+      "OppChoVec": 5.156555261409588
     },
     "Serra-di-Scopamène": {
-      "cluster": 3,
-      "Score_Opp": 6.544009772364406,
+      "cluster": 2,
+      "Score_Opp": 6.433518685938618,
       "Score_Cho": 4.530873315654195,
       "Score_Vec": 3.8743681452427463,
-      "OppChoVec": 2.481079369190779
+      "OppChoVec": 2.2574509738685586
     },
     "Borgo": {
-      "cluster": 2,
-      "Score_Opp": 8.468370267344708,
+      "cluster": 3,
+      "Score_Opp": 8.32746181763142,
       "Score_Cho": 7.133264666903063,
       "Score_Vec": 6.800623902854152,
-      "OppChoVec": 7.290474555273767
+      "OppChoVec": 6.63556794451786
     },
     "Pero-Casevecchie": {
       "cluster": 1,
-      "Score_Opp": 5.848986406577501,
+      "Score_Opp": 5.760982048769377,
       "Score_Cho": 9.557896379523264,
       "Score_Vec": 2.8688332905347385,
-      "OppChoVec": 5.273534709195698
+      "OppChoVec": 4.810096714060866
     },
     "Venzolasca": {
       "cluster": 3,
-      "Score_Opp": 7.546430068068339,
+      "Score_Opp": 7.419826044466211,
       "Score_Cho": 6.832908688276035,
       "Score_Vec": 5.742791908758536,
-      "OppChoVec": 5.633108902853065
+      "OppChoVec": 5.127028217194759
     },
     "Vico": {
-      "cluster": 1,
-      "Score_Opp": 7.878068138409239,
+      "cluster": 3,
+      "Score_Opp": 7.746890349264915,
       "Score_Cho": 8.255080916370304,
       "Score_Vec": 4.2875590090422495,
-      "OppChoVec": 6.424139048647146
+      "OppChoVec": 5.847658064891174
     },
     "Casamaccioli": {
       "cluster": 1,
-      "Score_Opp": 4.8514430585881065,
+      "Score_Opp": 4.778850218502092,
       "Score_Cho": 9.540387776352372,
       "Score_Vec": 4.086332719602989,
-      "OppChoVec": 5.056465298568609
+      "OppChoVec": 4.612753747845163
     },
     "Corte": {
-      "cluster": 1,
-      "Score_Opp": 8.415635731291477,
+      "cluster": 3,
+      "Score_Opp": 8.277745178441563,
       "Score_Cho": 7.830655448484903,
       "Score_Vec": 1.367969907650689,
-      "OppChoVec": 5.330803670859313
+      "OppChoVec": 4.852376638995677
     },
     "Lumio": {
       "cluster": 3,
-      "Score_Opp": 8.343504368687025,
+      "Score_Opp": 8.204560142089994,
       "Score_Cho": 7.225668020430181,
       "Score_Vec": 5.21456811391679,
-      "OppChoVec": 6.40942220627874
+      "OppChoVec": 5.833181988089301
     },
     "Urtaca": {
-      "cluster": 1,
-      "Score_Opp": 7.1916995901943785,
+      "cluster": 3,
+      "Score_Opp": 8.358089985754088,
       "Score_Cho": 7.820726097846009,
       "Score_Vec": 4.59126368158954,
-      "OppChoVec": 5.591433902875199
+      "OppChoVec": 6.156784924371662
     },
     "Giuncheto": {
       "cluster": 1,
-      "Score_Opp": 6.7463770267669325,
+      "Score_Opp": 6.644931091940988,
       "Score_Cho": 8.710531106942858,
       "Score_Vec": 4.227855709169688,
-      "OppChoVec": 5.818478444325873
+      "OppChoVec": 5.306605399362976
     },
     "Olmo": {
-      "cluster": 3,
-      "Score_Opp": 4.960382105309767,
+      "cluster": 2,
+      "Score_Opp": 4.8852241805071985,
       "Score_Cho": 3.690522197094874,
       "Score_Vec": 4.454642067218853,
-      "OppChoVec": 1.2979678690997951
+      "OppChoVec": 1.1865581696780172
     },
     "Palasca": {
       "cluster": 3,
-      "Score_Opp": 7.5453938633916176,
+      "Score_Opp": 8.693012620011139,
       "Score_Cho": 6.778773618989464,
       "Score_Vec": 3.7121839091962103,
-      "OppChoVec": 4.664339417391782
+      "OppChoVec": 5.273181000666832
     },
     "Piedigriggio": {
       "cluster": 1,
-      "Score_Opp": 7.079459445463625,
+      "Score_Opp": 6.972988729701031,
       "Score_Cho": 9.509638589964185,
       "Score_Vec": 5.242951071721757,
-      "OppChoVec": 7.340790467841643
+      "OppChoVec": 6.694032187310558
     },
     "Coggia": {
-      "cluster": 1,
-      "Score_Opp": 8.19081003510406,
+      "cluster": 3,
+      "Score_Opp": 8.054372168207033,
       "Score_Cho": 8.150257272487531,
       "Score_Vec": 4.366048544710221,
-      "OppChoVec": 6.656780565337922
+      "OppChoVec": 6.058827734172828
     },
     "Forciolo": {
       "cluster": 1,
-      "Score_Opp": 4.931871371346456,
+      "Score_Opp": 4.857791621171993,
       "Score_Cho": 9.72693599911731,
       "Score_Vec": 5.674814173385693,
-      "OppChoVec": 6.026231074404306
+      "OppChoVec": 5.496478619579939
     },
     "Loreto-di-Tallano": {
       "cluster": 1,
-      "Score_Opp": 3.320687778349921,
+      "Score_Opp": 3.270574845234741,
       "Score_Cho": 7.78948189761633,
       "Score_Vec": 4.379285932360584,
-      "OppChoVec": 2.8864630963202687
+      "OppChoVec": 2.6349148676309198
     },
     "Cambia": {
-      "cluster": 1,
-      "Score_Opp": 3.8582690721137536,
+      "cluster": 3,
+      "Score_Opp": 3.8002574387312773,
       "Score_Cho": 7.81033684571275,
       "Score_Vec": 5.711613283651648,
-      "OppChoVec": 3.7445551127724226
+      "OppChoVec": 3.417002270382347
     },
     "Arbellara": {
       "cluster": 1,
-      "Score_Opp": 6.347616542008009,
+      "Score_Opp": 6.2524077525022745,
       "Score_Cho": 6.799309178792205,
       "Score_Vec": 3.7008998072656207,
-      "OppChoVec": 3.75907842894794
+      "OppChoVec": 3.429825878332911
     },
     "Bocognano": {
       "cluster": 1,
-      "Score_Opp": 5.539355899275929,
+      "Score_Opp": 5.443640849387031,
       "Score_Cho": 8.808373043241362,
       "Score_Vec": 3.9144443546217893,
-      "OppChoVec": 4.835950765158234
+      "OppChoVec": 4.403157743869103
     },
     "Renno": {
       "cluster": 1,
-      "Score_Opp": 4.959254289727328,
+      "Score_Opp": 4.8729809449385355,
       "Score_Cho": 10.0,
       "Score_Vec": 3.776983672311103,
-      "OppChoVec": 5.404976306007639
+      "OppChoVec": 4.9225742722348445
     },
     "Campile": {
-      "cluster": 1,
-      "Score_Opp": 5.7958982051562735,
+      "cluster": 3,
+      "Score_Opp": 5.7088484132390604,
       "Score_Cho": 8.45845411266856,
       "Score_Vec": 4.515444567171753,
-      "OppChoVec": 4.991580134188796
+      "OppChoVec": 4.553226519258702
     },
     "Gavignano": {
       "cluster": 1,
-      "Score_Opp": 3.848724782926489,
+      "Score_Opp": 3.790469339534427,
       "Score_Cho": 8.137433153918895,
       "Score_Vec": 3.9649625263632315,
-      "OppChoVec": 3.256950620243279
+      "OppChoVec": 2.9723697283527457
     },
     "Casaglione": {
       "cluster": 3,
-      "Score_Opp": 8.189388709469004,
+      "Score_Opp": 8.052788724590826,
       "Score_Cho": 7.50934420913139,
       "Score_Vec": 4.107718985942799,
-      "OppChoVec": 5.977997288639234
+      "OppChoVec": 5.440354034334702
     },
     "Bigorno": {
       "cluster": 1,
-      "Score_Opp": 2.926722552157019,
+      "Score_Opp": 2.8825249197318574,
       "Score_Cho": 9.747712607880125,
       "Score_Vec": 3.4228410515125667,
-      "OppChoVec": 3.8116115643145756
+      "OppChoVec": 3.4782599035960433
     },
     "Carcheto-Brustico": {
       "cluster": 1,
-      "Score_Opp": 5.698519420116074,
+      "Score_Opp": 5.611919749037199,
       "Score_Cho": 8.9908504315205,
       "Score_Vec": 4.016649504414144,
-      "OppChoVec": 5.150669289438187
+      "OppChoVec": 4.697562407861214
     },
     "Castirla": {
       "cluster": 1,
-      "Score_Opp": 6.603299121084002,
+      "Score_Opp": 6.503633006632958,
       "Score_Cho": 9.102358715518038,
       "Score_Vec": 4.0385678307381925,
-      "OppChoVec": 5.963023345858756
+      "OppChoVec": 5.438105196345018
     },
     "Scolca": {
       "cluster": 1,
-      "Score_Opp": 5.536081087515079,
+      "Score_Opp": 5.453387305878367,
       "Score_Cho": 9.540387538928636,
       "Score_Vec": 4.489437234571091,
-      "OppChoVec": 5.727448477594259
+      "OppChoVec": 5.224320277711399
     },
     "Tallone": {
       "cluster": 3,
-      "Score_Opp": 7.5039705771106755,
+      "Score_Opp": 7.377832597981749,
       "Score_Cho": 6.558481715811794,
       "Score_Vec": 4.290684966951056,
-      "OppChoVec": 4.7094808274386954
+      "OppChoVec": 4.285598740053148
     },
     "Bilia": {
       "cluster": 1,
-      "Score_Opp": 6.444725600425417,
+      "Score_Opp": 6.34700639575504,
       "Score_Cho": 10.0,
       "Score_Vec": 2.298428701478522,
-      "OppChoVec": 5.908906154412073
+      "OppChoVec": 5.388495439864482
     },
     "Marignana": {
       "cluster": 1,
-      "Score_Opp": 5.066264233731793,
+      "Score_Opp": 4.976842897629234,
       "Score_Cho": 9.022718176325464,
       "Score_Vec": 2.954861717425859,
-      "OppChoVec": 4.2971125890274315
+      "OppChoVec": 3.9121990294772138
     },
     "Piana": {
       "cluster": 3,
-      "Score_Opp": 7.228278937171445,
+      "Score_Opp": 7.107470266397556,
       "Score_Cho": 6.837323656028546,
       "Score_Vec": 3.204178269735051,
-      "OppChoVec": 4.249595744367279
+      "OppChoVec": 3.8677935637424454
     },
     "Rospigliani": {
-      "cluster": 1,
-      "Score_Opp": 2.6548230388157505,
+      "cluster": 3,
+      "Score_Opp": 2.61445132827131,
       "Score_Cho": 7.575026689988996,
       "Score_Vec": 5.146646249823955,
-      "OppChoVec": 2.719435340207202
+      "OppChoVec": 2.4827242130634457
     },
     "Talasani": {
-      "cluster": 1,
-      "Score_Opp": 7.567498365276712,
+      "cluster": 3,
+      "Score_Opp": 7.440374860563289,
       "Score_Cho": 7.506682945493065,
       "Score_Vec": 4.895069455511699,
-      "OppChoVec": 5.791692811735409
+      "OppChoVec": 5.271306042655186
     },
     "Valle-di-Campoloro": {
-      "cluster": 1,
-      "Score_Opp": 6.589003123841519,
+      "cluster": 3,
+      "Score_Opp": 6.489258713890111,
       "Score_Cho": 8.045578507038826,
       "Score_Vec": 4.9117571495719625,
-      "OppChoVec": 5.435857941460566
+      "OppChoVec": 4.957411696049226
     },
     "Rezza": {
       "cluster": 1,
-      "Score_Opp": 2.739131257211107,
+      "Score_Opp": 2.696757669118033,
       "Score_Cho": 9.447371328586469,
       "Score_Vec": 3.6103858104107744,
-      "OppChoVec": 3.548218516078533
+      "OppChoVec": 3.2377822056256993
     },
     "Poggio-Marinaccio": {
       "cluster": 1,
-      "Score_Opp": 3.252169629355182,
+      "Score_Opp": 3.2023301265007413,
       "Score_Cho": 9.404860510896704,
       "Score_Vec": 6.146457577385174,
-      "OppChoVec": 4.889282395826134
+      "OppChoVec": 4.460059353730043
     },
     "Lecci": {
       "cluster": 3,
-      "Score_Opp": 7.60608920102526,
+      "Score_Opp": 8.76544456538889,
       "Score_Cho": 6.464039233835614,
       "Score_Vec": 5.635331009422217,
-      "OppChoVec": 5.339761232755458
+      "OppChoVec": 5.939872297357578
     },
     "Viggianello": {
-      "cluster": 2,
-      "Score_Opp": 7.297488670434699,
+      "cluster": 3,
+      "Score_Opp": 7.186985927505747,
       "Score_Cho": 8.173398203050672,
       "Score_Vec": 5.824015176426873,
-      "OppChoVec": 6.593315117357562
+      "OppChoVec": 6.01206562577243
     },
     "San-Gavino-d'Ampugnani": {
       "cluster": 1,
-      "Score_Opp": 6.047066877909655,
+      "Score_Opp": 5.954787177667099,
       "Score_Cho": 9.521435202412562,
       "Score_Vec": 4.976680963930632,
-      "OppChoVec": 6.33866559965824
+      "OppChoVec": 5.779910866506085
     },
     "San-Lorenzo": {
       "cluster": 1,
-      "Score_Opp": 4.769047930490114,
+      "Score_Opp": 4.696765259729013,
       "Score_Cho": 8.229712231247582,
       "Score_Vec": 4.622158531899133,
-      "OppChoVec": 4.14501058814251
+      "OppChoVec": 3.7814469756438824
     },
     "Valle-d'Orezza": {
       "cluster": 1,
       "Score_Opp": 0.0,
       "Score_Cho": 10.0,
       "Score_Vec": 5.296436305199808,
-      "OppChoVec": 3.6812630429729265
+      "OppChoVec": 3.3604612163994183
     },
     "Zoza": {
       "cluster": 1,
-      "Score_Opp": 2.5506855098090915,
+      "Score_Opp": 2.5132311694506937,
       "Score_Cho": 10.0,
       "Score_Vec": 3.420773147457608,
-      "OppChoVec": 3.832005617872703
+      "OppChoVec": 3.497435991756462
     },
     "Lano": {
       "cluster": 1,
-      "Score_Opp": 2.9971159268234118,
+      "Score_Opp": 2.951443216642841,
       "Score_Cho": 10.0,
       "Score_Vec": 5.508970301060241,
-      "OppChoVec": 4.960683859350882
+      "OppChoVec": 4.525393036761553
     },
     "Mazzola": {
-      "cluster": 1,
-      "Score_Opp": 6.481182743401346,
+      "cluster": 3,
+      "Score_Opp": 6.385041255864037,
       "Score_Cho": 7.889959993179224,
       "Score_Vec": 4.252669001532716,
-      "OppChoVec": 4.924079420112521
+      "OppChoVec": 4.49240833891446
     },
     "Scata": {
       "cluster": 1,
-      "Score_Opp": 6.343676723713885,
+      "Score_Opp": 6.248346006618601,
       "Score_Cho": 9.389198945393986,
       "Score_Vec": 2.854861274697172,
-      "OppChoVec": 5.498673284815437
+      "OppChoVec": 5.015260035408483
     },
     "Grosseto-Prugna": {
-      "cluster": 2,
-      "Score_Opp": 8.934027377322192,
+      "cluster": 3,
+      "Score_Opp": 8.786129472147625,
       "Score_Cho": 8.913174215346636,
       "Score_Vec": 6.279797122086428,
-      "OppChoVec": 9.152207322674336
+      "OppChoVec": 8.331113743145282
     },
     "Ucciani": {
-      "cluster": 1,
-      "Score_Opp": 7.77789517691204,
+      "cluster": 3,
+      "Score_Opp": 7.64789253049678,
       "Score_Cho": 9.366662374495922,
       "Score_Vec": 4.614261218286079,
-      "OppChoVec": 7.524954186882965
+      "OppChoVec": 6.850288512993403
     },
     "Campi": {
       "cluster": 1,
-      "Score_Opp": 5.848407966483007,
+      "Score_Opp": 5.760292794946533,
       "Score_Cho": 10.0,
       "Score_Vec": 5.637000485657029,
-      "OppChoVec": 6.968467211732037
+      "OppChoVec": 6.354880680344647
     },
     "Monacia-d'Orezza": {
       "cluster": 1,
-      "Score_Opp": 4.235897253486122,
+      "Score_Opp": 4.172884310853898,
       "Score_Cho": 7.78948189761633,
       "Score_Vec": 3.0929562465772524,
-      "OppChoVec": 2.8955034924787877
+      "OppChoVec": 2.6433856634321
     },
     "Pianello": {
       "cluster": 1,
-      "Score_Opp": 5.738933410816461,
+      "Score_Opp": 5.653965699742929,
       "Score_Cho": 10.0,
       "Score_Vec": 1.7688560452211939,
-      "OppChoVec": 5.159070407033318
+      "OppChoVec": 4.706739700773746
     },
     "Argiusta-Moriccio": {
       "cluster": 1,
-      "Score_Opp": 4.25407529146052,
+      "Score_Opp": 4.191045257811255,
       "Score_Cho": 9.3640965484321,
       "Score_Vec": 3.089426544018669,
-      "OppChoVec": 4.111426053280467
+      "OppChoVec": 3.7518266230333177
     },
     "Bonifacio": {
       "cluster": 3,
-      "Score_Opp": 7.546617590243859,
+      "Score_Opp": 8.694654116586719,
       "Score_Cho": 6.447099374855062,
       "Score_Vec": 3.838452809531921,
-      "OppChoVec": 4.46867408548236
+      "OppChoVec": 5.08447217939516
     },
     "San-Gavino-di-Carbini": {
       "cluster": 3,
-      "Score_Opp": 8.427169503545004,
+      "Score_Opp": 8.286956833744467,
       "Score_Cho": 5.173681113902168,
       "Score_Vec": 5.371301097922181,
-      "OppChoVec": 4.959757898394103
+      "OppChoVec": 4.5126338288582515
     },
     "Tolla": {
       "cluster": 1,
-      "Score_Opp": 6.761922801615405,
+      "Score_Opp": 6.659954183533979,
       "Score_Cho": 9.199638118985726,
       "Score_Vec": 4.424636269186184,
-      "OppChoVec": 6.363329712349381
+      "OppChoVec": 5.802984131194857
     },
     "Centuri": {
       "cluster": 1,
-      "Score_Opp": 3.9114763603226077,
+      "Score_Opp": 3.8525673565820022,
       "Score_Cho": 8.924019255625726,
       "Score_Vec": 4.3794646197348195,
-      "OppChoVec": 4.068552293828133
+      "OppChoVec": 3.712251868848184
     },
     "Piazzole": {
       "cluster": 1,
-      "Score_Opp": 5.701104218782885,
+      "Score_Opp": 5.614544124481736,
       "Score_Cho": 10.0,
       "Score_Vec": 6.082707308380714,
-      "OppChoVec": 7.085770612854177
+      "OppChoVec": 6.461347301663622
     },
     "Tasso": {
       "cluster": 1,
-      "Score_Opp": 4.379177213591082,
+      "Score_Opp": 4.314075681996489,
       "Score_Cho": 9.702430255448348,
       "Score_Vec": 2.0722944339191245,
-      "OppChoVec": 4.090546932160986
+      "OppChoVec": 3.732663538293315
     },
     "Moïta": {
       "cluster": 1,
-      "Score_Opp": 5.52511430021026,
+      "Score_Opp": 5.443557863280565,
       "Score_Cho": 10.0,
       "Score_Vec": 1.326695912018713,
-      "OppChoVec": 4.845597972558903
+      "OppChoVec": 4.421172889548228
     },
     "Stazzona": {
-      "cluster": 1,
-      "Score_Opp": 6.079619263329883,
+      "cluster": 3,
+      "Score_Opp": 5.9886050177721515,
       "Score_Cho": 8.167600833472646,
       "Score_Vec": 4.5439116720598,
-      "OppChoVec": 4.974150306092714
+      "OppChoVec": 4.537483133390507
     },
     "Cannelle": {
       "cluster": 1,
-      "Score_Opp": 6.230115857090251,
+      "Score_Opp": 6.135872598829833,
       "Score_Cho": 9.599819998706407,
       "Score_Vec": 4.123243877986569,
-      "OppChoVec": 6.152045195955581
+      "OppChoVec": 5.610349416525456
     },
     "Olmeto": {
-      "cluster": 2,
-      "Score_Opp": 7.971227372057367,
+      "cluster": 3,
+      "Score_Opp": 7.838001587192328,
       "Score_Cho": 8.291577915528435,
       "Score_Vec": 4.856207196435992,
-      "OppChoVec": 6.818504793719878
+      "OppChoVec": 6.206274222532347
     },
     "Cervione": {
-      "cluster": 1,
-      "Score_Opp": 8.017508139273335,
+      "cluster": 3,
+      "Score_Opp": 7.8839416141701,
       "Score_Cho": 8.40757351194929,
       "Score_Vec": 3.454071337163058,
-      "OppChoVec": 6.30423683205798
+      "OppChoVec": 5.738063334832281
     },
     "Giuncaggio": {
       "cluster": 1,
-      "Score_Opp": 3.3417559448012257,
+      "Score_Opp": 3.2916890575749265,
       "Score_Cho": 8.163569576481258,
       "Score_Vec": 3.5964418558316478,
-      "OppChoVec": 2.868924149722527
+      "OppChoVec": 2.6190930659196225
     },
     "Nessa": {
-      "cluster": 1,
-      "Score_Opp": 6.768825998753645,
+      "cluster": 3,
+      "Score_Opp": 7.941216464294096,
       "Score_Cho": 8.77839789078797,
       "Score_Vec": 4.28830889442077,
-      "OppChoVec": 5.924751091083424
+      "OppChoVec": 6.448973611108951
     },
     "Novella": {
-      "cluster": 1,
-      "Score_Opp": 7.422148584649704,
+      "cluster": 3,
+      "Score_Opp": 8.571218217752811,
       "Score_Cho": 8.839477996248576,
       "Score_Vec": 3.6094662074562303,
-      "OppChoVec": 6.227596428480532
+      "OppChoVec": 6.770407841605364
     },
     "Levie": {
-      "cluster": 1,
-      "Score_Opp": 7.850470477504848,
+      "cluster": 3,
+      "Score_Opp": 7.720040120259581,
       "Score_Cho": 7.992526576789717,
       "Score_Vec": 2.8094643541883086,
-      "OppChoVec": 5.5211415799594405
+      "OppChoVec": 5.025368100421524
     },
     "Castiglione": {
       "cluster": 1,
-      "Score_Opp": 5.376934604127621,
+      "Score_Opp": 5.295298999487232,
       "Score_Cho": 10.0,
       "Score_Vec": 4.071448046630076,
-      "OppChoVec": 5.837480839202746
+      "OppChoVec": 5.323731338887374
     },
     "Rogliano": {
-      "cluster": 1,
-      "Score_Opp": 8.014356014862322,
+      "cluster": 3,
+      "Score_Opp": 7.881048285538569,
       "Score_Cho": 7.435954969204581,
       "Score_Vec": 3.557641215262513,
-      "OppChoVec": 5.516082441419169
+      "OppChoVec": 5.020288500850784
     },
     "Vignale": {
-      "cluster": 2,
-      "Score_Opp": 5.573487098790303,
+      "cluster": 3,
+      "Score_Opp": 5.489446108061755,
       "Score_Cho": 8.641384362670548,
       "Score_Vec": 5.7121656810997585,
-      "OppChoVec": 5.544077678150491
+      "OppChoVec": 5.056631718295323
     },
     "Partinello": {
       "cluster": 1,
-      "Score_Opp": 4.250177409432164,
+      "Score_Opp": 4.173080144144193,
       "Score_Cho": 7.550008017200342,
       "Score_Vec": 4.23844227355006,
-      "OppChoVec": 3.1610686091419478
+      "OppChoVec": 2.8781052774656772
     },
     "Ghisonaccia": {
-      "cluster": 3,
-      "Score_Opp": 7.696410860778325,
+      "cluster": 2,
+      "Score_Opp": 7.567976924123295,
       "Score_Cho": 4.031809043149021,
       "Score_Vec": 3.3578476727929116,
-      "OppChoVec": 2.8042992751972355
+      "OppChoVec": 2.5506081616385305
     },
     "Tox": {
       "cluster": 1,
-      "Score_Opp": 6.410962616859371,
+      "Score_Opp": 6.315508401618928,
       "Score_Cho": 9.161069453011864,
       "Score_Vec": 3.5051764473263596,
-      "OppChoVec": 5.62321280552602
+      "OppChoVec": 5.129410867784163
     },
     "Volpajola": {
-      "cluster": 1,
-      "Score_Opp": 7.8214875824344245,
+      "cluster": 3,
+      "Score_Opp": 7.690445205644152,
       "Score_Cho": 9.181722771934705,
       "Score_Vec": 3.841488520792255,
-      "OppChoVec": 7.01117913242992
+      "OppChoVec": 6.381874258077489
     },
     "Zicavo": {
       "cluster": 1,
-      "Score_Opp": 5.245008379402138,
+      "Score_Opp": 5.153591055357829,
       "Score_Cho": 9.410902536166788,
       "Score_Vec": 3.3134553555660866,
-      "OppChoVec": 4.888710984927523
+      "OppChoVec": 4.4514117628040255
     },
     "Alando": {
-      "cluster": 1,
-      "Score_Opp": 8.157778142205283,
+      "cluster": 3,
+      "Score_Opp": 8.036262691932196,
       "Score_Cho": 8.673689138569799,
       "Score_Vec": 1.6651217823008593,
-      "OppChoVec": 5.929890325750417
+      "OppChoVec": 5.408768055873275
     },
     "Croce": {
       "cluster": 1,
-      "Score_Opp": 3.0242449521751427,
+      "Score_Opp": 2.9787583754120464,
       "Score_Cho": 9.663616377372005,
       "Score_Vec": 3.9260957566445254,
-      "OppChoVec": 3.9926994130584283
+      "OppChoVec": 3.6433781495307622
     },
     "Feliceto": {
-      "cluster": 1,
-      "Score_Opp": 6.514633649208231,
+      "cluster": 3,
+      "Score_Opp": 7.691113819401705,
       "Score_Cho": 7.6062162469055234,
       "Score_Vec": 2.965113007598317,
-      "OppChoVec": 4.195571638487267
+      "OppChoVec": 4.768570490810118
     },
     "Vezzani": {
       "cluster": 1,
-      "Score_Opp": 4.390340424499562,
+      "Score_Opp": 4.325331463204565,
       "Score_Cho": 7.431255643870359,
       "Score_Vec": 2.9105630155977105,
-      "OppChoVec": 2.667562284351679
+      "OppChoVec": 2.4357624405487766
     },
     "Afa": {
-      "cluster": 2,
-      "Score_Opp": 7.42230401790697,
+      "cluster": 3,
+      "Score_Opp": 8.584599176673901,
       "Score_Cho": 8.53231195991003,
       "Score_Vec": 10.0,
-      "OppChoVec": 9.594213564653
+      "OppChoVec": 10.0
     },
     "Cardo-Torgia": {
       "cluster": 1,
-      "Score_Opp": 2.788010806255346,
+      "Score_Opp": 2.7452263379410233,
       "Score_Cho": 10.0,
       "Score_Vec": 2.999197654102887,
-      "OppChoVec": 3.7872363766357386
+      "OppChoVec": 3.4557691573014466
     },
     "Tavaco": {
-      "cluster": 1,
-      "Score_Opp": 7.066844231309405,
+      "cluster": 3,
+      "Score_Opp": 6.959744389904742,
       "Score_Cho": 8.335823883258236,
       "Score_Vec": 5.139393795132716,
-      "OppChoVec": 6.19029102935319
+      "OppChoVec": 5.644754585142618
     },
     "Biguglia": {
-      "cluster": 2,
-      "Score_Opp": 8.755455921493482,
+      "cluster": 3,
+      "Score_Opp": 9.884747755230409,
       "Score_Cho": 7.755002461435594,
       "Score_Vec": 8.10499349738346,
-      "OppChoVec": 8.934118284492268
+      "OppChoVec": 9.450055952061714
     },
     "Carticasi": {
       "cluster": 1,
-      "Score_Opp": 3.132741180263326,
+      "Score_Opp": 3.0840300693305274,
       "Score_Cho": 10.0,
       "Score_Vec": 2.266381514937703,
-      "OppChoVec": 3.695913938338741
+      "OppChoVec": 3.37206827808831
     },
     "Cateri": {
       "cluster": 1,
-      "Score_Opp": 5.210229788461812,
+      "Score_Opp": 5.118703242191338,
       "Score_Cho": 9.054018762950772,
       "Score_Vec": 4.332616919947901,
-      "OppChoVec": 4.9924052002720485
+      "OppChoVec": 4.545502974540106
     },
     "Giocatojo": {
       "cluster": 1,
-      "Score_Opp": 3.933475537082565,
+      "Score_Opp": 3.875078964507198,
       "Score_Cho": 8.745381617566025,
       "Score_Vec": 2.4917654672041025,
-      "OppChoVec": 3.2167661943072297
+      "OppChoVec": 2.9363044476450573
     },
     "Morosaglia": {
-      "cluster": 1,
-      "Score_Opp": 7.444035296886717,
+      "cluster": 3,
+      "Score_Opp": 7.319485571326403,
       "Score_Cho": 8.059513539176539,
       "Score_Vec": 3.19476420387266,
-      "OppChoVec": 5.388496302511808
+      "OppChoVec": 4.9046961405630585
     },
     "Quasquara": {
       "cluster": 1,
-      "Score_Opp": 2.9977892048113066,
+      "Score_Opp": 2.953581694954573,
       "Score_Cho": 8.928748919614067,
       "Score_Vec": 2.976619047662086,
-      "OppChoVec": 3.0373529431794988
+      "OppChoVec": 2.7730000316806063
     },
     "Barbaggio": {
-      "cluster": 2,
-      "Score_Opp": 8.45719293107486,
+      "cluster": 3,
+      "Score_Opp": 8.316170970965421,
       "Score_Cho": 8.457778068104417,
       "Score_Vec": 5.867174902111644,
-      "OppChoVec": 7.9732173422422115
+      "OppChoVec": 7.257267418869253
     },
     "Popolasca": {
       "cluster": 1,
-      "Score_Opp": 5.296674997549504,
+      "Score_Opp": 5.2182416651284615,
       "Score_Cho": 10.0,
       "Score_Vec": 5.535349720675429,
-      "OppChoVec": 6.482119175389915
+      "OppChoVec": 5.912714550403311
     },
     "Orto": {
       "cluster": 1,
-      "Score_Opp": 2.5183336441601236,
+      "Score_Opp": 2.4788078036419927,
       "Score_Cho": 9.412393922151178,
       "Score_Vec": 6.277358442035348,
-      "OppChoVec": 4.566550914124531
+      "OppChoVec": 4.165810980746382
     },
     "Pianottoli-Caldarello": {
-      "cluster": 1,
-      "Score_Opp": 8.190505310384447,
+      "cluster": 3,
+      "Score_Opp": 9.328688885158579,
       "Score_Cho": 8.377385648250282,
       "Score_Vec": 4.30753655734912,
-      "OppChoVec": 6.833070232926489
+      "OppChoVec": 7.401454675438254
     },
     "Urbalacone": {
       "cluster": 1,
-      "Score_Opp": 6.350077912826954,
+      "Score_Opp": 6.2410035181557,
       "Score_Cho": 10.0,
       "Score_Vec": 2.537133478304378,
-      "OppChoVec": 5.928974238469264
+      "OppChoVec": 5.397307255683296
     },
     "Canari": {
       "cluster": 1,
-      "Score_Opp": 5.605404730217739,
+      "Score_Opp": 5.5220200358478335,
       "Score_Cho": 8.72037658256297,
       "Score_Vec": 2.1183586972207675,
-      "OppChoVec": 4.106001488913155
+      "OppChoVec": 3.7466122961004804
     },
     "Tralonca": {
-      "cluster": 1,
-      "Score_Opp": 6.8841896870925705,
+      "cluster": 3,
+      "Score_Opp": 6.78081032937396,
       "Score_Cho": 8.35678161282749,
       "Score_Vec": 4.8887663765757186,
-      "OppChoVec": 5.932533826953414
+      "OppChoVec": 5.410634801066103
     },
     "Vescovato": {
       "cluster": 3,
-      "Score_Opp": 8.11491722668428,
+      "Score_Opp": 7.979654471891159,
       "Score_Cho": 6.635470942296587,
       "Score_Vec": 5.3948607284275525,
-      "OppChoVec": 5.802100212695841
+      "OppChoVec": 5.280375442616946
     },
     "Lopigna": {
       "cluster": 1,
-      "Score_Opp": 4.470834161994512,
+      "Score_Opp": 4.4027985233965286,
       "Score_Cho": 10.0,
       "Score_Vec": 4.837579730709981,
-      "OppChoVec": 5.548546809777529
+      "OppChoVec": 5.060640595266418
     },
     "Matra": {
       "cluster": 1,
-      "Score_Opp": 6.4119673261730545,
+      "Score_Opp": 6.315028847880266,
       "Score_Cho": 10.0,
       "Score_Vec": 4.601514289323793,
-      "OppChoVec": 6.909682477947344
+      "OppChoVec": 6.300873661170856
     },
     "Penta-Acquatella": {
       "cluster": 1,
-      "Score_Opp": 3.457944597624045,
+      "Score_Opp": 3.404969069062107,
       "Score_Cho": 10.0,
       "Score_Vec": 4.76192183730891,
-      "OppChoVec": 4.877156023372912
+      "OppChoVec": 4.448917114804371
     },
     "Pietralba": {
       "cluster": 1,
-      "Score_Opp": 5.897602964942986,
+      "Score_Opp": 7.084121208951429,
       "Score_Cho": 8.967744202535844,
       "Score_Vec": 4.958791309812155,
-      "OppChoVec": 5.710302616086769
+      "OppChoVec": 6.184682310812752
     },
     "Prunelli-di-Casacconi": {
       "cluster": 1,
-      "Score_Opp": 5.712049611396829,
+      "Score_Opp": 5.6262206347623245,
       "Score_Cho": 9.213515483078194,
       "Score_Vec": 4.0078774900589575,
-      "OppChoVec": 5.350177405896433
+      "OppChoVec": 4.880067637997928
     },
     "Ventiseri": {
-      "cluster": 1,
-      "Score_Opp": 8.691317738131048,
+      "cluster": 3,
+      "Score_Opp": 8.547159718156315,
       "Score_Cho": 8.574127288166705,
       "Score_Vec": 4.419718867816364,
-      "OppChoVec": 7.556893743658366
+      "OppChoVec": 6.8781470297786615
     },
     "Arro": {
       "cluster": 1,
-      "Score_Opp": 2.407110416559211,
+      "Score_Opp": 2.3711703851681682,
       "Score_Cho": 10.0,
       "Score_Vec": 3.796952739111103,
-      "OppChoVec": 3.911898328496899
+      "OppChoVec": 3.5700061636899063
     },
     "Carbuccia": {
-      "cluster": 1,
-      "Score_Opp": 7.492505985507137,
+      "cluster": 3,
+      "Score_Opp": 7.3672617361622486,
       "Score_Cho": 8.282208434531949,
       "Score_Vec": 4.410411172281545,
-      "OppChoVec": 6.161346911979181
+      "OppChoVec": 5.608715285708854
     },
     "Sari-Solenzara": {
-      "cluster": 1,
-      "Score_Opp": 8.336070502561979,
+      "cluster": 3,
+      "Score_Opp": 8.197703012123084,
       "Score_Cho": 7.808868412100888,
       "Score_Vec": 2.90379747370461,
-      "OppChoVec": 5.836915593461491
+      "OppChoVec": 5.3120814337648925
     },
     "Ajaccio": {
       "cluster": 3,
-      "Score_Opp": 10.0,
+      "Score_Opp": 9.82407576716962,
       "Score_Cho": 5.035363081429978,
       "Score_Vec": 5.795934419822773,
-      "OppChoVec": 6.557838990767579
+      "OppChoVec": 5.955508646694971
     },
     "Mela": {
       "cluster": 1,
-      "Score_Opp": 1.1600749359590703,
+      "Score_Opp": 1.1408547928727004,
       "Score_Cho": 9.372690808783013,
       "Score_Vec": 5.849029308890307,
-      "OppChoVec": 3.749544488511704
+      "OppChoVec": 3.4216770020419256
     },
     "Calenzana": {
       "cluster": 3,
-      "Score_Opp": 8.24327033217697,
+      "Score_Opp": 8.106016678723044,
       "Score_Cho": 6.973126323917441,
       "Score_Vec": 4.495373449200652,
-      "OppChoVec": 5.761242788939887
+      "OppChoVec": 5.242995781065188
     },
     "Manso": {
-      "cluster": 1,
-      "Score_Opp": 7.733162376835483,
+      "cluster": 3,
+      "Score_Opp": 7.603106431166411,
       "Score_Cho": 9.787059679247749,
       "Score_Vec": 4.538575481200075,
-      "OppChoVec": 7.858902603271859
+      "OppChoVec": 7.153917657070731
     },
     "Montegrosso": {
-      "cluster": 2,
-      "Score_Opp": 7.968103552063457,
+      "cluster": 3,
+      "Score_Opp": 7.834838676809359,
       "Score_Cho": 8.213956121014768,
       "Score_Vec": 5.775516823984414,
-      "OppChoVec": 7.218476587857188
+      "OppChoVec": 6.570560538796179
     },
     "Nonza": {
       "cluster": 1,
-      "Score_Opp": 6.9619188457323595,
+      "Score_Opp": 6.857933408821398,
       "Score_Cho": 9.562066244819418,
       "Score_Vec": 4.963137063006327,
-      "OppChoVec": 7.142703072178587
+      "OppChoVec": 6.514102502181456
     },
     "Vallica": {
       "cluster": 1,
-      "Score_Opp": 6.2204721833851595,
+      "Score_Opp": 6.127060197176962,
       "Score_Cho": 9.171055997450066,
       "Score_Vec": 1.9755572764922211,
-      "OppChoVec": 4.871234303856703
+      "OppChoVec": 4.44345226192284
     },
     "Velone-Orneto": {
       "cluster": 1,
-      "Score_Opp": 5.432318248922048,
+      "Score_Opp": 5.351010721220479,
       "Score_Cho": 9.742106698025413,
       "Score_Vec": 4.980168707447655,
-      "OppChoVec": 6.066625848752121
+      "OppChoVec": 5.5333783917480215
     },
     "San-Gavino-di-Fiumorbo": {
       "cluster": 1,
-      "Score_Opp": 3.3622334570426067,
+      "Score_Opp": 3.3003875123244613,
       "Score_Cho": 10.0,
       "Score_Vec": 3.5672220183563863,
-      "OppChoVec": 4.31196515360757
+      "OppChoVec": 3.9284917431452424
     },
     "Conca": {
       "cluster": 3,
-      "Score_Opp": 6.853181163566405,
+      "Score_Opp": 6.737114974229948,
       "Score_Cho": 6.5812363932525395,
       "Score_Vec": 6.018915642956248,
-      "OppChoVec": 4.997444641617794
+      "OppChoVec": 4.54868222897476
     },
     "Verdèse": {
       "cluster": 1,
-      "Score_Opp": 3.3823494780619336,
+      "Score_Opp": 3.3328269478167383,
       "Score_Cho": 8.167596836181959,
       "Score_Vec": 3.1464992389110504,
-      "OppChoVec": 2.730073834549059
+      "OppChoVec": 2.4930617603666536
     },
     "Monacia-d'Aullène": {
-      "cluster": 1,
-      "Score_Opp": 7.8014012686540255,
+      "cluster": 3,
+      "Score_Opp": 8.945901786341135,
       "Score_Cho": 8.913964294819314,
       "Score_Vec": 3.2252583656531053,
-      "OppChoVec": 6.462747698123231
+      "OppChoVec": 7.021571279783018
     },
     "Pruno": {
       "cluster": 1,
-      "Score_Opp": 6.786296769310565,
+      "Score_Opp": 6.683904357619834,
       "Score_Cho": 9.161067516097702,
       "Score_Vec": 3.027367418003084,
-      "OppChoVec": 5.723292772245781
+      "OppChoVec": 5.219575043018773
     },
     "Solaro": {
-      "cluster": 1,
-      "Score_Opp": 5.853027415293609,
+      "cluster": 3,
+      "Score_Opp": 5.764174198112152,
       "Score_Cho": 8.662326662342593,
       "Score_Vec": 4.740793943631242,
-      "OppChoVec": 5.30864063406904
+      "OppChoVec": 4.841545139322433
     },
     "Taglio-Isolaccio": {
-      "cluster": 1,
-      "Score_Opp": 5.995589629072031,
+      "cluster": 3,
+      "Score_Opp": 5.9048498257810955,
       "Score_Cho": 8.220244240515536,
       "Score_Vec": 5.210140722202103,
-      "OppChoVec": 5.260566979295093
+      "OppChoVec": 4.797868470127373
     },
     "Zuani": {
       "cluster": 1,
-      "Score_Opp": 5.87786339762533,
+      "Score_Opp": 5.789364756612924,
       "Score_Cho": 8.710531106942858,
       "Score_Vec": 3.123237958598635,
-      "OppChoVec": 4.671619875348668
+      "OppChoVec": 4.261430614532405
     },
     "Casanova": {
-      "cluster": 2,
-      "Score_Opp": 7.064448552808854,
+      "cluster": 3,
+      "Score_Opp": 6.958059603677516,
       "Score_Cho": 8.591969408455789,
       "Score_Vec": 5.82965361929888,
-      "OppChoVec": 6.768884181460514
+      "OppChoVec": 6.172648926637523
     },
     "Poggio-d'Oletta": {
-      "cluster": 2,
-      "Score_Opp": 7.411435235611109,
+      "cluster": 3,
+      "Score_Opp": 7.300070861643789,
       "Score_Cho": 9.058688169885725,
       "Score_Vec": 6.922598669867009,
-      "OppChoVec": 8.13473859046049
+      "OppChoVec": 7.417684476935843
     },
     "Zonza": {
       "cluster": 3,
-      "Score_Opp": 8.091980469258363,
+      "Score_Opp": 9.231139119767247,
       "Score_Cho": 6.642662388229729,
       "Score_Vec": 5.097522563851003,
-      "OppChoVec": 5.6434964433891155
+      "OppChoVec": 6.250715965508647
     },
     "Erbajolo": {
       "cluster": 1,
-      "Score_Opp": 4.741580158985126,
+      "Score_Opp": 4.6705861791275245,
       "Score_Cho": 10.0,
       "Score_Vec": 5.713498876943803,
-      "OppChoVec": 6.163650661039176
+      "OppChoVec": 5.621931003345565
     },
     "Rapaggio": {
       "cluster": 1,
-      "Score_Opp": 5.409902922211064,
+      "Score_Opp": 5.327148696328232,
       "Score_Cho": 8.143164793997716,
       "Score_Vec": 2.7509252007952463,
-      "OppChoVec": 3.750886768968911
+      "OppChoVec": 3.4215487134730047
     },
     "Rapale": {
       "cluster": 1,
-      "Score_Opp": 4.475738844720944,
+      "Score_Opp": 4.407442965645822,
       "Score_Cho": 8.667922569607061,
       "Score_Vec": 5.07034269909334,
-      "OppChoVec": 4.505976554354259
+      "OppChoVec": 4.110278383640672
     },
     "Serra-di-Fiumorbo": {
       "cluster": 1,
-      "Score_Opp": 6.455156726222723,
+      "Score_Opp": 6.344728836590146,
       "Score_Cho": 8.891051192508082,
       "Score_Vec": 4.914611892252482,
-      "OppChoVec": 6.063012817897006
+      "OppChoVec": 5.519481196053579
     },
     "Arbori": {
       "cluster": 1,
-      "Score_Opp": 5.453176840971496,
+      "Score_Opp": 5.371600787516501,
       "Score_Cho": 9.5536452924765,
       "Score_Vec": 5.484485056894942,
-      "OppChoVec": 6.156555333794128
+      "OppChoVec": 5.615374577753318
     },
     "Piedicroce": {
       "cluster": 1,
-      "Score_Opp": 6.965485571412769,
+      "Score_Opp": 6.860506343754,
       "Score_Cho": 9.698566114451374,
       "Score_Vec": 4.90594154416312,
-      "OppChoVec": 7.249144748326594
+      "OppChoVec": 6.610347480029024
     },
     "Pila-Canale": {
       "cluster": 1,
-      "Score_Opp": 5.804434764313897,
+      "Score_Opp": 5.704445045151604,
       "Score_Cho": 7.156262759884662,
       "Score_Vec": 3.836536852463737,
-      "OppChoVec": 3.6928027504758947
+      "OppChoVec": 3.3613676347398362
     },
     "Noceta": {
       "cluster": 1,
-      "Score_Opp": 3.9813198371313154,
+      "Score_Opp": 3.921487024191811,
       "Score_Cho": 9.005266853927349,
       "Score_Vec": 4.374489109793615,
-      "OppChoVec": 4.173531166337145
+      "OppChoVec": 3.8079893441401302
     },
     "Cozzano": {
-      "cluster": 1,
-      "Score_Opp": 7.545253529555263,
+      "cluster": 3,
+      "Score_Opp": 7.419784492571795,
       "Score_Cho": 8.173855380510723,
       "Score_Vec": 3.4501704751919027,
-      "OppChoVec": 5.680055141250295
+      "OppChoVec": 5.170682673680627
     },
     "Cuttoli-Corticchiato": {
-      "cluster": 2,
-      "Score_Opp": 6.609019365793346,
+      "cluster": 3,
+      "Score_Opp": 6.508903020845588,
       "Score_Cho": 8.946182133995787,
       "Score_Vec": 5.7930423921817855,
-      "OppChoVec": 6.6821228194842135
+      "OppChoVec": 6.09323935814801
     },
     "Barrettali": {
       "cluster": 1,
-      "Score_Opp": 5.239960270128287,
+      "Score_Opp": 5.1483853428230555,
       "Score_Cho": 9.161068431023065,
       "Score_Vec": 5.166078454246579,
-      "OppChoVec": 5.488991370100669
+      "OppChoVec": 4.998137473911519
     },
     "Monticello": {
-      "cluster": 2,
-      "Score_Opp": 8.077916021441581,
+      "cluster": 3,
+      "Score_Opp": 9.217522559315597,
       "Score_Cho": 7.936392148335062,
       "Score_Vec": 5.071673331532568,
-      "OppChoVec": 6.70716394241332
+      "OppChoVec": 7.27315944741161
     },
     "Ota": {
       "cluster": 1,
-      "Score_Opp": 5.224890884075987,
+      "Score_Opp": 5.1334715700327145,
       "Score_Cho": 8.059056188135408,
       "Score_Vec": 0.0,
-      "OppChoVec": 2.7074809100273995
+      "OppChoVec": 2.4642402716195098
     },
     "Pastricciola": {
       "cluster": 1,
-      "Score_Opp": 2.212052957486089,
+      "Score_Opp": 2.1783456497061953,
       "Score_Cho": 9.23482065686719,
       "Score_Vec": 3.3817822382163794,
-      "OppChoVec": 3.054077468357306
+      "OppChoVec": 2.787867531838965
     },
     "Sari-d'Orcino": {
-      "cluster": 1,
-      "Score_Opp": 7.068107973693834,
+      "cluster": 3,
+      "Score_Opp": 6.962334555974393,
       "Score_Cho": 8.038777317767048,
       "Score_Vec": 3.818588761332026,
-      "OppChoVec": 5.3244633952578635
+      "OppChoVec": 4.856644023941387
     },
     "Aléria": {
-      "cluster": 3,
-      "Score_Opp": 7.85794737112426,
+      "cluster": 2,
+      "Score_Opp": 7.726612122531508,
       "Score_Cho": 5.661520698610722,
       "Score_Vec": 3.2553127926556598,
-      "OppChoVec": 3.9227515078255335
+      "OppChoVec": 3.568815341189504
     },
     "Antisanti": {
-      "cluster": 3,
-      "Score_Opp": 5.529803862035244,
+      "cluster": 2,
+      "Score_Opp": 5.447009246637218,
       "Score_Cho": 4.356244704189828,
       "Score_Vec": 3.510852446934611,
-      "OppChoVec": 1.635711709201182
+      "OppChoVec": 1.4947353401007504
     },
     "Isolaccio-di-Fiumorbo": {
       "cluster": 1,
-      "Score_Opp": 4.007894178239577,
+      "Score_Opp": 3.9485858823547035,
       "Score_Cho": 9.571815214867026,
       "Score_Vec": 3.166990573386407,
-      "OppChoVec": 4.164952840212427
+      "OppChoVec": 3.8006733285548933
     },
     "Canale-di-Verde": {
-      "cluster": 1,
-      "Score_Opp": 5.902033805590192,
+      "cluster": 3,
+      "Score_Opp": 5.812968774897115,
       "Score_Cho": 7.932753529029084,
       "Score_Vec": 4.3538241614591024,
-      "OppChoVec": 4.569024493878965
+      "OppChoVec": 4.167778165092307
     },
     "Furiani": {
-      "cluster": 2,
-      "Score_Opp": 8.482983418125842,
+      "cluster": 3,
+      "Score_Opp": 9.61661349665952,
       "Score_Cho": 8.00017793076629,
       "Score_Vec": 7.983622154767234,
-      "OppChoVec": 8.808740602693558
+      "OppChoVec": 9.312263511241033
     },
     "Oletta": {
-      "cluster": 1,
-      "Score_Opp": 7.208727666273214,
+      "cluster": 3,
+      "Score_Opp": 7.0998042526936525,
       "Score_Cho": 8.586850423615623,
       "Score_Vec": 4.511905845323961,
-      "OppChoVec": 6.231705301987596
+      "OppChoVec": 5.682706872549476
     },
     "Sorio": {
       "cluster": 1,
-      "Score_Opp": 2.9770446441959946,
+      "Score_Opp": 2.9337410394587806,
       "Score_Cho": 10.0,
       "Score_Vec": 3.7928018580941676,
-      "OppChoVec": 4.194989642582914
+      "OppChoVec": 3.8284919826436465
     },
     "Carpineto": {
       "cluster": 1,
-      "Score_Opp": 3.004699165147408,
+      "Score_Opp": 2.9596162748177886,
       "Score_Cho": 10.0,
       "Score_Vec": 4.987505476248641,
-      "OppChoVec": 4.7237129436251255
+      "OppChoVec": 4.309750931204653
     },
     "Castellare-di-Mercurio": {
       "cluster": 1,
-      "Score_Opp": 6.259046613333725,
+      "Score_Opp": 6.165916818454084,
       "Score_Cho": 9.274673747655358,
       "Score_Vec": 3.145472686562133,
-      "OppChoVec": 5.451058844780691
+      "OppChoVec": 4.9725526432007925
     },
     "Lucciana": {
       "cluster": 3,
-      "Score_Opp": 8.390872144608293,
+      "Score_Opp": 8.251085101276201,
       "Score_Cho": 6.772346213638933,
       "Score_Vec": 5.606558884087182,
-      "OppChoVec": 6.271039347218098
+      "OppChoVec": 5.70697262325066
     },
     "Poggio-di-Venaco": {
       "cluster": 1,
-      "Score_Opp": 4.65777261403659,
+      "Score_Opp": 4.5876539570125106,
       "Score_Cho": 7.537582701229154,
       "Score_Vec": 3.7886369780820353,
-      "OppChoVec": 3.2165149279858807
+      "OppChoVec": 2.935481642976489
     },
     "Corbara": {
-      "cluster": 2,
-      "Score_Opp": 8.872622294010968,
+      "cluster": 3,
+      "Score_Opp": 10.0,
       "Score_Cho": 8.205956322703106,
       "Score_Vec": 7.011423857939568,
-      "OppChoVec": 8.81820752678724
+      "OppChoVec": 9.346858698086486
     },
     "Muro": {
-      "cluster": 1,
-      "Score_Opp": 6.394698742394288,
+      "cluster": 3,
+      "Score_Opp": 7.573577305946012,
       "Score_Cho": 8.722361096787418,
       "Score_Vec": 3.380291350520851,
-      "OppChoVec": 5.175845139813605
+      "OppChoVec": 5.705659626183125
     },
     "Olmeta-di-Tuda": {
       "cluster": 1,
-      "Score_Opp": 4.560901005863448,
+      "Score_Opp": 4.49154864324682,
       "Score_Cho": 8.971708332720453,
       "Score_Vec": 6.551559915909273,
-      "OppChoVec": 5.532122853902161
+      "OppChoVec": 5.045666925763457
     },
     "Belvédère-Campomoro": {
-      "cluster": 2,
-      "Score_Opp": 7.587340447779118,
+      "cluster": 3,
+      "Score_Opp": 7.47277083101279,
       "Score_Cho": 7.998507573100798,
       "Score_Vec": 5.686468768663541,
-      "OppChoVec": 6.625433484262807
+      "OppChoVec": 6.04149708868392
     },
     "Murzo": {
       "cluster": 1,
-      "Score_Opp": 5.536784542426806,
+      "Score_Opp": 5.452368116893904,
       "Score_Cho": 8.97976107802873,
       "Score_Vec": 4.3957262741567025,
-      "OppChoVec": 5.190315331055072
+      "OppChoVec": 4.733576938714822
     },
     "Murato": {
       "cluster": 1,
-      "Score_Opp": 3.3140521961249436,
+      "Score_Opp": 3.264289363978032,
       "Score_Cho": 9.166487011098543,
       "Score_Vec": 5.378272508144315,
-      "OppChoVec": 4.361747605839505
+      "OppChoVec": 3.979728794393425
     },
     "Saint-Florent": {
-      "cluster": 1,
-      "Score_Opp": 8.001809854848679,
+      "cluster": 3,
+      "Score_Opp": 7.869239977464764,
       "Score_Cho": 8.066559728667508,
       "Score_Vec": 2.337405794287858,
-      "OppChoVec": 5.526376199122258
+      "OppChoVec": 5.030121416786626
     },
     "San-Giuliano": {
-      "cluster": 3,
-      "Score_Opp": 7.493173331113576,
+      "cluster": 2,
+      "Score_Opp": 7.367526933319462,
       "Score_Cho": 4.483618784946065,
       "Score_Vec": 3.887154629982592,
-      "OppChoVec": 3.1207507045665843
+      "OppChoVec": 2.8387877225476217
     },
     "Olcani": {
       "cluster": 1,
-      "Score_Opp": 4.936931436689298,
+      "Score_Opp": 4.861873793589391,
       "Score_Cho": 9.466426486701053,
       "Score_Vec": 2.5798475862925563,
-      "OppChoVec": 4.436488485139833
+      "OppChoVec": 4.046913605568616
     },
     "Carbini": {
       "cluster": 1,
-      "Score_Opp": 4.7231318212024735,
+      "Score_Opp": 4.65120786305761,
       "Score_Cho": 9.772446665931094,
       "Score_Vec": 4.031792965912454,
-      "OppChoVec": 5.149642808326248
+      "OppChoVec": 4.69692336814597
     },
     "Calacuccia": {
-      "cluster": 1,
-      "Score_Opp": 7.184934217351459,
+      "cluster": 3,
+      "Score_Opp": 7.065276529116121,
       "Score_Cho": 8.795504481732149,
       "Score_Vec": 2.6838645000952615,
-      "OppChoVec": 5.589801218323721
+      "OppChoVec": 5.089069577104119
     },
     "Ficaja": {
       "cluster": 1,
-      "Score_Opp": 3.3233520050359138,
+      "Score_Opp": 3.2733841235428662,
       "Score_Cho": 8.94497999658961,
       "Score_Vec": 2.867294523120671,
-      "OppChoVec": 3.1739587517072874
+      "OppChoVec": 2.897045292472274
     },
     "Ortale": {
       "cluster": 1,
-      "Score_Opp": 6.448095122510459,
+      "Score_Opp": 6.3515722379124275,
       "Score_Cho": 10.0,
       "Score_Vec": 4.060462545985083,
-      "OppChoVec": 6.6794645095892875
+      "OppChoVec": 6.091775322615901
     },
     "Patrimonio": {
       "cluster": 3,
-      "Score_Opp": 8.140004496713411,
+      "Score_Opp": 8.003939252064264,
       "Score_Cho": 7.1109510509440055,
       "Score_Vec": 4.945422108868598,
-      "OppChoVec": 5.994043398482384
+      "OppChoVec": 5.4548406319021945
     },
     "Casalta": {
       "cluster": 1,
-      "Score_Opp": 5.152152855332246,
+      "Score_Opp": 5.075354468477987,
       "Score_Cho": 9.516449165103573,
       "Score_Vec": 4.654455703943651,
-      "OppChoVec": 5.500958096675936
+      "OppChoVec": 5.018042471372189
     },
     "Farinole": {
-      "cluster": 2,
-      "Score_Opp": 6.202550561739177,
+      "cluster": 3,
+      "Score_Opp": 6.108391861956472,
       "Score_Cho": 7.910748564674995,
       "Score_Vec": 5.678001077777573,
-      "OppChoVec": 5.3849554053949555
+      "OppChoVec": 4.910963704256454
     },
     "Ghisoni": {
       "cluster": 1,
-      "Score_Opp": 5.3641471960135,
+      "Score_Opp": 5.283874914476585,
       "Score_Cho": 9.857654240001244,
       "Score_Vec": 1.6151465262111038,
-      "OppChoVec": 4.7085194260928604
+      "OppChoVec": 4.295513121848583
     },
     "Sermano": {
       "cluster": 1,
-      "Score_Opp": 6.553683316878864,
+      "Score_Opp": 6.454228010235729,
       "Score_Cho": 9.619501151314262,
       "Score_Vec": 4.1684020976247815,
-      "OppChoVec": 6.4572539119365
+      "OppChoVec": 5.888169392463755
     },
     "Altagène": {
       "cluster": 1,
-      "Score_Opp": 3.9461329566121934,
+      "Score_Opp": 3.8866697408843636,
       "Score_Cho": 9.47248988071194,
       "Score_Vec": 6.796083325808365,
-      "OppChoVec": 5.696909630982464
+      "OppChoVec": 5.1964375638081775
     },
     "Sainte-Lucie-de-Tallano": {
       "cluster": 1,
-      "Score_Opp": 5.350283734191522,
+      "Score_Opp": 5.256779580699935,
       "Score_Cho": 9.44476240770424,
       "Score_Vec": 2.6138274287272116,
-      "OppChoVec": 4.712841081154979
+      "OppChoVec": 4.290768118448074
     },
     "Tavera": {
-      "cluster": 1,
-      "Score_Opp": 5.495414988978732,
+      "cluster": 3,
+      "Score_Opp": 5.399292845532589,
       "Score_Cho": 8.123063408566885,
       "Score_Vec": 4.694438414839955,
-      "OppChoVec": 4.5799917150186475
+      "OppChoVec": 4.169325062508331
     },
     "Belgodère": {
       "cluster": 3,
-      "Score_Opp": 8.619451898191752,
+      "Score_Opp": 9.751051302558238,
       "Score_Cho": 7.137071559678946,
       "Score_Vec": 4.1359090142242,
-      "OppChoVec": 6.075026892875614
+      "OppChoVec": 6.698842629844041
     },
     "Chisa": {
       "cluster": 1,
-      "Score_Opp": 4.64238206241684,
+      "Score_Opp": 4.572365658564249,
       "Score_Cho": 8.968424323478988,
       "Score_Vec": 5.347185154670106,
-      "OppChoVec": 4.992878959599077
+      "OppChoVec": 4.554493678358881
     },
     "Fozzano": {
       "cluster": 1,
-      "Score_Opp": 6.059748835743031,
+      "Score_Opp": 5.969079670199484,
       "Score_Cho": 8.01847780301608,
       "Score_Vec": 3.1624846433190994,
-      "OppChoVec": 4.260128478195426
+      "OppChoVec": 3.886711198254595
     },
     "Zévaco": {
       "cluster": 1,
-      "Score_Opp": 4.899132189843558,
+      "Score_Opp": 4.811326223622661,
       "Score_Cho": 7.582250854438495,
       "Score_Vec": 3.815504898195222,
-      "OppChoVec": 3.4063084467419493
+      "OppChoVec": 3.100358097809614
     },
     "Piobetta": {
       "cluster": 1,
-      "Score_Opp": 2.7564606060535892,
+      "Score_Opp": 2.7143134421402237,
       "Score_Cho": 8.94497999658961,
       "Score_Vec": 4.391859372011683,
-      "OppChoVec": 3.4707716012532384
+      "OppChoVec": 3.1674061798626747
     },
     "San-Giovanni-di-Moriani": {
-      "cluster": 1,
-      "Score_Opp": 7.680939186913117,
+      "cluster": 3,
+      "Score_Opp": 7.5652251786773395,
       "Score_Cho": 7.801116203418349,
       "Score_Vec": 2.9051947783936938,
-      "OppChoVec": 5.255016186877342
+      "OppChoVec": 4.792643629555203
     },
     "Sarrola-Carcopino": {
-      "cluster": 2,
-      "Score_Opp": 8.375014826637981,
+      "cluster": 3,
+      "Score_Opp": 9.510074494071528,
       "Score_Cho": 7.93026038449638,
       "Score_Vec": 6.675556312093391,
-      "OppChoVec": 7.848005460601035
+      "OppChoVec": 8.386026179106437
     },
     "Castello-di-Rostino": {
-      "cluster": 1,
-      "Score_Opp": 6.723957008300375,
+      "cluster": 3,
+      "Score_Opp": 6.609318304113372,
       "Score_Cho": 7.904757202945475,
       "Score_Vec": 3.515381968465322,
-      "OppChoVec": 4.810181058665109
+      "OppChoVec": 4.377840497744475
     },
     "Lugo-di-Nazza": {
       "cluster": 1,
-      "Score_Opp": 4.383954211263839,
+      "Score_Opp": 4.3179978029402895,
       "Score_Cho": 8.431727063844741,
       "Score_Vec": 4.475600567088768,
-      "OppChoVec": 4.000054006797307
+      "OppChoVec": 3.649734399845486
     },
     "Saliceto": {
       "cluster": 1,
-      "Score_Opp": 5.3286206135769945,
+      "Score_Opp": 5.247081542035316,
       "Score_Cho": 9.495425888210127,
       "Score_Vec": 4.983189509401708,
-      "OppChoVec": 5.764925362941561
+      "OppChoVec": 5.257185790902643
     },
     "Sorbo-Ocagnano": {
-      "cluster": 2,
-      "Score_Opp": 8.001252127600434,
+      "cluster": 3,
+      "Score_Opp": 7.867718608042765,
       "Score_Cho": 7.859482338247389,
       "Score_Vec": 6.266182286743564,
-      "OppChoVec": 7.19173715951443
+      "OppChoVec": 6.546371588207606
     },
     "Soccia": {
       "cluster": 1,
-      "Score_Opp": 2.865696690039976,
+      "Score_Opp": 2.8233293508821427,
       "Score_Cho": 9.553645267291856,
       "Score_Vec": 4.662785791793847,
-      "OppChoVec": 4.127094187327954
+      "OppChoVec": 3.766268813386991
     },
     "Rusio": {
       "cluster": 1,
-      "Score_Opp": 3.198611774465578,
+      "Score_Opp": 3.1507410213373492,
       "Score_Cho": 10.0,
       "Score_Vec": 4.369686653044426,
-      "OppChoVec": 4.5567797149484655
+      "OppChoVec": 4.1576079244937825
     },
     "Sisco": {
-      "cluster": 2,
-      "Score_Opp": 8.17821070877272,
+      "cluster": 3,
+      "Score_Opp": 9.31669999356176,
       "Score_Cho": 8.693541924520886,
       "Score_Vec": 5.619386494147594,
-      "OppChoVec": 7.786750773895731
+      "OppChoVec": 8.314935365847305
     },
     "Valle-di-Rostino": {
       "cluster": 1,
-      "Score_Opp": 3.289269989537651,
+      "Score_Opp": 3.2391250647704584,
       "Score_Cho": 8.802043649149164,
       "Score_Vec": 5.2919664859407565,
-      "OppChoVec": 4.012753034921862
+      "OppChoVec": 3.6612521671351006
     },
     "Albitreccia": {
-      "cluster": 2,
-      "Score_Opp": 8.41885450692352,
+      "cluster": 3,
+      "Score_Opp": 8.278574201665265,
       "Score_Cho": 8.637543626766856,
       "Score_Vec": 5.751522303367187,
-      "OppChoVec": 8.043656400751209
+      "OppChoVec": 7.321625478572356
     },
     "Ciamannacce": {
       "cluster": 1,
-      "Score_Opp": 6.897269109975638,
+      "Score_Opp": 6.793374121878733,
       "Score_Cho": 9.6163561126804,
       "Score_Vec": 4.367240997675819,
-      "OppChoVec": 6.842537227997404
+      "OppChoVec": 6.239808947938242
     },
     "Corrano": {
       "cluster": 1,
-      "Score_Opp": 4.700984296584323,
+      "Score_Opp": 4.617215469506797,
       "Score_Cho": 9.005267429926102,
       "Score_Vec": 3.3532674026831906,
-      "OppChoVec": 4.200025609050091
+      "OppChoVec": 3.8242027678101893
     },
     "Île-Rousse": {
-      "cluster": 3,
-      "Score_Opp": 8.905768343178735,
+      "cluster": 2,
+      "Score_Opp": 8.747053413330182,
       "Score_Cho": 4.818816541659129,
       "Score_Vec": 1.8117755426982494,
-      "OppChoVec": 3.6885658436426523
+      "OppChoVec": 3.345795834801142
     },
     "Olmi-Cappella": {
-      "cluster": 1,
-      "Score_Opp": 6.458656326886283,
+      "cluster": 3,
+      "Score_Opp": 7.636010980154239,
       "Score_Cho": 9.219135843864146,
       "Score_Vec": 2.2262940795819177,
-      "OppChoVec": 5.1900415266935305
+      "OppChoVec": 5.7230607167415
     },
     "Penta-di-Casinca": {
       "cluster": 3,
-      "Score_Opp": 8.093577343590882,
+      "Score_Opp": 7.958687873457206,
       "Score_Cho": 7.502911271349621,
       "Score_Vec": 4.172437323990826,
-      "OppChoVec": 5.915645763419695
+      "OppChoVec": 5.383867432309357
     },
     "Novale": {
       "cluster": 1,
-      "Score_Opp": 2.8129228806393263,
+      "Score_Opp": 2.7706885780173685,
       "Score_Cho": 9.089786663724372,
       "Score_Vec": 3.7667308911702846,
-      "OppChoVec": 3.363557205754617
+      "OppChoVec": 3.070010129413245
     },
     "Olmeta-di-Capocorso": {
       "cluster": 1,
-      "Score_Opp": 2.748347322334026,
+      "Score_Opp": 2.7079711605006906,
       "Score_Cho": 9.343101227036742,
       "Score_Vec": 3.6199156079720964,
-      "OppChoVec": 3.473739056050926
+      "OppChoVec": 3.1708539761765104
     },
     "Ortiporio": {
       "cluster": 1,
-      "Score_Opp": 3.168457404378665,
+      "Score_Opp": 3.120112398076303,
       "Score_Cho": 9.809750491188291,
       "Score_Vec": 4.145892927051399,
-      "OppChoVec": 4.282324078850088
+      "OppChoVec": 3.906984577628033
     },
     "Piève": {
       "cluster": 1,
-      "Score_Opp": 3.535189018425968,
+      "Score_Opp": 3.4813230842757164,
       "Score_Cho": 9.163587745044016,
       "Score_Vec": 4.554383640855876,
-      "OppChoVec": 4.120816695411529
+      "OppChoVec": 3.7596639249005843
     },
     "Prato-di-Giovellina": {
       "cluster": 1,
-      "Score_Opp": 5.636977537373808,
+      "Score_Opp": 5.552580700290882,
       "Score_Cho": 10.0,
       "Score_Vec": 5.948286333368578,
-      "OppChoVec": 6.962368632668008
+      "OppChoVec": 6.349778557168346
     },
     "Tarrano": {
       "cluster": 1,
-      "Score_Opp": 2.953431840703751,
+      "Score_Opp": 2.907401368719778,
       "Score_Cho": 10.0,
       "Score_Vec": 4.945687655443473,
-      "OppChoVec": 4.6770726112697005
+      "OppChoVec": 4.266395405571174
     },
     "Tomino": {
       "cluster": 1,
-      "Score_Opp": 6.285529160831896,
+      "Score_Opp": 6.191012560148702,
       "Score_Cho": 8.689339144720016,
       "Score_Vec": 4.261363404165201,
-      "OppChoVec": 5.445308228136838
+      "OppChoVec": 4.966590448738043
     },
     "Zalana": {
       "cluster": 1,
-      "Score_Opp": 5.02500999824799,
+      "Score_Opp": 4.949652442980199,
       "Score_Cho": 9.839927514902039,
       "Score_Vec": 3.712566646693518,
-      "OppChoVec": 5.279163033663641
+      "OppChoVec": 4.815599114144128
     },
     "Guitera-les-Bains": {
       "cluster": 1,
-      "Score_Opp": 4.932416943652728,
+      "Score_Opp": 4.845043487409465,
       "Score_Cho": 9.468461987392995,
       "Score_Vec": 4.171861713535345,
-      "OppChoVec": 5.086567133189604
+      "OppChoVec": 4.631547159051449
     },
     "Poggiolo": {
       "cluster": 1,
-      "Score_Opp": 3.1350952169862474,
+      "Score_Opp": 3.088904069193546,
       "Score_Cho": 8.886667832025378,
       "Score_Vec": 4.6198764590377905,
-      "OppChoVec": 3.7094958225485493
+      "OppChoVec": 3.385678006013003
     },
     "Canavaggia": {
       "cluster": 1,
-      "Score_Opp": 3.9399703595453746,
+      "Score_Opp": 3.880082234190858,
       "Score_Cho": 9.124134336791379,
       "Score_Vec": 5.346996743681639,
-      "OppChoVec": 4.676632624079855
+      "OppChoVec": 4.266184449809923
     },
     "Riventosa": {
       "cluster": 1,
-      "Score_Opp": 7.157845606926156,
+      "Score_Opp": 7.036830022576704,
       "Score_Cho": 9.226320552573492,
       "Score_Vec": 5.019755875841431,
-      "OppChoVec": 7.024674241064568
+      "OppChoVec": 6.394845356173763
     },
     "Santa-Lucia-di-Mercurio": {
-      "cluster": 1,
-      "Score_Opp": 6.319598008544115,
+      "cluster": 3,
+      "Score_Opp": 6.224105713441871,
       "Score_Cho": 8.358857772472728,
       "Score_Vec": 4.900410285498504,
-      "OppChoVec": 5.48223288547998
+      "OppChoVec": 4.999900534701204
     },
     "Alata": {
-      "cluster": 2,
-      "Score_Opp": 7.109746917156233,
+      "cluster": 3,
+      "Score_Opp": 7.002049187330698,
       "Score_Cho": 8.57938913324206,
       "Score_Vec": 9.650226593671622,
-      "OppChoVec": 9.093775695937747
+      "OppChoVec": 8.291127268043109
     },
     "Campana": {
       "cluster": 1,
-      "Score_Opp": 2.728551234401385,
+      "Score_Opp": 2.685882682736624,
       "Score_Cho": 8.94497999658961,
       "Score_Vec": 4.799837992663642,
-      "OppChoVec": 3.625149097869641
+      "OppChoVec": 3.3076990823143664
     },
     "Sant'Andréa-di-Cotone": {
       "cluster": 1,
-      "Score_Opp": 6.185152478818608,
+      "Score_Opp": 6.092165597669469,
       "Score_Cho": 8.237928154292964,
       "Score_Vec": 3.1296583319644244,
-      "OppChoVec": 4.513361017742926
+      "OppChoVec": 4.117202568952027
     },
     "Appietto": {
-      "cluster": 2,
-      "Score_Opp": 6.65026237093571,
+      "cluster": 3,
+      "Score_Opp": 6.549478181705934,
       "Score_Cho": 8.486682043538439,
       "Score_Vec": 9.44687225287209,
-      "OppChoVec": 8.435288853937905
+      "OppChoVec": 7.691102147718604
     },
     "Santa-Maria-Siché": {
-      "cluster": 1,
-      "Score_Opp": 8.036304204309282,
+      "cluster": 3,
+      "Score_Opp": 7.90236564952854,
       "Score_Cho": 8.956070563626469,
       "Score_Vec": 4.6982998789217305,
-      "OppChoVec": 7.418233188947706
+      "OppChoVec": 6.752778997851441
     },
     "Zigliara": {
       "cluster": 1,
-      "Score_Opp": 3.8823704234744882,
+      "Score_Opp": 3.82397607461046,
       "Score_Cho": 9.616356106750777,
       "Score_Vec": 4.922889525343779,
-      "OppChoVec": 4.8682031951315885
+      "OppChoVec": 4.441165827238037
     },
     "Meria": {
       "cluster": 1,
-      "Score_Opp": 7.280053010090647,
+      "Score_Opp": 7.157394237423339,
       "Score_Cho": 9.433891705487108,
       "Score_Vec": 3.694402288915111,
-      "OppChoVec": 6.6885833213811505
+      "OppChoVec": 6.088713314376104
     },
     "Pietracorbara": {
-      "cluster": 1,
-      "Score_Opp": 8.149782815749946,
+      "cluster": 3,
+      "Score_Opp": 8.013892770925805,
       "Score_Cho": 8.69620114906155,
       "Score_Vec": 4.6270801822298155,
-      "OppChoVec": 7.2454909847448725
+      "OppChoVec": 6.595092233882895
     },
     "Pietroso": {
       "cluster": 1,
-      "Score_Opp": 5.05365508558722,
+      "Score_Opp": 4.977706932866321,
       "Score_Cho": 8.043254186344948,
       "Score_Vec": 3.8619738732237145,
-      "OppChoVec": 3.8682092546230162
+      "OppChoVec": 3.529452504397817
     },
     "Pigna": {
-      "cluster": 1,
-      "Score_Opp": 5.874458737405428,
+      "cluster": 3,
+      "Score_Opp": 7.059897161205316,
       "Score_Cho": 7.421062213885717,
       "Score_Vec": 3.252155614947056,
-      "OppChoVec": 3.7083770184710083
+      "OppChoVec": 4.257380999007112
     },
     "Guagno": {
       "cluster": 1,
-      "Score_Opp": 3.3795306490557833,
+      "Score_Opp": 3.331621241628777,
       "Score_Cho": 8.983484376276124,
       "Score_Vec": 4.781620188415419,
-      "OppChoVec": 3.9854819137734503
+      "OppChoVec": 3.6381887707285188
     },
     "Sotta": {
       "cluster": 3,
-      "Score_Opp": 8.339261843522412,
+      "Score_Opp": 9.474645045904989,
       "Score_Cho": 7.051187305289335,
       "Score_Vec": 5.186826094260791,
-      "OppChoVec": 6.2447209872288
+      "OppChoVec": 6.844756328137804
     },
     "Ampriani": {
       "cluster": 1,
-      "Score_Opp": 6.558778660445242,
+      "Score_Opp": 6.4599440369191266,
       "Score_Cho": 8.944979996589609,
       "Score_Vec": 4.243109538854014,
-      "OppChoVec": 5.879324143569463
+      "OppChoVec": 5.3619521804243195
     },
     "Asco": {
       "cluster": 1,
-      "Score_Opp": 7.468396763666776,
+      "Score_Opp": 7.342822736971414,
       "Score_Cho": 9.589195750884446,
       "Score_Vec": 5.160593310369835,
-      "OppChoVec": 7.73317060588435
+      "OppChoVec": 7.04007699173959
     },
     "Lento": {
       "cluster": 1,
-      "Score_Opp": 5.38046924814906,
+      "Score_Opp": 5.300194140031177,
       "Score_Cho": 9.53579119849943,
       "Score_Vec": 4.191660083026111,
-      "OppChoVec": 5.472463080687535
+      "OppChoVec": 4.991991657638769
     },
     "Omessa": {
-      "cluster": 1,
-      "Score_Opp": 7.8004397539748975,
+      "cluster": 3,
+      "Score_Opp": 7.6699293132694715,
       "Score_Cho": 7.854310703426851,
       "Score_Vec": 3.2199312768674124,
-      "OppChoVec": 5.5321116607303775
+      "OppChoVec": 5.034735350609967
     },
     "Pietricaggio": {
       "cluster": 1,
-      "Score_Opp": 3.0771869729958254,
+      "Score_Opp": 3.03368665562251,
       "Score_Cho": 7.005110235077186,
       "Score_Vec": 3.881120656153306,
-      "OppChoVec": 2.0556760859273666
+      "OppChoVec": 1.8789871719994875
     },
     "Ville-di-Pietrabugno": {
-      "cluster": 2,
-      "Score_Opp": 7.411559248705258,
+      "cluster": 3,
+      "Score_Opp": 8.574611407348987,
       "Score_Cho": 8.86961196272167,
       "Score_Vec": 7.516280053154007,
-      "OppChoVec": 8.30190350554204
+      "OppChoVec": 8.768137144372242
     },
     "Loreto-di-Casinca": {
       "cluster": 1,
-      "Score_Opp": 6.132181448718514,
+      "Score_Opp": 6.041228580773183,
       "Score_Cho": 9.72203065778409,
       "Score_Vec": 4.248748724829603,
-      "OppChoVec": 6.245075300544681
+      "OppChoVec": 5.696521162140331
     },
     "Venaco": {
-      "cluster": 1,
-      "Score_Opp": 8.258268871717375,
+      "cluster": 3,
+      "Score_Opp": 8.122117171421671,
       "Score_Cho": 8.127660692582312,
       "Score_Vec": 3.5710736331516095,
-      "OppChoVec": 6.330283441143471
+      "OppChoVec": 5.762462978822893
     },
     "Casalabriva": {
       "cluster": 3,
-      "Score_Opp": 7.310451823940015,
+      "Score_Opp": 7.187823127507459,
       "Score_Cho": 6.418823435469458,
       "Score_Vec": 2.951105671082686,
-      "OppChoVec": 3.910092996810786
+      "OppChoVec": 3.5580630928953476
     },
     "Calvi": {
-      "cluster": 3,
-      "Score_Opp": 7.952081641267663,
+      "cluster": 2,
+      "Score_Opp": 7.820157463036674,
       "Score_Cho": 3.6147552814990256,
       "Score_Vec": 1.234469924035276,
-      "OppChoVec": 2.0712383969153363
+      "OppChoVec": 1.8830589936148991
     },
     "Campitello": {
       "cluster": 1,
-      "Score_Opp": 2.362784561785548,
+      "Score_Opp": 2.3277036321882734,
       "Score_Cho": 9.772446665931094,
       "Score_Vec": 4.579188719908624,
-      "OppChoVec": 4.024420922412588
+      "OppChoVec": 3.6726664364868906
     },
     "Castifao": {
-      "cluster": 1,
-      "Score_Opp": 7.785731816993867,
+      "cluster": 3,
+      "Score_Opp": 7.655176025516887,
       "Score_Cho": 8.579867170062203,
       "Score_Vec": 3.2294551754391136,
-      "OppChoVec": 6.149332720667868
+      "OppChoVec": 5.5967689558319655
     },
     "Costa": {
-      "cluster": 1,
-      "Score_Opp": 8.154844936484281,
+      "cluster": 3,
+      "Score_Opp": 9.292873297546478,
       "Score_Cho": 8.990847006491707,
       "Score_Vec": 5.267740554047919,
-      "OppChoVec": 7.862067374862013
+      "OppChoVec": 8.384646132901384
     },
     "Lama": {
-      "cluster": 1,
-      "Score_Opp": 7.866775836967567,
+      "cluster": 3,
+      "Score_Opp": 9.010334228423787,
       "Score_Cho": 8.692369666512795,
       "Score_Vec": 2.850847205995814,
-      "OppChoVec": 6.159814946164218
+      "OppChoVec": 6.734718232820137
     },
     "Ocana": {
-      "cluster": 1,
-      "Score_Opp": 6.849968226974794,
+      "cluster": 3,
+      "Score_Opp": 6.746319558035383,
       "Score_Cho": 8.355773764155263,
       "Score_Vec": 4.7510560635933325,
-      "OppChoVec": 5.8376101771330315
+      "OppChoVec": 5.323522346726178
     },
     "Bisinchi": {
       "cluster": 1,
-      "Score_Opp": 2.9979412954225406,
+      "Score_Opp": 2.9543116008835413,
       "Score_Cho": 9.112976812419292,
       "Score_Vec": 4.853422594786418,
-      "OppChoVec": 3.9170623032047143
+      "OppChoVec": 3.5751430852912405
     },
     "Morsiglia": {
       "cluster": 1,
-      "Score_Opp": 3.8794721387803484,
+      "Score_Opp": 3.8208490523489096,
       "Score_Cho": 8.634680949764507,
       "Score_Vec": 2.867489036495395,
-      "OppChoVec": 3.235872647625552
+      "OppChoVec": 2.9531988010233094
     },
     "Santa-Maria-Figaniella": {
       "cluster": 1,
-      "Score_Opp": 5.077703083943975,
+      "Score_Opp": 4.999915179544673,
       "Score_Cho": 7.981700863040996,
       "Score_Vec": 2.0092219506449185,
-      "OppChoVec": 3.1572598321100296
+      "OppChoVec": 2.8806032434133404
     },
     "Perelli": {
       "cluster": 1,
-      "Score_Opp": 2.98832915113246,
+      "Score_Opp": 2.9426729344320792,
       "Score_Cho": 9.080774650493918,
       "Score_Vec": 2.4698129958280886,
-      "OppChoVec": 2.9704914811407606
+      "OppChoVec": 2.711343000598201
     },
     "Polveroso": {
       "cluster": 1,
-      "Score_Opp": 2.0105396271712257,
+      "Score_Opp": 1.9823597183377388,
       "Score_Cho": 9.171055711606124,
       "Score_Vec": 4.088986643721492,
-      "OppChoVec": 3.187037958323577
+      "OppChoVec": 2.9100880499145743
     },
     "Zilia": {
       "cluster": 3,
-      "Score_Opp": 7.453581717001572,
+      "Score_Opp": 7.328470571280664,
       "Score_Cho": 6.9292114692433096,
       "Score_Vec": 2.83960891982203,
-      "OppChoVec": 4.354572908502435
+      "OppChoVec": 3.9625673532281187
     },
     "Casevecchie": {
       "cluster": 1,
-      "Score_Opp": 3.308874069517354,
+      "Score_Opp": 3.257940456454885,
       "Score_Cho": 8.502552253223968,
       "Score_Vec": 5.309156730677554,
-      "OppChoVec": 3.794336378387201
+      "OppChoVec": 3.4619231582614014
     },
     "Galéria": {
-      "cluster": 1,
-      "Score_Opp": 7.97215845665932,
+      "cluster": 3,
+      "Score_Opp": 7.839406909098666,
       "Score_Cho": 9.0357203214037,
       "Score_Vec": 2.596964600757014,
-      "OppChoVec": 6.459336983720636
+      "OppChoVec": 5.8795044531433565
     },
     "Lavatoggio": {
       "cluster": 1,
-      "Score_Opp": 3.958053872928033,
+      "Score_Opp": 3.898387743307446,
       "Score_Cho": 8.005353244662478,
       "Score_Vec": 3.1947712510265602,
-      "OppChoVec": 2.932647082273962
+      "OppChoVec": 2.676873560078003
     },
     "Moltifao": {
       "cluster": 1,
-      "Score_Opp": 7.157152763356517,
+      "Score_Opp": 7.048731894676333,
       "Score_Cho": 9.16717236895566,
       "Score_Vec": 4.455779783459402,
-      "OppChoVec": 6.6892433601123304
+      "OppChoVec": 6.099515849598914
     },
     "Piazzali": {
-      "cluster": 1,
-      "Score_Opp": 4.4786654976957605,
+      "cluster": 3,
+      "Score_Opp": 4.40983308601899,
       "Score_Cho": 7.556795781575943,
       "Score_Vec": 5.853270393213764,
-      "OppChoVec": 3.9854548599848343
+      "OppChoVec": 3.635574283202013
     },
     "Rutali": {
       "cluster": 1,
-      "Score_Opp": 5.4417384314931745,
+      "Score_Opp": 5.359365423143028,
       "Score_Cho": 9.251333737508693,
       "Score_Vec": 4.946450280116074,
-      "OppChoVec": 5.611999239144554
+      "OppChoVec": 5.1183602114134015
     },
     "San-Martino-di-Lota": {
-      "cluster": 2,
-      "Score_Opp": 7.1074687985382425,
+      "cluster": 3,
+      "Score_Opp": 8.275034731767256,
       "Score_Cho": 8.967437054331732,
       "Score_Vec": 7.208207145116132,
-      "OppChoVec": 7.928298520399359
+      "OppChoVec": 8.38988591639045
     },
     "Piedipartino": {
       "cluster": 1,
-      "Score_Opp": 5.193946918472356,
+      "Score_Opp": 5.116810426891902,
       "Score_Cho": 10.0,
       "Score_Vec": 0.7436427017433718,
-      "OppChoVec": 4.420965563194935
+      "OppChoVec": 4.033813805111116
     },
     "Alzi": {
       "cluster": 1,
-      "Score_Opp": 6.175836763995212,
+      "Score_Opp": 6.082642809776287,
       "Score_Cho": 10.0,
       "Score_Vec": 3.9213215225562212,
-      "OppChoVec": 6.389897536988859
+      "OppChoVec": 5.827329561277173
     },
     "Avapessa": {
       "cluster": 1,
-      "Score_Opp": 4.045540044507278,
+      "Score_Opp": 3.9723416182917726,
       "Score_Cho": 8.038554359856745,
       "Score_Vec": 3.885987764119893,
-      "OppChoVec": 3.2630955491968643
+      "OppChoVec": 2.971673495116515
     },
     "Occhiatana": {
-      "cluster": 1,
-      "Score_Opp": 7.582423252772264,
+      "cluster": 3,
+      "Score_Opp": 8.730008453855097,
       "Score_Cho": 9.462721294559525,
       "Score_Vec": 5.199937363838498,
-      "OppChoVec": 7.736382789684627
+      "OppChoVec": 8.227006280196179
     },
     "Évisa": {
       "cluster": 1,
-      "Score_Opp": 5.591722971565768,
+      "Score_Opp": 5.494823795959979,
       "Score_Cho": 8.093828592872052,
       "Score_Vec": 3.1716950576923453,
-      "OppChoVec": 3.9938914828370757
+      "OppChoVec": 3.6357561012778183
     },
     "Moncale": {
-      "cluster": 1,
-      "Score_Opp": 6.630470431372258,
+      "cluster": 3,
+      "Score_Opp": 6.530409867259468,
       "Score_Cho": 8.266202864488463,
       "Score_Vec": 4.155011852951804,
-      "OppChoVec": 5.309267897996691
+      "OppChoVec": 4.8422489999161575
     },
     "Vivario": {
       "cluster": 1,
-      "Score_Opp": 5.510401188689666,
+      "Score_Opp": 5.413907380186373,
       "Score_Cho": 8.706283890322954,
       "Score_Vec": 3.068774601422603,
-      "OppChoVec": 4.385024311791809
+      "OppChoVec": 3.9916105345348676
     }
   },
   "stats": [
     {
       "cluster": 1,
-      "n_communes": 274,
-      "opp_moyen": 5.35353713853461,
-      "cho_moyen": 8.935671281944748,
-      "vec_moyen": 3.9945891132582143,
-      "oppchovec_moyen": 5.010685116315272
+      "n_communes": 203,
+      "opp_moyen": 4.67932399571411,
+      "cho_moyen": 9.150837612949852,
+      "vec_moyen": 3.9621660662413576,
+      "oppchovec_moyen": 4.32754396546242
     },
     {
       "cluster": 2,
-      "n_communes": 42,
-      "opp_moyen": 7.470015272304376,
-      "cho_moyen": 8.401301567895493,
-      "vec_moyen": 6.667271013125455,
-      "oppchovec_moyen": 7.489055605925015
+      "n_communes": 16,
+      "opp_moyen": 6.892427082414031,
+      "cho_moyen": 3.994818605065655,
+      "vec_moyen": 3.4225224818846223,
+      "oppchovec_moyen": 2.29147240332609
     },
     {
       "cluster": 3,
-      "n_communes": 44,
-      "opp_moyen": 7.67199741893879,
-      "cho_moyen": 5.739245227103234,
-      "vec_moyen": 4.04408351794334,
-      "oppchovec_moyen": 4.353772476188177
+      "n_communes": 141,
+      "opp_moyen": 7.581247696418917,
+      "cho_moyen": 8.029916694944284,
+      "vec_moyen": 4.917747540541683,
+      "oppchovec_moyen": 5.936559086833495
     }
   ]
 }
