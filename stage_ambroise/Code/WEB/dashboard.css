@@ -2936,3 +2936,37 @@ body.mode-echelle-epci #correlationtab > :not(.epci-indisponible) { display: non
 .resume-titre { font-weight: 600; margin-bottom: 4px; }
 .resume-pct { color: #555; font-size: 12.5px; }
 .resume-note { color: #666; font-size: 12px; }
+
+/* ============================================
+   ONGLET « STATS » (stats.js) : équivalent du script R oppchovec-visu.R, par région
+   ============================================ */
+#statstab { height: 100%; overflow: hidden; }
+.stats-entete { flex: 0 0 auto; display: flex; align-items: center; gap: 8px 18px; padding: 6px 14px; border-bottom: 1px solid #ddd; background: #fafafa; font-size: 14px; }
+.stats-choix { font-size: 13px; }
+.stats-contenu { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 16px 30px; font-size: 13px; color: var(--text-primary); }
+.stats-intro { margin: 2px 0 10px; color: var(--text-secondary); line-height: 1.45; }
+.stats-bloc { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 6px; padding: 8px 14px 12px; margin-bottom: 14px; }
+.stats-bloc h3 { margin: 4px 0 8px; font-size: 15px; }
+.stats-bloc h4 { margin: 10px 0 6px; font-size: 13px; }
+.stats-note { color: var(--text-secondary); font-size: 12px; line-height: 1.45; margin: 4px 0 8px; }
+.stats-erreur { color: #c0392b; }
+.stats-grille { display: grid; gap: 10px; }
+.stats-grille-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stats-grille-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats-grille-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .stats-grille-2, .stats-grille-3, .stats-grille-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats-graphe { height: 280px; min-width: 0; }
+.stats-graphe-petit { height: 210px; }
+.stats-graphe-carre { height: 400px; }
+.stats-graphe-grand { height: 560px; }
+.stats-table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.stats-table th, .stats-table td { padding: 3px 8px; border-bottom: 1px solid var(--border-light); }
+.stats-table td { text-align: right; }
+.stats-table thead th { border-bottom: 2px solid var(--border-medium); font-weight: 600; text-align: right; }
+.stats-table tbody th { text-align: left; font-weight: 500; white-space: nowrap; }
+.stats-details { margin: 4px 0 10px; }
+.stats-details summary { cursor: pointer; color: var(--primary-blue-dark); }
+.stats-table th, .stats-table thead th { background: none; color: var(--text-primary); text-transform: none; letter-spacing: normal; font-size: 12px; }
+.stats-table td { white-space: nowrap; }
+.stats-table-court { min-width: 220px; }
+.stats-choix select { width: auto; display: inline-block; padding: 3px 6px; margin-left: 4px; }

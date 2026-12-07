@@ -50,6 +50,10 @@
       });
     }
     if (corse) return;
+    // Pas de réseau routier hors de Corse : ligne « Routes principales » des légendes masquée
+    const style = document.createElement('style');
+    style.textContent = 'div:has(> .legende-routes) { display: none !important; }';
+    document.head.appendChild(style);
     // Fonctions propres à la Corse : masquées
     document.querySelectorAll('.echelle-epci, [data-tab="evolutiontab"], .reserve-corse').forEach(el => { el.style.display = 'none'; });
     document.title = `OppChoVec — ${region.nom}`;

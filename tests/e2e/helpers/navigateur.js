@@ -55,7 +55,8 @@ function disponibilite() {
 
 // Erreurs de page tolérées (documentées dans tests/README.md) : tout le reste est une régression.
 // Liste vide depuis la suppression du code mort de l'onglet « Numbered » : la page se charge sans aucune erreur.
-const ERREURS_CONNUES = [];
+// Chromium de test sans carte graphique : le nuage 3D de l'onglet Stats (Plotly, WebGL) n'y compile pas ses shaders
+const ERREURS_CONNUES = [/gl-shader|WebGL/i];
 const REQUETES_IGNOREES = [/favicon\.ico/];
 
 /** Ouvre la page de l'appli et attend qu'elle soit entièrement initialisée. Renvoie {page, erreurs, alertes}. */

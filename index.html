@@ -6,7 +6,7 @@
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
-  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261203a">
+  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261207b">
 </head>
 <body>
   <div id="app">
@@ -71,6 +71,7 @@
           <button class="tab-button" data-tab="vectab" id="tab-vec">Vec</button>
           <button class="tab-button" data-tab="dominancetab">Dominance</button>
           <button class="tab-button" data-tab="comparertab">Comparer ma commune</button>
+          <button class="tab-button" data-tab="statstab" title="Statistiques de la région : distributions, régression, ACP, intégrale de Choquet">Stats</button>
           <button class="tab-button" data-tab="evolutiontab">Évolution</button>
         </div>
         <div class="tab-content active" id="oppchovectab">
@@ -138,6 +139,14 @@
             <div id="map-comparer" class="map"></div>
             <div id="comparer-legende" class="comparer-legende-carte"></div>
           </div>
+        </div>
+        <!-- Onglet Stats : équivalent du script R oppchovec-visu.R, par région (stats.js, stats/<code>.json) -->
+        <div class="tab-content" id="statstab">
+          <div class="stats-entete">
+            <strong>Statistiques</strong>
+            <label class="stats-choix">Région : <select id="stats-region"></select></label>
+          </div>
+          <div id="stats-contenu" class="stats-contenu"></div>
         </div>
         <!-- Onglet EPCI : indice OppChoVec agrégé par intercommunalité -->
         <div class="tab-content" id="epcitab">
@@ -222,7 +231,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="stage_ambroise/Code/WEB/regions/regions.js?v=20261207a"></script>
-  <script src="stage_ambroise/Code/WEB/region.js?v=20261207a"></script>
+  <script src="stage_ambroise/Code/WEB/region.js?v=20261207c"></script>
   <script src="stage_ambroise/Code/WEB/config_site.js?v=20261102b"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data_1pct.js?v=20261020b"></script>
@@ -235,6 +244,7 @@
   <script src="stage_ambroise/Code/WEB/dominance.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/rang_fourchette.js?v=20261202c"></script>
   <script src="stage_ambroise/Code/WEB/comparer.js?v=20261204a"></script>
-  <script src="stage_ambroise/Code/WEB/script.js?v=20261207b"></script>
+  <script src="stage_ambroise/Code/WEB/stats.js?v=20261207c"></script>
+  <script src="stage_ambroise/Code/WEB/script.js?v=20261207c"></script>
 </body>
 </html>

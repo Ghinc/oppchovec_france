@@ -126,6 +126,10 @@ Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `st
 
 `region.js` ajoute le menu « Région » au-dessus du choix de la commune. La Corse (par défaut) utilise les fichiers ci-dessus. Une autre région recharge la page avec `?region=<code>` et lit `regions/<code>/data_scores_0_10.json`, `communes.geojson` et `seuils_jenks_optimal_gvf.json`. Ces fichiers sont produits par `analyses/oppchovec_france_2024/scripts/exporter_regions_web.py` (OppChoVec 2024, min-max dans chaque région, poids égaux dans le fichier, Betti recalculé par l'appli). Hors de Corse, l'échelle EPCI, l'Évolution, les sous-composantes et le détail du calcul ne sont pas proposés.
 
+## 📊 Onglet « Stats »
+
+`stats.js` affiche, pour la région choisie dans son menu (par défaut celle de la carte), l'équivalent Python du script R `oppchovec-visu.R` : histogrammes des scores et des dix indicateurs, `lm` et `aov` d'OppChoVec sur Opp, Cho, Vec, nuage 3D, ACP des trois scores et des dix indicateurs (population en supplémentaire, classes de Jenks en modalités), intégrale de Choquet (capacité du script R). Les calculs sont dans `stats/<code>.json`, produits par `analyses/oppchovec_france_2024/scripts/stats_regions_web.py` (à relancer après `exporter_regions_web.py` ou après une régénération de `data_scores_0_10.json`) ; l'indice est celui de la carte (poids de Betti de la région). Plotly est chargé depuis son CDN à la première ouverture de l'onglet.
+
 ## 🔁 Procédure de régénération
 
 À lancer depuis `stage_ambroise/Code/Python/` (sauf les étapes 4 et 7, qui se lancent depuis la racine du dépôt). Les **sources brutes** de l'indice courant v2 (extraits des bases INSEE, fichiers ARCEP, IRCOM, QPV…) sont volumineux et

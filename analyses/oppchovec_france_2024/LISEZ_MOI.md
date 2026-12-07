@@ -47,6 +47,8 @@ Au total, OppChoVec 0-10 corse : corrélation 0,98 avec l'appli, écart max 0,89
 
 6. `exporter_regions_web.py` : fichiers de l'appli pour les 12 autres régions (`stage_ambroise/Code/WEB/regions/<code>/` : scores, contours, seuils de Jenks ; `regions/regions.js`), lus par le menu « Région » de l'appli (`region.js`, `?region=<code>` dans l'adresse). Hors de Corse : pas d'échelle EPCI, pas d'Évolution, un seul curseur par indicateur, pas de « Voir le calcul » détaillé (ces données n'existent que pour la Corse).
 
+7. `stats_regions_web.py` : statistiques de l'onglet « Stats » (`stage_ambroise/Code/WEB/stats/<code>.json`, 13 régions), équivalent Python du script R `oppchovec-visu.R` (histogrammes, `lm`/`aov`, nuage 3D, ACP des scores et des indicateurs, intégrale de Choquet), sur l'indice affiché par la carte (poids de Betti de la région) ; population 2023 du calcul France.
+
 `geo.py` (unités, régions, table de passage) et `opp3_gh.py` (g et h) sont des modules utilisés par les autres. Les fonctions de l'appli sont lues dans `stage_ambroise/Code/Python` de ce dépôt.
 
 ## Sources téléchargées le 7/12/2026 (`sources/`)

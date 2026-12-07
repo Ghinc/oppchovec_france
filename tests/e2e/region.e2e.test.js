@@ -50,6 +50,11 @@ test('région : la Bretagne charge ses communes, ses scores et ses seuils, sans 
     // fonctions propres à la Corse masquées
     assert.equal(await page.isVisible('[data-tab="evolutiontab"]'), false);
     assert.equal(await page.isVisible('.echelle-epci'), false);
+    // pas de routes hors de Corse : la ligne de légende est masquée ; infobulles d'Opp3 et Vec4 du calcul France
+    assert.ok(await page.$$eval('.legende-routes', els => els.length > 0 && els.every(e => e.offsetParent === null)));
+    const desc = await page.evaluate(() => [traductions.fr.descriptions.Indicateur_Opp3, traductions.fr.descriptions.Indicateur_Vec4]);
+    assert.ok(!/Muvitarra|couronne comprise, 39/.test(desc[0]), desc[0]);
+    assert.ok(/équipements 2025/.test(desc[1]), desc[1]);
     // fiche d'une commune : textes rapportés à la région
     await page.selectOption('#communeSelect', 'Rennes');
     await page.click('#validerCommune');

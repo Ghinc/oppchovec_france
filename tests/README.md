@@ -21,6 +21,7 @@ Les tests ne modifient **aucun** fichier du dépôt (les scripts de régénérat
 | Python | Python 3.10+ ; `numpy pandas openpyxl scipy scikit-learn jenkspy geopandas libpysal esda matplotlib`. Un module absent fait *ignorer* les tests qui en dépendent (et le dit), jamais échouer. |
 | JavaScript | Node 20+ (testé avec 22). Aucune dépendance npm : `node:test`, `node:vm`. |
 | Navigateur | `cd tests && npm install` (playwright-core) et un Chromium (cache Playwright, ou variable `CHROME_PATH`). Sans cela, les tests e2e sont ignorés. Les bibliothèques Leaflet et Chart.js sont chargées depuis leur CDN : il faut un accès réseau. |
+| R (onglet Stats) | `Rscript` (testé avec R 4.1.3) et les paquets FactoMineR, kappalab, jsonlite dans `R_LIBS_USER`. Le CRAN n'a plus de binaires pour R 4.1 : `install.packages(c("jsonlite", "kappalab", "FactoMineR"), lib = Sys.getenv("R_LIBS_USER"), repos = "https://packagemanager.posit.co/cran/2023-03-01", type = "binary")`. Sans eux, `test_14` est ignoré. |
 | Sources brutes | Les extraits des bases INSEE, fichiers ARCEP, IRCOM… de l'indice v2 sont volumineux et hors dépôt (`C:\These\Données2\indice_v2_sources`, voir son `LISEZ_MOI.md`). Définir `OPPCHOVEC_V2` pour un autre emplacement. Sans eux, le test qui rejoue `construire_indice_v2.py` est ignoré ; les composantes brutes versionnées (`Données/indice_v2/sources_indice_v2.json`) suffisent aux autres tests de recalcul. |
 
 ## Branche `démo_outil`
@@ -44,6 +45,7 @@ onglets retirés ont été supprimés. **Non-régression par rapport à la branc
 | `python/test_09_tableaux_excel.py` | Les fichiers Excel proposés par le site (`downloads/`) reflètent-ils les données actuelles ? Les scripts `gen_*.py` rejoués sur une copie y écrivent-ils (et nulle part ailleurs) ? |
 | `python/test_10_dominance.py` | Onglet Dominance : couches recalculées en Python, identiques à `dominance.js` ; si A domine B, score(A) ≥ score(B) (p_k égaux, Betti, fichier) |
 | `python/test_12_serie_temporelle.py` | Série temporelle 2016 / 2021 (onglet Évolution) : scores, p_k de Betti et seuils de Jenks recalculés indépendamment depuis les indicateurs bruts du fichier ; rejeu du script si `OPPCHOVEC_SERIE` désigne le dossier des sources |
+| `python/test_14_stats_r.py` | Onglet Stats : le Python (`stats_regions_web.calculer`) donne-t-il exactement les résultats du script R `oppchovec-visu.R` (rejoué par `tests/r/stats_reference.R`) sur 16 jeux synthétiques (5 à 3 000 communes, ex aequo, asymétries, corrélations fortes ou nulles) et 4 régions réelles ? `hist`, `summary`, `lm`, `aov`, `PCA` (signe des axes compris), `cor`², `Choquet.integral`, à 10⁻⁹ près |
 | `js/*.test.js` | La logique de `script.js` dans un bac à sable Node : chargement, curseurs, recalcul, bascule p_k, sous-composantes |
 | `e2e/*.e2e.test.js` | Dans un vrai navigateur : cartes (couleur de chaque commune), histogramme, top 10, panneau commune, tous les onglets, coefficients de corrélation |
 

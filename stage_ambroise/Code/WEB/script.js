@@ -139,6 +139,14 @@ const traductions = {
     }
 };
 
+// Hors de Corse : Opp3 et Vec4 viennent du calcul France 2024 (règle nationale, BPE 2025)
+if (!window.REGION_CORSE) {
+    traductions.fr.descriptions.Indicateur_Opp3 = "Avoir les moyens de mobilité. Moyenne de trois termes, entre 0 et 1 : la part des ménages avec au moins une voiture ; 1 si la commune a au moins un arrêt d'un réseau de transport non urbain (car interurbain, train régional, transport à la demande ; 0 sinon) ; 1 si elle a au moins un arrêt d'un réseau de bus urbain régulier, couronne comprise (0 sinon). Lignes scolaires, saisonnières, maritimes, aériennes et longue distance exclues. Sources : INSEE, recensement 2023 ; arrêts de transport (transport.data.gouv.fr, export du 9 septembre 2025).";
+    traductions.en.descriptions.Indicateur_Opp3 = "Having the means of mobility. Average of three terms, between 0 and 1: the share of households with at least one car; 1 if the municipality has at least one stop of a non-urban network (intercity coach, regional train, on-demand transport; 0 otherwise); 1 if it has at least one stop of a regular urban bus network, surrounding municipalities included (0 otherwise). School, seasonal, maritime, air and long-distance lines excluded. Sources: INSEE, 2023 census; transport stops (transport.data.gouv.fr, export of 9 September 2025).";
+    traductions.fr.descriptions.Indicateur_Vec4 = "Être proche des services. Nombre de services de vie courante accessibles en moins de 20 minutes en voiture. Source : INSEE, base permanente des équipements 2025 ; temps de trajet calculés avec OSRM sur OpenStreetMap.";
+    traductions.en.descriptions.Indicateur_Vec4 = "Being close to services. Number of everyday services accessible within 20 minutes by car. Source: INSEE, permanent facilities database 2025; travel times computed with OSRM on OpenStreetMap.";
+}
+
     // 5 cartes différentes + 2 cartes LISA + 2 cartes CAH
     let cartes = {
         oppchovec: null,
