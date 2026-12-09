@@ -2970,3 +2970,31 @@ body.mode-echelle-epci #correlationtab > :not(.epci-indisponible) { display: non
 .stats-table td { white-space: nowrap; }
 .stats-table-court { min-width: 220px; }
 .stats-choix select { width: auto; display: inline-block; padding: 3px 6px; margin-left: 4px; }
+
+/* Case « Intégrale de Choquet » (barre d'échelle) : séparée des cases EPCI */
+.echelle-epci .agregation-choquet { padding-left: 14px; border-left: 1px solid #ccc; }
+body.mode-choquet .echelle-epci .agregation-choquet { color: #7a3e00; }
+
+/* Section « 2. Indice » du panneau de gauche : case Choquet et tableau de capacité */
+.ponderation-choix { display: flex; align-items: flex-start; gap: 6px; cursor: pointer; font-size: 14px; margin: 4px 0; }
+.ponderation-choix input { margin-top: 3px; }
+.ponderation-poids { color: #555; font-size: 13px; white-space: nowrap; }
+body.mode-choquet .agregation-choquet { color: #7a3e00; }
+.choquet-capacite { margin-top: 10px; font-size: 13px; }
+.choquet-capacite[hidden] { display: none; }
+.capacite-reglage-ligne { display: flex; align-items: center; gap: 6px; }
+#capacite-reglage { flex: 1; width: auto !important; margin: 0; font-size: 13px; padding: 2px 4px; }
+.capacite-table { width: 100%; margin: 8px 0 4px; border-collapse: collapse; }
+.capacite-table th { text-align: left; font-size: 12px; color: #555; font-weight: 600; text-transform: none; background: none; padding: 3px 4px; border-bottom: 1px solid #ddd; }
+.capacite-table td { padding: 2px 4px; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+.capacite-table input[type=range] { width: 100%; cursor: pointer; margin: 0; }
+.capacite-valeur { width: 3em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.capacite-fixe td { color: #777; }
+.capacite-shapley-bloc { margin: 6px 0; color: #444; cursor: help; }
+.capacite-alerte { margin: 4px 0; color: #a00; font-weight: 600; }
+.capacite-alerte[hidden] { display: none; }
+.capacite-actions { display: flex; align-items: center; gap: 10px; }
+#capacite-recalculer { width: auto; padding: 4px 12px; font-size: 13px; }
+#capacite-recalculer:disabled { opacity: 0.45; cursor: default; }
+#capacite-recalculer.capacite-a-appliquer { box-shadow: 0 0 0 2px #f0a040; }
+.capacite-etat { font-size: 12px; color: #666; font-style: italic; }

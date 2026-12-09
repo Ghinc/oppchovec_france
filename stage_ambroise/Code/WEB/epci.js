@@ -1,7 +1,7 @@
 // Onglet « EPCI » : indice OppChoVec agrégé par intercommunalité (19 EPCI de Corse).
 // Données : epci_agregation.json (membres de chaque EPCI et population de chaque commune au millésime de chaque indicateur), epci_corse.geojson (contours) ;
 // produits par construire_epci_agregation.py. Chargé avant script.js ; les fonctions de calcul de l'appli (normaliserDonnees, calculerScoresParCommune,
-// scoresDimension0a10, calculerIndiceBienEtre, referencePk) et les globales (indicateursCommune, bornesRef, modeCalculPk, seuilsJenks, colorsJenks) ne sont lues qu'à l'appel.
+// scoresDimension0a10, calculerIndiceCourant, referencePk) et les globales (indicateursCommune, bornesRef, modeCalculPk, seuilsJenks, colorsJenks) ne sont lues qu'à l'appel.
 //
 // Méthode : 1. chaque indicateur brut est agrégé par EPCI, 2. les indicateurs agrégés passent par la MÊME chaîne que les communes (mêmes bornes min-max figées, mêmes poids p_k,
 // même passage à 0-10, mêmes classes de Jenks) : un EPCI est donc directement comparable aux communes.
@@ -76,7 +76,7 @@ function epciCalculer(prorata) {
     const ref = referencePk(modeCalculPk);
     const scores01 = calculerScoresParCommune(normaliserDonnees(agg, bornesRef.min, bornesRef.max));
     const dims = scoresDimension0a10(scores01);
-    const brut = calculerIndiceBienEtre(scores01, ref.pk);
+    const brut = calculerIndiceCourant(scores01, ref.pk);
     const sortie = {};
     for (const siren of Object.keys(agg)) {
         sortie[siren] = {

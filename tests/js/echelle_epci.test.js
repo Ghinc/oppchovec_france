@@ -12,7 +12,10 @@ const noms = agreg.epci.map((e) => e.nom).sort();
 const proche = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const json = (app, expr) => JSON.parse(app.ev(`JSON.stringify(${expr})`));
 
-test('échelle EPCI : les unités de l\'appli deviennent les 19 EPCI, avec les valeurs de l\'agrégation (population = pro rata, commune = simple)', async () => {
+// Site sans échelle EPCI (pas de cases dans index.html, epci.js non chargé) : ces tests sont ignorés
+const sansEpci = /id="echelle-epci-pop"/.test(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'index.html'), 'utf8')) ? false : 'site sans échelle EPCI (index.html)';
+
+test('échelle EPCI : les unités de l\'appli deviennent les 19 EPCI, avec les valeurs de l\'agrégation (population = pro rata, commune = simple)', { skip: sansEpci }, async () => {
   const app = await chargerApp();
   for (const [mode, prorata] of [['epci-pop', true], ['epci-commune', false]]) {
     assert.equal(await app.ev(`changerEchelle('${mode}')`), true);
@@ -36,7 +39,7 @@ test('échelle EPCI : les unités de l\'appli deviennent les 19 EPCI, avec les v
   assert.ok(noms.some((n) => Math.abs(pop[n] - com[n]) > 0.1), 'population et commune diffèrent');
 });
 
-test('échelle EPCI : retour aux communes = état d\'origine exact ; aller-retour sans fuite', async () => {
+test('échelle EPCI : retour aux communes = état d\'origine exact ; aller-retour sans fuite', { skip: sansEpci }, async () => {
   const app = await chargerApp();
   const avant = json(app, 'indiceFinale'), scoresAvant = json(app, 'scoresParCommune');
   assert.equal(Object.keys(avant).length, 360);
@@ -51,7 +54,7 @@ test('échelle EPCI : retour aux communes = état d\'origine exact ; aller-retou
   assert.deepEqual(app.appelsAlert, []);
 });
 
-test('échelle EPCI : le mode p_k (Betti / égal) est suivi, les bornes restent celles des communes (un EPCI est comparable à une commune)', async () => {
+test('échelle EPCI : le mode p_k (Betti / égal) est suivi, les bornes restent celles des communes (un EPCI est comparable à une commune)', { skip: sansEpci }, async () => {
   const app = await chargerApp();
   await app.ev("changerEchelle('epci-pop')");
   const betti = json(app, 'indiceFinale');
@@ -68,7 +71,7 @@ test('échelle EPCI : le mode p_k (Betti / égal) est suivi, les bornes restent 
   assert.ok(proche(app.ev('epciCalculer(true).X.oppchovec'), indiceAjaccio));
 });
 
-test('échelle EPCI : panneau de sélection = fiche de l\'EPCI ; histogramme et top 10 en EPCI ; export Jenks sur les EPCI', async () => {
+test('échelle EPCI : panneau de sélection = fiche de l\'EPCI ; histogramme et top 10 en EPCI ; export Jenks sur les EPCI', { skip: sansEpci }, async () => {
   const app = await chargerApp();
   await app.ev("changerEchelle('epci-pop')");
   const e = agreg.epci.find((x) => x.nom.includes('Pays Ajaccien'));
@@ -86,7 +89,7 @@ test('contours des EPCI : 19 polygones nommés comme dans epci_agregation.json',
   assert.equal(communes.length, 360);
 });
 
-test('échelle EPCI : la série d\'évolution suit (série EPCI, classes de Jenks des variations des 19 EPCI), puis revient à la série communale', async () => {
+test('échelle EPCI : la série d\'évolution suit (série EPCI, classes de Jenks des variations des 19 EPCI), puis revient à la série communale', { skip: sansEpci }, async () => {
   const app = await chargerApp();
   app.ev(`evolutionDonneesParVariante.standard = ${JSON.stringify(lireJson('serie_temporelle.json'))};`);
   app.ev('evolutionMajDonnees()');

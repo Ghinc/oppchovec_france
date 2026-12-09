@@ -147,7 +147,9 @@ test('simulation : la fourchette suivie dans le panneau est celle de la commune 
   assert.ok(html.includes(R.texteBornes(fApres)), 'le panneau affiche la nouvelle fourchette');
 });
 
-test('échelle EPCI : 19 EPCI, bornes 1 et 19, rang actuel dans la fourchette, effectifs = 18', async () => {
+// Site sans échelle EPCI (pas de cases dans index.html, epci.js non chargé) : ces tests sont ignorés
+const sansEpci = /id="echelle-epci-pop"/.test(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'index.html'), 'utf8')) ? false : 'site sans échelle EPCI (index.html)';
+test('échelle EPCI : 19 EPCI, bornes 1 et 19, rang actuel dans la fourchette, effectifs = 18', { skip: sansEpci }, async () => {
   const app = await chargerApp();
   for (const mode of ['epci-pop', 'epci-commune']) {
     await app.ev(`changerEchelle('${mode}')`);

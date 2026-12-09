@@ -34,6 +34,7 @@ let data_indicateursOriginaux = {}
     let bornesRef = null         // {min, max} par indicateur
     let bornesScoresRef = null   // {min, max} par Score_* (0-1)
     let refParModePk = {}        // {pk, min, max, jenks} par mode p_k
+    let agregationChoquet = false  // case « Intégrale de Choquet » : la carte principale montre le Choquet au lieu d'OppChoVec
     let sousComposantesOrigine = {}  // sous-composantes brutes d'origine, par commune puis indicateur
     let sousComposantesCommune = {}  // sous-composantes courantes (modifiées via les sliders)
     let bornesSousComp = {}          // {min, max} figés par indicateur puis sous-composante
@@ -70,7 +71,7 @@ const traductions = {
             vec: "Score Vec"
         },
         ui: {
-            "commune-title": "2. Sélection commune",
+            "commune-title": "3. Sélection commune",
             "commune-select": "-- Sélectionner une commune --",
             "commune-validate": "Valider",
             "commune-info": "Informations de la commune sélectionnée :",
@@ -112,7 +113,7 @@ const traductions = {
             vec: "Liv score"
         },
         ui: {
-            "commune-title": "2. Municipality selection",
+            "commune-title": "3. Municipality selection",
             "commune-select": "-- Select a municipality --",
             "commune-validate": "Validate",
             "commune-info": "Selected municipality information:",
@@ -2555,6 +2556,8 @@ function htmlDetailIndiceDepuis(origine, noteFin) {
     ['Vec', 'Score_Vec', ['Vec1', 'Vec2', 'Vec3', 'Vec4'], '(Vec1 + Vec2 + Vec3 + Vec4) ÷ 4']
   ];
   const n = k => norm[communeNom]['Indicateur_' + k];
+  if (agregationChoquet) return htmlDetailChoquet(sc, dims.map(([nom, champ, ks, formule]) =>
+    `<tr><td>${nom} = ${formule}</td><td>${ks.map(k => fmtDetail(n(k), 3)).join(' ; ')}</td><td>${fmtDetail(sc[champ], 3)}</td></tr>`).join(''), ref, noteFin);
   let somme = 0;
   const lignes = dims.map(([nom, champ, ks, formule], i) => {
     somme += ref.pk[i] * Math.pow(sc[champ], 1.5);
@@ -2573,6 +2576,108 @@ function htmlDetailIndiceDepuis(origine, noteFin) {
       <p class="calcul-note">Les poids p<sub>k</sub> sont ${modeCalculPk === 'betti' ? `ceux de Betti et al. (2008), calculés sur toute ${TERRITOIRE.la}` : 'égaux (1 pour chaque dimension)'}. ${noteFin}</p>
     </details>`;
 }
+
+// Détail du calcul en mode Choquet : dimensions, puis l'escalier (chaque marche payée par μ du groupe de piliers qui l'atteint)
+function htmlDetailChoquet(sc, lignesDims, ref, noteFin) {
+  const groupe = nomGroupe;
+  const marches = marchesChoquet(sc);
+  const brut = marches.reduce((t, m) => t + (m.a - m.de) * m.mu, 0);
+  const sur10 = ref.max === ref.min ? 5 : (brut - ref.min) / (ref.max - ref.min) * 10;
+  const lignes = marches.map(m => `<tr><td>de ${fmtDetail(m.de, 3)} à ${fmtDetail(m.a, 3)}</td><td>${groupe(m.masque)}</td><td>${fmtDetail(m.mu, 1)}</td><td>${fmtDetail((m.a - m.de) * m.mu, 4)}</td></tr>`).join('');
+  return `
+    <details class="calcul-detail calcul-detail-indice">
+      <summary>Voir le calcul de l'intégrale de Choquet</summary>
+      <p>Chaque indicateur est d'abord normalisé entre 0 et 1 (échelle ${TERRITOIRE.adj}). Chaque dimension est la moyenne des indicateurs normalisés qui la composent.</p>
+      <table class="calcul-table"><thead><tr><th>Dimension</th><th>Indicateurs normalisés</th><th>Valeur</th></tr></thead><tbody>${lignesDims}</tbody></table>
+      <p>On range les trois dimensions de la plus basse à la plus haute. Chaque marche est payée par la capacité μ du groupe de piliers qui l'atteint encore :</p>
+      <table class="calcul-table"><thead><tr><th>Marche</th><th>Piliers qui l'atteignent</th><th style="text-transform: none">μ</th><th>Apport</th></tr></thead><tbody>${lignes}</tbody></table>
+      <p>Intégrale de Choquet = ${fmtDetail(brut, 4)}.<br>
+      Passage sur 0-10 (minimum et maximum ${TERRITOIRE.de_la} : ${fmtDetail(ref.min, 4)} et ${fmtDetail(ref.max, 4)}) : <strong>${fmtDetail(sur10, 2)} / 10</strong>.</p>
+      <p class="calcul-note">Capacité ${descriptionCapacite()} : ${MASQUES_CURSEURS.map(m => `${nomGroupe(m)} ${fmtCapacite(capaciteChoquet[m])}`).join(' ; ')} ; les trois 1. ${noteFin}</p>
+    </details>`;
+}
+
+// Case « Intégrale de Choquet » : la carte principale (et tout ce qui suit son indice) passe d'OppChoVec au Choquet, et inversement
+const TITRES_OPPCHOVEC = { fr: [traductions.fr.onglets.oppchovec, traductions.fr.titresCartes.oppchovec], en: [traductions.en.onglets.oppchovec, traductions.en.titresCartes.oppchovec] };
+function basculerAgregationChoquet(actif) {
+  agregationChoquet = !!actif;
+  for (const lang of ['fr', 'en']) {
+    traductions[lang].onglets.oppchovec = actif ? 'Choquet' : TITRES_OPPCHOVEC[lang][0];
+    traductions[lang].titresCartes.oppchovec = actif ? (lang === 'fr' ? 'Intégrale de Choquet · 2024' : 'Choquet integral · 2024') : TITRES_OPPCHOVEC[lang][1];
+  }
+  const onglet = document.getElementById('tab-oppchovec');
+  if (onglet) onglet.textContent = traductions[langueFrancais ? 'fr' : 'en'].onglets.oppchovec;
+  document.body.classList.toggle('mode-choquet', agregationChoquet);
+  const panneau = document.getElementById('choquet-capacite');
+  if (panneau) panneau.hidden = !agregationChoquet;
+  recalculerCarteOppChoVec();
+}
+
+// Nom du réglage qui correspond à la capacité courante, sinon « choisie avec les curseurs »
+function descriptionCapacite() {
+  for (const [, r] of Object.entries(REGLAGES_CAPACITE)) {
+    if (MASQUES_CURSEURS.every((m, i) => Math.abs(capaciteChoquet[m] - r[i + 1]) < 1e-9)) return r[0] === 'Script R' ? 'du script R oppchovec-visu.R' : `« ${r[0]} »`;
+  }
+  return 'choisie avec les curseurs';
+}
+
+// Curseurs de capacité : la carte n'est recalculée qu'avec une capacité monotone
+function lireCurseursCapacite() {
+  const mu = { 0: 0, 7: 1 };
+  for (const m of MASQUES_CURSEURS) mu[m] = +document.getElementById('capacite-' + m).value;
+  return mu;
+}
+const memeCapacite = (a, b) => MASQUES_CURSEURS.every(m => Math.abs(a[m] - b[m]) < 1e-9);
+let brouillonCapacite = null;   // capacité en cours de réglage (appliquée par « Recalculer »)
+// Tableau de capacité (panneau de gauche) : valeurs, Shapley et monotonie du brouillon ; « Recalculer » l'applique à la carte
+function majPanneauCapacite() {
+  const mu = brouillonCapacite;
+  for (const m of MASQUES_CURSEURS) document.getElementById('capacite-val-' + m).textContent = fmtCapacite(mu[m]);
+  const phi = shapleyCapacite(mu);
+  const pct = v => Math.round(v * 100) + ' %';
+  document.getElementById('capacite-shapley').textContent = `Opp ${pct(phi[0])} · Cho ${pct(phi[1])} · Vec ${pct(phi[2])}`;
+  const v = violationsMonotonie(mu);
+  const alerte = document.getElementById('capacite-alerte');
+  alerte.hidden = v.length === 0;
+  alerte.textContent = v.length ? `Capacité non monotone (ajouter un pilier ne doit jamais faire baisser μ) : ${v[0]}${v.length > 1 ? ` et ${v.length - 1} autre(s)` : ''}.` : '';
+  const applique = memeCapacite(mu, capaciteChoquet);
+  const bouton = document.getElementById('capacite-recalculer');
+  bouton.disabled = v.length > 0 || applique;
+  bouton.classList.toggle('capacite-a-appliquer', !bouton.disabled);
+  document.getElementById('capacite-etat').textContent = applique ? 'appliquée à la carte' : (v.length ? 'à corriger' : 'à appliquer');
+  const nom = Object.entries(REGLAGES_CAPACITE).find(([, r]) => MASQUES_CURSEURS.every((m, i) => Math.abs(mu[m] - r[i + 1]) < 1e-9));
+  document.getElementById('capacite-reglage').value = nom ? nom[0] : '';
+}
+function remplirCapacite(mu) {
+  brouillonCapacite = { ...mu };
+  for (const m of MASQUES_CURSEURS) document.getElementById('capacite-' + m).value = mu[m];
+  majPanneauCapacite();
+}
+function recalculerCapacite() {
+  if (violationsMonotonie(brouillonCapacite).length) return false;
+  capaciteChoquet = { ...brouillonCapacite };
+  if (agregationChoquet) recalculerCarteOppChoVec();
+  majPanneauCapacite();
+  return true;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  // Boutons « Pondération de Betti » / « Intégrale de Choquet » (un seul choisi à la fois)
+  const caseChoquet = document.getElementById('agregation-choquet');
+  document.querySelectorAll('input[name="ponderation"]').forEach(r => r.addEventListener('change', () => basculerAgregationChoquet(caseChoquet.checked)));
+  const menu = document.getElementById('capacite-reglage');
+  if (!menu) return;
+  for (const [cle, r] of Object.entries(REGLAGES_CAPACITE)) menu.add(new Option(r[0], cle));
+  menu.add(new Option('Personnalisée', ''));
+  menu.addEventListener('change', () => {
+    const r = REGLAGES_CAPACITE[menu.value];
+    if (r) remplirCapacite({ 0: 0, 7: 1, ...Object.fromEntries(MASQUES_CURSEURS.map((m, i) => [m, r[i + 1]])) });
+  });
+  for (const m of MASQUES_CURSEURS) {
+    document.getElementById('capacite-' + m).addEventListener('input', () => { brouillonCapacite = lireCurseursCapacite(); majPanneauCapacite(); });
+  }
+  document.getElementById('capacite-recalculer').addEventListener('click', recalculerCapacite);
+  remplirCapacite(CAPACITE_SCRIPT_R);
+});
 
 function htmlSousComposantes(indicateur, communeNom) {
   const def = SOUS_COMPOSANTES[indicateur];
@@ -2813,8 +2918,8 @@ function afficherCommune(communeNom) {
                     : valeurIndice < 0 ? ` <em>(en deçà de la plus faible commune ${TERRITOIRE.adj})</em>` : '';
   let indicateursHTML = `
     <p><strong>Commune :</strong> ${communeNom}</p>
-    <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
-    ${typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(communeNom) : ''}
+    <p><strong>${agregationChoquet ? 'Intégrale de Choquet' : 'OppChoVec'} :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
+    ${typeof htmlFourchetteRang === 'function' && !agregationChoquet ? htmlFourchetteRang(communeNom) : ''}
     ${htmlPopulationCommune(communeNom)}
     ${htmlResumeCommune(commune, communeNom)}
     <h4>Indicateurs :</h4>
@@ -3226,6 +3331,69 @@ function calculerIndiceBienEtre(scoresParCommune, pkValues = [1, 1, 1]) {
 }
 
 
+// === Intégrale de Choquet (case « Intégrale de Choquet ») ===
+// Capacité par défaut = celle du script R oppchovec-visu.R : capacity(c(0, 0.2, 0.2, 0.2, 0.4, 0.8, 0.8, 1)), que kappalab lit dans l'ordre
+// naturel ∅, {Opp}, {Cho}, {Vec}, {Opp, Cho}, {Opp, Vec}, {Cho, Vec}, {Opp, Cho, Vec} (vérifié sous R). Clé : masque Opp = 1, Cho = 2, Vec = 4.
+// Réglable avec les curseurs de capacité (μ(∅) = 0 et μ(les trois) = 1 restent fixes).
+const CAPACITE_SCRIPT_R = { 0: 0, 1: 0.2, 2: 0.2, 4: 0.2, 3: 0.4, 5: 0.8, 6: 0.8, 7: 1 };
+let capaciteChoquet = { ...CAPACITE_SCRIPT_R };
+// Réglages proposés : [libellé, μ(Opp), μ(Cho), μ(Vec), μ(Opp+Cho), μ(Opp+Vec), μ(Cho+Vec)]
+const REGLAGES_CAPACITE = {
+    script:  ['Script R', 0.2, 0.2, 0.2, 0.4, 0.8, 0.8],
+    marquee: ['Vec ET (Opp OU Cho), plus marqué', 0.1, 0.1, 0.1, 0.2, 0.9, 0.9],
+    vec:     ['Vec seul compte un peu plus', 0.1, 0.1, 0.3, 0.2, 0.8, 0.8],
+    stricte: ['Vec ET (Opp OU Cho), strict', 0, 0, 0, 0, 1, 1],
+    moyenne: ['Moyenne simple', 1 / 3, 1 / 3, 1 / 3, 2 / 3, 2 / 3, 2 / 3],
+};
+const MASQUES_CURSEURS = [1, 2, 4, 3, 5, 6];   // ordre des curseurs : Opp, Cho, Vec, Opp+Cho, Opp+Vec, Cho+Vec
+const NOMS_PILIERS = ['Opp', 'Cho', 'Vec'];
+const nomGroupe = m => NOMS_PILIERS.filter((_, i) => m & (1 << i)).join(' + ');
+
+// Monotonie : ajouter un pilier ne fait jamais baisser μ. Renvoie la liste des violations (vide si la capacité est valide)
+function violationsMonotonie(mu) {
+    const v = [];
+    for (let a = 0; a < 8; a++) for (let i = 0; i < 3; i++) {
+        const b = a | (1 << i);
+        if (b !== a && mu[b] < mu[a] - 1e-12) v.push(`${nomGroupe(b) || '∅'} (${fmtCapacite(mu[b])}) < ${nomGroupe(a) || '∅'} (${fmtCapacite(mu[a])})`);
+    }
+    return v;
+}
+// Valeurs de Shapley : contribution moyenne de chaque pilier sur les 6 ordres d'arrivée
+function shapleyCapacite(mu) {
+    const ordres = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    const phi = [0, 0, 0];
+    for (const o of ordres) { let m = 0; for (const i of o) { phi[i] += (mu[m | (1 << i)] - mu[m]) / 6; m |= 1 << i; } }
+    return phi;
+}
+const fmtCapacite = v => (Math.round(v * 100) / 100).toLocaleString('fr-FR');
+const DIMS_CHOQUET = ['Score_Opp', 'Score_Cho', 'Score_Vec'];
+
+// Marches de l'escalier de Choquet d'une unité (scores 0-1) : [{ de, a, masque, mu }], du score le plus bas au plus haut
+function marchesChoquet(sc) {
+    const ordre = [0, 1, 2].sort((i, j) => sc[DIMS_CHOQUET[i]] - sc[DIMS_CHOQUET[j]]);   // tri stable, comme kappalab
+    const marches = [];
+    let prec = 0;
+    ordre.forEach((k, j) => {
+        const masque = ordre.slice(j).reduce((m, i) => m | (1 << i), 0);   // piliers dont le score est ≥ celui de k
+        const v = sc[DIMS_CHOQUET[k]];
+        marches.push({ de: prec, a: v, masque, mu: capaciteChoquet[masque] });
+        prec = v;
+    });
+    return marches;
+}
+
+// Choquet.integral() de kappalab sur les scores 0-1 de chaque unité (identique à stats_regions_web.py, vérifié contre R)
+function calculerChoquet(scores01) {
+    const sortie = {};
+    for (const c in scores01) sortie[c] = marchesChoquet(scores01[c]).reduce((t, m) => t + (m.a - m.de) * m.mu, 0);
+    return sortie;
+}
+
+// Indice brut de la carte principale : OppChoVec (poids p_k) ou intégrale de Choquet selon la case cochée
+function calculerIndiceCourant(scores01, pk) {
+    return agregationChoquet ? calculerChoquet(scores01) : calculerIndiceBienEtre(scores01, pk);
+}
+
 // === Calcul du vrai p_k selon Betti et al. (2008) ===
 // Attend les scores 0-1 (bruts) pour le CV — invariance d'échelle correcte
 function calculerPkBetti(scores01) {
@@ -3338,15 +3506,16 @@ function scoresDimension0a10(scores01) {
 
 // p_k, bornes de l'indice brut et seuils Jenks d'un mode p_k, figés sur les données d'origine
 function referencePk(mode) {
-    if (!refParModePk[mode]) {
+    const cle = agregationChoquet ? mode + '_choquet_' + MASQUES_CURSEURS.map(m => capaciteChoquet[m]).join('_') : mode;
+    if (!refParModePk[cle]) {
         const scoresOrigine = calculerScores01(indicateursOrigine);
         const pk = mode === 'betti' ? calculerPkBetti(scoresOrigine) : [1, 1, 1];
-        const brut = Object.values(calculerIndiceBienEtre(scoresOrigine, pk));
+        const brut = Object.values(calculerIndiceCourant(scoresOrigine, pk));
         const min = Math.min(...brut), max = Math.max(...brut);
         const norm = brut.map(v => (max === min) ? 5 : ((v - min) / (max - min)) * 10);
-        refParModePk[mode] = { pk, min, max, jenks: [0, ...calculerJenksBreaks(norm, 5), 10] };
+        refParModePk[cle] = { pk, min, max, jenks: [0, ...calculerJenksBreaks(norm, 5), 10] };
     }
-    return refParModePk[mode];
+    return refParModePk[cle];
 }
 
 function recalculerCarteOppChoVec() {
@@ -3363,7 +3532,7 @@ function recalculerCarteOppChoVec() {
     // Scores recalculés depuis les indicateurs courants (éventuellement modifiés via les sliders)
     scoresParCommuneRaw01 = calculerScores01(indicateursCommune);
     scoresParCommune = scoresDimension0a10(scoresParCommuneRaw01);
-    const indiceBrut = calculerIndiceBienEtre(scoresParCommuneRaw01, pkValues);
+    const indiceBrut = calculerIndiceCourant(scoresParCommuneRaw01, pkValues);
 
     // Renormaliser 0-10 avec les bornes figées : une commune modifiée ne déplace pas les autres
     const indiceNorm = {};
@@ -3474,8 +3643,20 @@ function recalculerCarteOppChoVec() {
 }
 
 function majAffichagePk(pkValues) {
+    // Poids de Betti de la région, à côté du bouton « Pondération de Betti »
+    const poidsBetti = document.getElementById('ponderation-betti-poids');
+    if (poidsBetti && bornesRef) {
+        const pk = referencePk('betti').pk, p = v => Math.round(v * 100) + ' %';
+        poidsBetti.textContent = `(Opp ${p(pk[0])}, Cho ${p(pk[1])}, Vec ${p(pk[2])})`;
+    }
     const info = document.getElementById('pk-values-display');
     if (!info) return;
+    if (agregationChoquet) {
+        const phi = shapleyCapacite(capaciteChoquet);
+        const pctS = v => (v * 100).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+        info.innerHTML = `<em>Intégrale de Choquet, capacité μ :</em><br>${MASQUES_CURSEURS.map(m => `${nomGroupe(m)} : <strong>${fmtCapacite(capaciteChoquet[m])}</strong>`).join('<br>')}<br>les trois : <strong>1</strong><br><small>Poids moyens (Shapley) : Opp ${pctS(phi[0])}, Cho ${pctS(phi[1])}, Vec ${pctS(phi[2])}</small>`;
+        return;
+    }
     const pct = v => (v * 100).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
     info.innerHTML = `Opportunités : <strong>${pct(pkValues[0])}</strong><br>Choix : <strong>${pct(pkValues[1])}</strong><br>Vécu : <strong>${pct(pkValues[2])}</strong>`;
 }

@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { test, avecAppli, sauter, WEB } = require('./helpers/contexte');
+const { test, avecAppli, sauter, WEB, evolutionActive } = require('./helpers/contexte');
 const { demarrerServeur, disponibilite, ERREURS_CONNUES } = require('./helpers/navigateur');
 
 const BRETAGNE = '53';
@@ -20,7 +20,7 @@ test('région : menu des 13 régions, Corse choisie par défaut', { skip: sauter
     assert.equal(options.length, 13);
     assert.deepEqual(options.filter(o => o[1]).map(o => o[0]), ['94']);
     assert.equal(await page.evaluate(() => window.REGION_CORSE), true);
-    assert.equal(await page.isVisible('[data-tab="evolutiontab"]'), true);
+    assert.equal(await page.isVisible('[data-tab="evolutiontab"]'), evolutionActive);   // site France : pas d'onglet Évolution (config_site.js)
   });
 });
 
@@ -49,7 +49,9 @@ test('région : la Bretagne charge ses communes, ses scores et ses seuils, sans 
     assert.ok(c.lat > 47 && c.lat < 49 && c.lng > -5.5 && c.lng < -1, JSON.stringify(c));
     // fonctions propres à la Corse masquées
     assert.equal(await page.isVisible('[data-tab="evolutiontab"]'), false);
-    assert.equal(await page.isVisible('.echelle-epci'), false);
+    assert.equal(await page.isVisible('#echelle-epci-pop'), false);
+    assert.equal(await page.isVisible('.echelle-epci-titre'), false);
+    assert.equal(await page.isVisible('#agregation-choquet'), true);   // seule la case « Intégrale de Choquet » reste dans la barre
     // pas de routes hors de Corse : la ligne de légende est masquée ; infobulles d'Opp3 et Vec4 du calcul France
     assert.ok(await page.$$eval('.legende-routes', els => els.length > 0 && els.every(e => e.offsetParent === null)));
     const desc = await page.evaluate(() => [traductions.fr.descriptions.Indicateur_Opp3, traductions.fr.descriptions.Indicateur_Vec4]);
@@ -63,6 +65,41 @@ test('région : la Bretagne charge ses communes, ses scores et ses seuils, sans 
     assert.ok(!/corse/i.test(fiche), 'la fiche ne doit pas parler de la Corse');
     assert.deepEqual(erreurs.filter(e => !ERREURS_CONNUES.some(re => re.test(e))), []);
     await page.close();
+  } finally {
+    await navigateur.close();
+    await serveur.fermer();
+  }
+});
+
+test('région : poids de Betti, indice et seuils de Jenks (indice, Opp, Cho, Vec) recalculés sur les communes de chacune des 13 régions', { skip: sauter }, async () => {
+  const dispo = disponibilite();
+  const serveur = await demarrerServeur();
+  const navigateur = await dispo.playwright.chromium.launch({ executablePath: dispo.exe });
+  try {
+    for (const r of REGIONS) {
+      const page = await navigateur.newPage();
+      await page.goto(`${serveur.url}/index.html${r.code === '94' ? '' : '?region=' + r.code}`);
+      await page.waitForFunction(n => typeof indiceFinale !== 'undefined' && Object.keys(indiceFinale).length === n && geojsonLayers['oppchovec'], r.communes, { timeout: 120000 });
+      const o = await page.evaluate(async (code) => {
+        const jk = v => [0, ...calculerJenksBreaks(v, 5), 10];
+        const ecart = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
+        const fichier = await (await fetch(code === '94' ? 'stage_ambroise/Code/WEB/data_scores_0_10.json' : `stage_ambroise/Code/WEB/regions/${code}/data_scores_0_10.json`)).json();
+        const sc = Object.values(scoresParCommune);
+        return {
+          pk: referencePk('betti').pk, pkFichier: calculerPkBetti(fichier),
+          jenks: [ecart(seuilsJenks.oppchovec, jk(Object.values(indiceFinale))),
+                  ...['opp', 'cho', 'vec'].map((k, i) => ecart(seuilsJenks[k], jk(sc.map(v => v[['Score_Opp', 'Score_Cho', 'Score_Vec'][i]]))))],
+          libelle: document.getElementById('ponderation-betti-poids').textContent,
+        };
+      }, r.code);
+      const st = JSON.parse(fs.readFileSync(path.join(WEB, 'stats', `${r.code}.json`), 'utf8'));
+      assert.ok(o.pk.every((v, i) => Math.abs(v - o.pkFichier[i]) < 1e-12), `${r.nom} : poids recalculés sur la région`);
+      assert.ok(Math.abs(o.pk[0] - st.pk.Opp) < 1e-5 && Math.abs(o.pk[1] - st.pk.Cho) < 1e-5 && Math.abs(o.pk[2] - st.pk.Vec) < 1e-5, `${r.nom} : poids = Python`);
+      assert.ok(o.jenks.every(e => e < 1e-9), `${r.nom} : seuils de Jenks ${o.jenks}`);
+      const p = v => Math.round(v * 100) + ' %';
+      assert.equal(o.libelle, `(Opp ${p(o.pk[0])}, Cho ${p(o.pk[1])}, Vec ${p(o.pk[2])})`);
+      await page.close();
+    }
   } finally {
     await navigateur.close();
     await serveur.fermer();

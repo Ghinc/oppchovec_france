@@ -46,5 +46,8 @@ const comptes = (liste) => liste.reduce((o, x) => { o[x] = (o[x] || 0) + 1; retu
 
 const evolutionActive = /SITE_EVOLUTION\s*=\s*true/.test(fs.readFileSync(path.join(WEB, 'config_site.js'), 'utf8'));
 const sansEvolution = evolutionActive ? false : 'site sans onglet Évolution (config_site.js)';
+// Site France : pas d'onglet « Comparer ma commune » (config_site.js) ni d'échelle EPCI (pas de cases dans index.html)
+const sansComparer = /SITE_COMPARER\s*=\s*false/.test(fs.readFileSync(path.join(WEB, 'config_site.js'), 'utf8')) ? 'site sans onglet « Comparer ma commune » (config_site.js)' : false;
+const sansEpci = /id="echelle-epci-pop"/.test(fs.readFileSync(path.join(RACINE, 'index.html'), 'utf8')) ? false : 'site sans échelle EPCI (index.html)';
 
-module.exports = { evolutionActive, sansEvolution, test, avecAppli, sauter, data, communes, lireJson, lireConstJs, normaliser, proche, couleursCarte, classeDe, comptes, WEB, RACINE };
+module.exports = { evolutionActive, sansEvolution, sansComparer, sansEpci, test, avecAppli, sauter, data, communes, lireJson, lireConstJs, normaliser, proche, couleursCarte, classeDe, comptes, WEB, RACINE };

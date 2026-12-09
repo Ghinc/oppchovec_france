@@ -9,7 +9,8 @@ test('tous les onglets s\'ouvrent, affichent leur contenu, sans nouvelle erreur'
     const { page } = appli;
     const onglets = await page.$$eval('.tab-button[data-tab]', (b) => b.map((x) => x.dataset.tab));
     const evolution = /SITE_EVOLUTION\s*=\s*true/.test(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'stage_ambroise', 'Code', 'WEB', 'config_site.js'), 'utf8'));
-    assert.deepEqual(onglets, ['oppchovectab', 'opptab', 'chotab', 'vectab', 'comparertab', 'statstab'].concat(evolution ? ['evolutiontab'] : []));
+    const comparer = !/SITE_COMPARER\s*=\s*false/.test(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'stage_ambroise', 'Code', 'WEB', 'config_site.js'), 'utf8'));
+    assert.deepEqual(onglets, ['oppchovectab', 'opptab', 'chotab', 'vectab'].concat(comparer ? ['comparertab'] : [], ['statstab'], evolution ? ['evolutiontab'] : []));
     for (const tab of onglets) {
       await cliquerOnglet(page, tab);
       await page.waitForSelector(`#${tab}.active`, { state: 'visible', timeout: 15000 });

@@ -3,7 +3,7 @@
 // carte de la largeur de la fourchette, simulation, échelle EPCI, vocabulaire (ni « dominance » ni « Pareto » dans l'interface).
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { test, avecAppli, sauter, communes, data, WEB } = require('./helpers/contexte');
+const { test, avecAppli, sauter, communes, data, WEB, sansComparer } = require('./helpers/contexte');
 const R = require(path.join(WEB, 'rang_fourchette.js'));
 
 const scores10 = Object.fromEntries(communes.map((c) => [c, { Score_Opp: data[c].Score_Opp_0_10, Score_Cho: data[c].Score_Cho_0_10, Score_Vec: data[c].Score_Vec_0_10 }]));
@@ -12,7 +12,7 @@ const couleursComparer = (page) => page.evaluate(() => { const o = {}; comparerC
 const choisir = async (page, nom) => { await page.selectOption('#communeSelect', nom); await page.click('#validerCommune'); };
 const ouvrirOnglet = async (page) => { await page.click('.tab-button[data-tab="comparertab"]'); await page.waitForSelector('#comparertab.active #comparer-legende .comparer-legende-ligne'); };
 
-test('Comparer ma commune : trois teintes, effectifs, phrase d\'explication, ligne de rang', { skip: sauter }, async () => {
+test('Comparer ma commune : trois teintes, effectifs, phrase d\'explication, ligne de rang', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await choisir(page, 'Corte');
     await ouvrirOnglet(page);
@@ -44,7 +44,7 @@ test('Comparer ma commune : trois teintes, effectifs, phrase d\'explication, lig
   });
 });
 
-test('Comparer ma commune : bulle de survol = trois scores de la commune survolée à côté de ceux de la commune sélectionnée', { skip: sauter }, async () => {
+test('Comparer ma commune : bulle de survol = trois scores de la commune survolée à côté de ceux de la commune sélectionnée', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await choisir(page, 'Corte');
     await ouvrirOnglet(page);
@@ -73,7 +73,7 @@ test('Comparer ma commune : bulle de survol = trois scores de la commune survol�
   });
 });
 
-test('Comparer ma commune : un clic sur la carte choisit la commune (liste et fiche du panneau suivent) ; Bastia par défaut', { skip: sauter }, async () => {
+test('Comparer ma commune : un clic sur la carte choisit la commune (liste et fiche du panneau suivent) ; Bastia par défaut', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrirOnglet(page);
     assert.equal((await couleursComparer(page)).Bastia, COULEURS.ref, 'Bastia est choisie par défaut');
@@ -87,7 +87,7 @@ test('Comparer ma commune : un clic sur la carte choisit la commune (liste et fi
   });
 });
 
-test('Comparer ma commune : carte de la largeur de la fourchette (cinq classes, effectifs = 360)', { skip: sauter }, async () => {
+test('Comparer ma commune : carte de la largeur de la fourchette (cinq classes, effectifs = 360)', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await choisir(page, 'Ajaccio');
     await ouvrirOnglet(page);
@@ -114,7 +114,7 @@ test('Comparer ma commune : carte de la largeur de la fourchette (cinq classes, 
   });
 });
 
-test('Comparer ma commune : une commune modifiée avec les curseurs change de catégorie et de fourchette ; les autres bornes restent figées', { skip: sauter }, async () => {
+test('Comparer ma commune : une commune modifiée avec les curseurs change de catégorie et de fourchette ; les autres bornes restent figées', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await choisir(page, 'Bastia');
     await ouvrirOnglet(page);
@@ -140,7 +140,7 @@ test('Comparer ma commune : une commune modifiée avec les curseurs change de ca
   });
 });
 
-test('Comparer ma commune : à l\'échelle EPCI, 19 EPCI, bornes 1 et 19, effectifs = 18', { skip: sauter }, async () => {
+test('Comparer ma commune : à l\'échelle EPCI, 19 EPCI, bornes 1 et 19, effectifs = 18', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrirOnglet(page);
     await page.check('#echelle-epci-pop');
@@ -160,7 +160,7 @@ test('Comparer ma commune : à l\'échelle EPCI, 19 EPCI, bornes 1 et 19, effect
   });
 });
 
-test('Comparer ma commune : pondération jouable, plus de gris (devant / derrière / égalité), retour à la carte d\'origine', { skip: sauter }, async () => {
+test('Comparer ma commune : pondération jouable, plus de gris (devant / derrière / égalité), retour à la carte d\'origine', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await choisir(page, 'Corte');
     await ouvrirOnglet(page);
@@ -200,7 +200,7 @@ test('Comparer ma commune : pondération jouable, plus de gris (devant / derriè
   });
 });
 
-test('Comparer ma commune : avec les poids de Betti, le classement des cases suit celui de l\'appli', { skip: sauter }, async () => {
+test('Comparer ma commune : avec les poids de Betti, le classement des cases suit celui de l\'appli', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await choisir(page, 'Bastia');
     await ouvrirOnglet(page);
@@ -216,7 +216,7 @@ test('Comparer ma commune : avec les poids de Betti, le classement des cases sui
   });
 });
 
-test('Onglet « Comparer ma commune » proposé, Bastia choisie par défaut ; l’onglet Dominance est masqué', { skip: sauter }, async () => {
+test('Onglet « Comparer ma commune » proposé, Bastia choisie par défaut ; l’onglet Dominance est masqué', { skip: sansComparer || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     assert.equal(await page.$('.tab-button[data-tab="dominancetab"]'), null);
     assert.equal(await page.$('#dominancetab'), null);

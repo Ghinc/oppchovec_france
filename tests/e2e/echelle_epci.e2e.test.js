@@ -1,12 +1,12 @@
 'use strict';
 // Case « EPCI » de la barre du haut dans un vrai navigateur : cartes et dominance (et Évolution si le site l'a) passent à l'échelle des EPCI (population / commune), puis reviennent aux communes.
 const assert = require('node:assert/strict');
-const { test, avecAppli, sauter, sansEvolution, lireJson, classeDe, normaliser } = require('./helpers/contexte');
+const { test, avecAppli, sauter, sansEvolution, sansEpci, lireJson, classeDe, normaliser } = require('./helpers/contexte');
 
 const agreg = lireJson('epci_agregation.json');
 const noms = agreg.epci.map((e) => e.nom).sort();
 
-test('Échelle EPCI : cartes, top 10, sélection, bandeaux ; deux méthodes ; retour aux communes', { skip: sauter }, async () => {
+test('Échelle EPCI : cartes, top 10, sélection, bandeaux ; deux méthodes ; retour aux communes', { skip: sansEpci || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     const polygones = (id) => page.evaluate((t) => geojsonLayers[t].getLayers().length, id.replace('map-', ''));       // unités dessinées sur la carte (les routes ne comptent pas)
     const couleurs = () => page.evaluate(() => { const o = {}; geojsonLayers.oppchovec.eachLayer((l) => { o[l.feature.properties.nom] = l.options.fillColor; }); return o; });
@@ -77,7 +77,7 @@ test('Échelle EPCI : cartes, top 10, sélection, bandeaux ; deux méthodes ; re
   }, { dominance: true });
 });
 
-test('Échelle EPCI : l\'onglet Évolution passe aux EPCI (19 polygones, série EPCI, fiche avec communes membres), puis revient aux communes', { skip: sansEvolution || sauter }, async () => {
+test('Échelle EPCI : l\'onglet Évolution passe aux EPCI (19 polygones, série EPCI, fiche avec communes membres), puis revient aux communes', { skip: sansEpci || sansEvolution || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     const unites = (type) => page.evaluate((t) => evolutionCouches[t].getLayers().length, type);
     await page.click('.tab-button[data-tab="evolutiontab"]');
@@ -139,7 +139,7 @@ test('Échelle EPCI : l\'onglet Évolution passe aux EPCI (19 polygones, série 
   }, { dominance: true });
 });
 
-test('Échelle EPCI : « commune » devient « EPCI » dans les titres et légendes, et le détail du calcul reste disponible (tableau des communes, indice)', { skip: sauter }, async () => {
+test('Échelle EPCI : « commune » devient « EPCI » dans les titres et légendes, et le détail du calcul reste disponible (tableau des communes, indice)', { skip: sansEpci || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     const titre = () => page.locator('[data-translate="commune-title"]').innerText();
     assert.ok((await titre()).includes('commune'));
@@ -186,7 +186,7 @@ test('Échelle EPCI : « commune » devient « EPCI » dans les titres et légen
   }, { dominance: true });
 });
 
-test('Échelle EPCI : curseurs sur les valeurs agrégées d\'un EPCI (simulation), Recalculer ne change que cet EPCI, Réinitialiser restaure', { skip: sauter }, async () => {
+test('Échelle EPCI : curseurs sur les valeurs agrégées d\'un EPCI (simulation), Recalculer ne change que cet EPCI, Réinitialiser restaure', { skip: sansEpci || sauter }, async () => {
   await avecAppli(async ({ page, alertes, nouvellesErreurs }) => {
     const e = agreg.epci.find((x) => x.nom.includes('Pays Ajaccien'));
     const photo = () => page.evaluate(() => JSON.parse(JSON.stringify(indiceFinale)));
@@ -218,7 +218,7 @@ test('Échelle EPCI : curseurs sur les valeurs agrégées d\'un EPCI (simulation
   }, { dominance: true });
 });
 
-test('Mode EPCI : « Comparer » dans le panneau (comme pour deux communes) — second EPCI, tableau côte à côte, les deux surlignés, simulation prise en compte', { skip: sauter }, async () => {
+test('Mode EPCI : « Comparer » dans le panneau (comme pour deux communes) — second EPCI, tableau côte à côte, les deux surlignés, simulation prise en compte', { skip: sansEpci || sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await page.check('#echelle-epci-pop');
     await page.waitForFunction(() => typeof echelleEstEPCI === 'function' && echelleEstEPCI() && document.querySelectorAll('#communeSelect option').length === 20);

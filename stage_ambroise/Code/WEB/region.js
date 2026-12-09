@@ -55,7 +55,7 @@
     style.textContent = 'div:has(> .legende-routes) { display: none !important; }';
     document.head.appendChild(style);
     // Fonctions propres à la Corse : masquées
-    document.querySelectorAll('.echelle-epci, [data-tab="evolutiontab"], .reserve-corse').forEach(el => { el.style.display = 'none'; });
+    document.querySelectorAll('.reserve-corse').forEach(el => { el.style.display = 'none'; });
     document.title = `OppChoVec — ${region.nom}`;
   });
 })();
