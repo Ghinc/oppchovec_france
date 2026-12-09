@@ -2117,16 +2117,15 @@ async function chargerFichiersAutomatiquement() {
 
     // 2. Chargement en parallèle des fichiers JSON et GeoJSON
     const geojsonPath = BASE_PATH.replace('Code/WEB/', 'Données/');
-    const [responseJson, responseGeo] = await Promise.all([
-      fetch(fichierRegion(BASE_PATH, 'data_scores_0_10.json') || BASE_PATH + 'data_scores_0_10.json'),
-      fetch(fichierRegion(BASE_PATH, 'communes.geojson') || geojsonPath + 'Commune_Corse.geojson')
-    ]);
+    const urlJson = fichierRegion(BASE_PATH, 'data_scores_0_10.json') || BASE_PATH + 'data_scores_0_10.json';
+    const urlGeo = fichierRegion(BASE_PATH, 'communes.geojson') || geojsonPath + 'Commune_Corse.geojson';
+    const [responseJson, responseGeo] = await Promise.all([fetch(urlJson), fetch(urlGeo)]);
 
     if (!responseJson.ok) {
-      throw new Error(`Erreur lors du chargement de data_scores_0_10.json: ${responseJson.status}`);
+      throw new Error(`Erreur lors du chargement de ${urlJson}: ${responseJson.status}`);
     }
     if (!responseGeo.ok) {
-      throw new Error(`Erreur lors du chargement de Commune_Corse.geojson: ${responseGeo.status}`);
+      throw new Error(`Erreur lors du chargement de ${urlGeo}: ${responseGeo.status}`);
     }
 
     // 3. Parsing du JSON indicateurs

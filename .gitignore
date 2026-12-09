@@ -199,6 +199,7 @@ config.secret.*
 !stage_ambroise/Code/WEB/routes_communales.geojson
 !stage_ambroise/Code/WEB/routes_toutes.geojson
 !stage_ambroise/Données/Commune_Corse.geojson
+!stage_ambroise/Code/WEB/regions/*/communes.geojson
 
 # Fichiers essentiels du projet
 !README.md
