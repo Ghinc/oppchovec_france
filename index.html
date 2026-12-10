@@ -6,7 +6,7 @@
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
-  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261209d">
+  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261210a">
 </head>
 <body>
   <div id="app">
@@ -69,10 +69,19 @@
       </div>
 
       <!-- Téléchargements -->
-      <div class="section reserve-corse">
+      <div class="section telechargements">
         <h2>4. Téléchargement</h2>
-        <a href="downloads/oppchovec_betti_0_10_trie.xlsx" download>
-          <button style="width:100%;">📥 Classement OppChoVec (0-10)</button>
+        <a id="telecharger-region" href="downloads/regions/94.xlsx" download="OppChoVec_2024_Corse.xlsx"
+           title="Une ligne par commune : indice, classe, dimensions, Choquet, population et les 10 indicateurs (onglet Lisez-moi pour les définitions)">
+          <button style="width:100%;">📥 <span id="telecharger-region-nom">Corse</span> (Excel)</button>
+        </a>
+        <a id="telecharger-toutes" href="downloads/oppchovec_2024_toutes_regions.xlsx" download="OppChoVec_2024_toutes_regions.xlsx"
+           title="Un onglet par région, un onglet France qui les réunit, les poids de Betti de chaque région (9,6 Mo)">
+          <button style="width:100%; margin-top:0.4em;">📥 Toutes les régions (Excel, un onglet par région)</button>
+        </a>
+        <p class="telechargement-note">Valeurs de la carte à l'ouverture (poids de Betti de la région). Chaque région est normalisée à part.</p>
+        <a class="reserve-corse" href="downloads/oppchovec_betti_0_10_trie.xlsx" download>
+          <button style="width:100%; margin-top:0.4em;">📥 Classement OppChoVec (0-10), version de l'appli corse</button>
         </a>
       </div>
     </aside>
@@ -150,7 +159,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="stage_ambroise/Code/WEB/regions/regions.js?v=20261207a"></script>
-  <script src="stage_ambroise/Code/WEB/region.js?v=20261209c"></script>
+  <script src="stage_ambroise/Code/WEB/region.js?v=20261210a"></script>
   <script src="stage_ambroise/Code/WEB/config_site.js?v=20261209c"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data.js?v=20261020b"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data_1pct.js?v=20261020b"></script>

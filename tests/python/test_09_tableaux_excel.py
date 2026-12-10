@@ -41,8 +41,10 @@ class DownloadsCoherentsAvecLesDonnees(unittest.TestCase):
     def test_liens_de_telechargement_de_index_html_existent(self):
         html = (RACINE / "index.html").read_text(encoding="utf-8")
         liens = re.findall(r'href="(downloads/[^"]+)"', html)
-        # version démo : seul le classement est proposé au téléchargement (les statistiques descriptives restent dans le dépôt)
-        self.assertEqual(liens, ["downloads/oppchovec_betti_0_10_trie.xlsx"])
+        # site France : fichier de la région (Corse à l'ouverture, region.js change le lien), toutes les régions, classement corse
+        # (les statistiques descriptives restent dans le dépôt)
+        self.assertEqual(liens, ["downloads/regions/94.xlsx", "downloads/oppchovec_2024_toutes_regions.xlsx",
+                                 "downloads/oppchovec_betti_0_10_trie.xlsx"])
         for lien in liens:
             self.assertTrue((RACINE / lien).exists(), lien)
 

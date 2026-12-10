@@ -2998,3 +2998,6 @@ body.mode-choquet .agregation-choquet { color: #7a3e00; }
 #capacite-recalculer:disabled { opacity: 0.45; cursor: default; }
 #capacite-recalculer.capacite-a-appliquer { box-shadow: 0 0 0 2px #f0a040; }
 .capacite-etat { font-size: 12px; color: #666; font-style: italic; }
+
+/* Section « Téléchargement » : note sous les boutons */
+.telechargement-note { font-size: 0.8em; color: #666; margin: 0.4em 0 0; }

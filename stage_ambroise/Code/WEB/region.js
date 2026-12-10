@@ -49,6 +49,14 @@
         window.location.href = window.location.pathname + (q ? '?' + q : '');
       });
     }
+    // Boutons de téléchargement : fichier de la région affichée (analyses/oppchovec_france_2024/scripts/exporter_telechargements.py)
+    const lien = document.getElementById('telecharger-region');
+    if (lien) {
+      lien.href = `downloads/regions/${region.code}.xlsx`;
+      lien.setAttribute('download', `OppChoVec_2024_${region.nom.replace(/[^\p{L}\p{N}-]+/gu, '_')}.xlsx`);
+      const nom = document.getElementById('telecharger-region-nom');
+      if (nom) nom.textContent = region.nom;
+    }
     if (corse) return;
     // Pas de réseau routier hors de Corse : ligne « Routes principales » des légendes masquée
     const style = document.createElement('style');

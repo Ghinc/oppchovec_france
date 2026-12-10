@@ -21,6 +21,11 @@ test('région : menu des 13 régions, Corse choisie par défaut', { skip: sauter
     assert.deepEqual(options.filter(o => o[1]).map(o => o[0]), ['94']);
     assert.equal(await page.evaluate(() => window.REGION_CORSE), true);
     assert.equal(await page.isVisible('[data-tab="evolutiontab"]'), evolutionActive);   // site France : pas d'onglet Évolution (config_site.js)
+    // Téléchargements : fichier de la Corse et fichier de toutes les régions, servis (pas de 404)
+    const liens = await page.$$eval('#telecharger-region, #telecharger-toutes', as => as.map(a => [a.getAttribute('href'), a.getAttribute('download')]));
+    assert.deepEqual(liens, [['downloads/regions/94.xlsx', 'OppChoVec_2024_Corse.xlsx'], ['downloads/oppchovec_2024_toutes_regions.xlsx', 'OppChoVec_2024_toutes_regions.xlsx']]);
+    for (const [href] of liens) assert.equal(await page.evaluate(h => fetch(h, { method: 'HEAD' }).then(r => r.status), href), 200, href);
+    assert.equal(await page.isVisible('#telecharger-region'), true);
   });
 });
 
@@ -57,6 +62,14 @@ test('région : la Bretagne charge ses communes, ses scores et ses seuils, sans 
     const desc = await page.evaluate(() => [traductions.fr.descriptions.Indicateur_Opp3, traductions.fr.descriptions.Indicateur_Vec4]);
     assert.ok(!/Muvitarra|couronne comprise, 39/.test(desc[0]), desc[0]);
     assert.ok(/équipements 2025/.test(desc[1]), desc[1]);
+    // téléchargement : le bouton de la région pointe sur le fichier de la Bretagne ; le classement corse est masqué
+    assert.equal(await page.$eval('#telecharger-region', a => a.getAttribute('href')), 'downloads/regions/53.xlsx');
+    assert.equal(await page.$eval('#telecharger-region', a => a.getAttribute('download')), 'OppChoVec_2024_Bretagne.xlsx');
+    assert.equal(await page.$eval('#telecharger-region-nom', e => e.textContent), 'Bretagne');
+    assert.equal(await page.isVisible('#telecharger-region'), true);
+    assert.equal(await page.isVisible('#telecharger-toutes'), true);
+    assert.equal(await page.isVisible('a[href="downloads/oppchovec_betti_0_10_trie.xlsx"]'), false);
+    assert.equal(await page.evaluate(() => fetch('downloads/regions/53.xlsx', { method: 'HEAD' }).then(r => r.status)), 200);
     // fiche d'une commune : textes rapportés à la région
     await page.selectOption('#communeSelect', 'Rennes');
     await page.click('#validerCommune');
